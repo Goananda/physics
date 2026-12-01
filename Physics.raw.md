@@ -2,18 +2,6 @@
 
 Nov 30, 2026 · @Ananda
 
-## Next theories
-
-- Classical field theory
-  - Special relativity
-  - Electromagnetism: Maxwell's equations
-  - Gravity: Newton's law, V = −GMm/r → general relativity
-- Cosmology
-- Statistical mechanics: entropy and information
-- Quantum field theory: the Standard Model
-- Quantum gravity
-  - Black hole information paradox
-
 ## State and law
 
 General principles, true for any deterministic system, from a coin to a planet.
@@ -943,3 +931,15 @@ E_n = \hbar\omega\Big(n + \frac12\Big), \qquad |n\rangle = \frac{(a^{\dagger})^n
 ```latex
 \psi_0(x) \propto e^{-m\omega x^2/2\hbar}, \qquad \Delta x\,\Delta p = \frac{\hbar}{2}
 ```
+
+## Next theories
+
+- Classical field theory
+  - Special relativity
+  - Electromagnetism: Maxwell's equations
+  - Gravity: Newton's law, V = −GMm/r → general relativity
+- Cosmology
+- Statistical mechanics: entropy and information
+- Quantum field theory: the Standard Model
+- Quantum gravity
+  - Black hole information paradox
