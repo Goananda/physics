@@ -4,14 +4,15 @@ Nov 30, 2026 · @Ananda
 
 ## Next theories
 
-- Classical mechanics: particles and fields
+- Classical field theory
   - Special relativity
-  - Electromagnetism: Maxwell's electrodynamics
+  - Electromagnetism: Maxwell's equations
   - Gravity: Newton's law, V = −GMm/r → general relativity
-- Quantum field theory
+- Cosmology
+- Statistical mechanics: entropy and information
+- Quantum field theory: the Standard Model
 - Quantum gravity
   - Black hole information paradox
-- Statistical mechanics
 
 ## State and law
 
