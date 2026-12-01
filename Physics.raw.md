@@ -64,7 +64,8 @@ p is fixed at the endpoints.
 **Properties of the bracket** (← definition of the bracket):
 
 - antisymmetry: {F, G} = −{G, F}, so {F, G} = 0 ⇔ {G, F} = 0, and {F, F} = 0;
-- linearity and the product rule: {F, GK} = {F, G} K + G {F, K};
+- linearity: {F, G + K} = {F, G} + {F, K};
+- the product rule: {F, GK} = {F, G} K + G {F, K};
 - the Jacobi identity: {F, {G, K}} + {G, {K, F}} + {K, {F, G}} = 0;
 - basic brackets:
 
@@ -356,4 +357,182 @@ L = \frac{m}{2}\,\dot x_i\dot x_i + e\,A_i(\vec x)\,\dot x_i - e\,\varphi(\vec x
 
 ```latex
 L\,' - L = e\,\dot x_i\,\partial_i S = e\,\frac{dS}{dt}
+```
+
+## Quantum mechanics: postulates
+
+**State** (postulate): a unit vector in a complex vector space (Hilbert space).
+
+```latex
+\langle A|A\rangle = 1, \qquad \langle B|A\rangle = \langle A|B\rangle^{*}
+```
+
+**Basis and components** (definition): in an orthonormal basis |i⟩, the components of a vector are its inner products with the basis vectors. Σ|i⟩⟨i| can be inserted anywhere without changing anything.
+
+```latex
+\langle i|j\rangle = \delta_{ij}, \qquad \alpha_j = \langle j|A\rangle \;\Longrightarrow\; |A\rangle = \sum_i |i\rangle\langle i|A\rangle, \qquad \langle A| = \sum_i \langle A|i\rangle\langle i|
+```
+
+**Linear operator** (definition): M|A⟩ = |B⟩. In a basis it is a matrix:
+
+```latex
+\beta_i = \sum_j m_{ij}\,\alpha_j, \qquad m_{ij} \equiv \langle i|M|j\rangle
+```
+
+**Hermitian operator** (definition): M† maps bras the way M maps kets. M is Hermitian when it equals its own conjugate.
+
+```latex
+M|A\rangle = |B\rangle \iff \langle A|M^{\dagger} = \langle B|, \qquad (M^{\dagger})_{ij} = m_{ji}^{*}, \qquad M = M^{\dagger} \iff m_{ij} = m_{ji}^{*}
+```
+
+**Observables** (postulate): every measurable quantity is a Hermitian operator L. The possible results are its eigenvalues λᵢ.
+
+```latex
+L|\lambda_i\rangle = \lambda_i\,|\lambda_i\rangle
+```
+
+**Probabilities** (postulate, Born rule): the probability of getting λᵢ in the state |A⟩ is the squared modulus of the amplitude ⟨λᵢ|A⟩.
+
+```latex
+P(\lambda_i) = \langle A|\lambda_i\rangle\langle\lambda_i|A\rangle = |\langle\lambda_i|A\rangle|^2
+```
+
+**Measurement** (postulate): a measurement that gives λᵢ leaves the system in |λᵢ⟩. So the apparatus that measures a state also prepares it, and repeating the measurement gives the same result.
+
+**Evolution** (postulate): between measurements, an isolated system evolves by a linear operator U(t). U(t) is the same for every initial state and is set by the system.
+
+```latex
+|\Psi(t)\rangle = U(t)\,|\Psi(0)\rangle
+```
+
+**Conservation of information** (postulate, the "minus first law"): distinguishable states stay distinguishable.
+
+```latex
+\langle\Psi(0)|\Phi(0)\rangle = 0 \;\Longrightarrow\; \langle\Psi(t)|\Phi(t)\rangle = 0
+```
+
+## Quantum mechanics: consequences
+
+**Results are real** (← L = L†):
+
+```latex
+\lambda\,\langle\lambda|\lambda\rangle = \langle\lambda|L|\lambda\rangle = \lambda^{*}\langle\lambda|\lambda\rangle \;\Longrightarrow\; \lambda = \lambda^{*}
+```
+
+**Eigenvectors form an orthonormal basis** (← L = L†): eigenvectors with different eigenvalues are orthogonal. Eigenvectors with equal eigenvalues can be chosen orthogonal.
+
+```latex
+(\lambda_i - \lambda_j)\,\langle\lambda_j|\lambda_i\rangle = 0
+```
+
+**Orthogonal ⇔ distinguishable** (← the above + probabilities): two states are orthogonal exactly when one measurement tells them apart with certainty. This is not perpendicularity in space: ↑ and ↓ give orthogonal states.
+
+**Probabilities sum to 1** (← unit state + inserting Σ|λᵢ⟩⟨λᵢ|):
+
+```latex
+\sum_i P(\lambda_i) = \sum_i \langle A|\lambda_i\rangle\langle\lambda_i|A\rangle = \langle A|A\rangle = 1
+```
+
+**Overall phase is unobservable** (← probabilities): |A⟩ and e^(iφ)|A⟩ give the same probabilities. The relative phase between components does change them.
+
+**Average** (← probabilities; αᵢ = ⟨λᵢ|A⟩): the average of an observable is the operator sandwiched between the state's bra and ket.
+
+```latex
+\langle L\rangle = \sum_i \lambda_i\,P(\lambda_i) = \sum_{i,j} \alpha_j^{*}\alpha_i\,\lambda_i\,\langle\lambda_j|\lambda_i\rangle = \langle A|L|A\rangle
+```
+
+**Unitarity** (← conservation of information): every inner product is conserved, not only zero ones. So U is unitary.
+
+```latex
+\langle\Psi(t)|\Phi(t)\rangle = \langle\Psi(0)|\,U^{\dagger}U\,|\Phi(0)\rangle = \langle\Psi(0)|\Phi(0)\rangle \;\Longrightarrow\; U^{\dagger}U = I \quad (U^{\dagger} = U^{-1})
+```
+
+**Hamiltonian** (← unitarity for a small step ε): H is Hermitian, so it is an observable: the energy. Here H does not depend on t.
+
+```latex
+U(\varepsilon) = I - \frac{i\varepsilon}{\hbar}H, \qquad U^{\dagger}U = I + \frac{i\varepsilon}{\hbar}\big(H^{\dagger} - H\big) + O(\varepsilon^2) = I \;\Longrightarrow\; H = H^{\dagger}
+```
+
+**Schrödinger equation** (← U(ε)): it updates the state deterministically, but the results of measurements stay probabilistic.
+
+```latex
+\hbar\,\frac{\partial|\Psi\rangle}{\partial t} = -iH|\Psi\rangle, \qquad \hbar\,\frac{\partial\langle\Psi|}{\partial t} = i\langle\Psi|H
+```
+
+**Evolution of averages** (← Schrödinger equation + average): it is set by the commutator [L, H] = LH − HL.
+
+```latex
+\frac{d\langle L\rangle}{dt} = \frac{i}{\hbar}\,\langle\Psi|\,HL - LH\,|\Psi\rangle = -\frac{i}{\hbar}\,\langle[L, H]\rangle
+```
+
+**Energy is conserved** (← evolution of averages, L = H):
+
+```latex
+\frac{d\langle H\rangle}{dt} = -\frac{i}{\hbar}\,\langle[H, H]\rangle = 0
+```
+
+**Properties of the commutator** (← definition [F, G] = FG − GF): the same as those of the Poisson bracket, except that the order of factors matters.
+
+| Property | Poisson bracket | Commutator |
+| --- | --- | --- |
+| Antisymmetry | {F, G} = −{G, F}, so {F, F} = 0 | [F, G] = −[G, F], so [F, F] = 0 |
+| Linearity | {F, G + K} = {F, G} + {F, K} | [F, G + K] = [F, G] + [F, K] |
+| Product rule | {F, GK} = {F, G} K + G {F, K} | [F, GK] = [F, G] K + G [F, K] |
+| Jacobi identity | {F, {G, K}} + {G, {K, F}} + {K, {F, G}} = 0 | [F, [G, K]] + [G, [K, F]] + [K, [F, G]] = 0 |
+| Reality | {F, G} is real for real F, G | [F, G]† = −[F, G] for Hermitian F, G, so −i[F, G] is Hermitian |
+
+**Correspondence with classical mechanics** (requirement: averages of heavy systems follow the classical law Ḟ = {F, H}). The same algebra makes the commutator the natural counterpart of the bracket. The factor i makes it Hermitian, and ħ fixes the dimensions.
+
+```latex
+\text{classical:}\quad \frac{dL}{dt} = \{L, H\} \qquad\qquad \text{quantum:}\quad \frac{d\langle L\rangle}{dt} = -\frac{i}{\hbar}\,\langle[L, H]\rangle
+```
+
+```latex
+[L, H] \;\longleftrightarrow\; i\hbar\,\{L, H\}
+```
+
+Not derived yet. It would follow from [x, p] = iħ by linearity and the product rule, up to corrections of order ħ² that come from the order of factors.
+
+## Spin
+
+**Experiment**: any measurement of a spin component gives +1 or −1. For a spin prepared along n̂ and measured along m̂, the average is
+
+```latex
+\langle \sigma_m \rangle = \cos\theta_{mn} = \hat n \cdot \hat m
+```
+
+In particular, perpendicular axes give ±1 with probability 1/2 each.
+
+**State space is two-dimensional** (← σ_z has two results, and its eigenvectors |u⟩, |d⟩ form a basis):
+
+```latex
+|A\rangle = \alpha_u|u\rangle + \alpha_d|d\rangle
+```
+
+**Two real parameters** (← 4 real numbers − normalization − overall phase): as many as it takes to give a direction in 3D space.
+
+**States along the three axes** (← experiment: 50/50 for perpendicular axes; fixed up to phases). Complex coefficients are unavoidable for |i⟩, |o⟩.
+
+| Observable | Eigenvectors (+1 / −1) |
+| --- | --- |
+| σ_z | \|u⟩ / \|d⟩ |
+| σ_x | \|r⟩ / \|l⟩ |
+| σ_y | \|i⟩ / \|o⟩ |
+
+```latex
+|u\rangle = \begin{pmatrix}1\\0\end{pmatrix}, \qquad |d\rangle = \begin{pmatrix}0\\1\end{pmatrix}
+```
+
+```latex
+|r\rangle = \begin{pmatrix}\frac{1}{\sqrt2}\\[2pt] \frac{1}{\sqrt2}\end{pmatrix}, \qquad |l\rangle = \begin{pmatrix}\frac{1}{\sqrt2}\\[2pt] -\frac{1}{\sqrt2}\end{pmatrix}
+```
+
+```latex
+|i\rangle = \begin{pmatrix}\frac{1}{\sqrt2}\\[2pt] \frac{i}{\sqrt2}\end{pmatrix}, \qquad |o\rangle = \begin{pmatrix}\frac{1}{\sqrt2}\\[2pt] -\frac{i}{\sqrt2}\end{pmatrix}
+```
+
+**Pauli matrices** (← eigenvalues ±1 and the eigenvectors above):
+
+```latex
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}
 ```
