@@ -465,6 +465,26 @@ LM|i\rangle = l_i m_i|i\rangle = ML|i\rangle \;\text{ for every } |i\rangle \qua
 \langle L\rangle = \sum_i \lambda_i\,P(\lambda_i) = \sum_{i,j} \alpha_j^{*}\alpha_i\,\lambda_i\,\langle\lambda_j|\lambda_i\rangle = \langle A|L|A\rangle
 ```
 
+**Wave function** (definition): the components of the state in a basis labelled by the eigenvalues of commuting observables.
+
+```math
+\psi(a, b, \dots) = \langle a\,b\dots|\Psi\rangle, \qquad \langle L\rangle = \sum_{a, a'} \psi^{*}(a')\,L_{a'a}\,\psi(a)
+```
+
+**Correlation** (definition): zero in every product state. So a nonzero correlation between observables of two subsystems means entanglement.
+
+```math
+C(L, M) = \langle LM\rangle - \langle L\rangle\langle M\rangle, \qquad \text{product state:}\quad \langle LM\rangle = \langle L\rangle\langle M\rangle
+```
+
+**Density matrix** (← average of an observable of subsystem A in a composite state): everything A can know about its subsystem. Bob's variables are summed over.
+
+```math
+\rho_{aa'} = \sum_b \psi(a, b)\,\psi^{*}(a', b), \qquad \langle L\rangle = \mathrm{Tr}(\rho L)
+```
+
+**Entanglement test** (← density matrix): for a product state ρ = |ψ_A⟩⟨ψ_A| has one eigenvalue 1 and the rest 0. The more nonzero eigenvalues, the stronger the entanglement; in a maximally entangled state all of them equal 1/N.
+
 **Unitarity** (← conservation of information): every inner product is conserved, not only zero ones. So U is unitary.
 
 ```math
@@ -481,6 +501,18 @@ U(\varepsilon) = I - \frac{i\varepsilon}{\hbar}H, \qquad U^{\dagger}U = I + \fra
 
 ```math
 \hbar\,\frac{\partial|\Psi\rangle}{\partial t} = -iH|\Psi\rangle, \qquad \hbar\,\frac{\partial\langle\Psi|}{\partial t} = i\langle\Psi|H
+```
+
+**No signalling** (← unitarity): nothing Bob does to his subsystem changes A's density matrix, so A's statistics do not change. Here ρ_aa′ is an inner product in Bob's space, and his unitary operator U_B preserves it.
+
+```math
+|\psi_a\rangle = \sum_b \psi(a, b)\,|b\rangle, \qquad \rho_{aa'} = \langle\psi_{a'}|\psi_a\rangle = \langle\psi_{a'}|U_B^{\dagger}U_B|\psi_a\rangle
+```
+
+**Measurement is entanglement** (← composite system + evolution): the apparatus starts in |0⟩ and clicks on "up". Seen from the spin alone, this is collapse; seen from spin + apparatus, it is only Schrödinger evolution. Where the boundary is drawn does not change the results.
+
+```math
+(\alpha_u|u\rangle + \alpha_d|d\rangle)\,|0\rangle \;\to\; \alpha_u|u\,1\rangle + \alpha_d|d\,0\rangle
 ```
 
 **Energy eigenstates** (definition, the time-independent Schrödinger equation): the possible energies and the states in which the energy is definite.
@@ -644,3 +676,17 @@ H = \frac{\hbar\omega}{2}\,\vec\sigma\cdot\hat n, \qquad \vec\sigma\cdot\hat n =
 ```math
 \langle\sigma_x\tau_x\rangle = \langle\sigma_y\tau_y\rangle = \langle\sigma_z\tau_z\rangle = -1
 ```
+
+**The singlet has the lowest energy** (← eigenvector of σ_nτ_n with −1): two nearby spins drop into it by emitting energy. Ground states are usually strongly entangled.
+
+```math
+\vec\sigma\cdot\vec\tau\,|\text{sing}\rangle = -3\,|\text{sing}\rangle
+```
+
+**Density matrix of the singlet** (← density matrix): each half looks like a completely unpolarized spin. Everything is known about the whole and nothing about the parts.
+
+```math
+\rho_{\text{sing}} = \tfrac12\,I, \qquad \langle\sigma_n\rangle = \tfrac12\,\mathrm{Tr}\,\sigma_n = 0
+```
+
+**Bell's theorem** (Susskind's form, stated): a classical computer with random numbers can simulate one spin. Two separated classical computers cannot reproduce an entangled pair without an instantaneous link between them. Yet no signal can be sent this way (← no signalling). So the difference from classical physics is entanglement, not randomness.
