@@ -427,6 +427,12 @@ P(\lambda_i) = \langle A|\lambda_i\rangle\langle\lambda_i|A\rangle = |\langle\la
 
 **Orthogonal ⇔ distinguishable** (← the above + probabilities): two states are orthogonal exactly when one measurement tells them apart with certainty. This is not perpendicularity in space: ↑ and ↓ give orthogonal states.
 
+**Compatible observables** (← measurement): L and M can be measured together exactly when they commute, that is, when their commutator [L, M] = LM − ML vanishes. A joint measurement leaves the system in a common eigenvector, so the two must share an eigenbasis.
+
+```latex
+LM|i\rangle = l_i m_i|i\rangle = ML|i\rangle \;\text{ for every } |i\rangle \quad\Longleftrightarrow\quad [L, M] = 0
+```
+
 **Probabilities sum to 1** (← unit state + inserting Σ|λᵢ⟩⟨λᵢ|):
 
 ```latex
@@ -459,13 +465,31 @@ U(\varepsilon) = I - \frac{i\varepsilon}{\hbar}H, \qquad U^{\dagger}U = I + \fra
 \hbar\,\frac{\partial|\Psi\rangle}{\partial t} = -iH|\Psi\rangle, \qquad \hbar\,\frac{\partial\langle\Psi|}{\partial t} = i\langle\Psi|H
 ```
 
-**Evolution of averages** (← Schrödinger equation + average): it is set by the commutator [L, H] = LH − HL.
+**Energy eigenstates** (definition, the time-independent Schrödinger equation): the possible energies and the states in which the energy is definite.
 
 ```latex
-\frac{d\langle L\rangle}{dt} = \frac{i}{\hbar}\,\langle\Psi|\,HL - LH\,|\Psi\rangle = -\frac{i}{\hbar}\,\langle[L, H]\rangle
+H|E_j\rangle = E_j|E_j\rangle
 ```
 
-**Energy is conserved** (← evolution of averages, L = H):
+**General solution** (← Schrödinger equation in the basis |E_j⟩): each coefficient only turns its phase. The probabilities of energies stay constant; all evolution is in the relative phases. A constant added to H only changes the overall phase.
+
+```latex
+|\Psi(t)\rangle = \sum_j \alpha_j(t)\,|E_j\rangle, \qquad \hbar\,\frac{d\alpha_j}{dt} = -iE_j\,\alpha_j \;\Longrightarrow\; |\Psi(t)\rangle = \sum_j \alpha_j(0)\,e^{-iE_j t/\hbar}\,|E_j\rangle
+```
+
+**Averages in time** (← general solution + average): L_kj is the matrix of L in the energy basis.
+
+```latex
+\langle L\rangle(t) = \sum_{j,k} \alpha_k^{*}(0)\,\alpha_j(0)\;L_{kj}\;e^{\,i(E_k - E_j)t/\hbar}, \qquad L_{kj} = \langle E_k|L|E_j\rangle
+```
+
+**Heisenberg equation** (← Schrödinger equation + average): the change of an average is set by the commutator with H.
+
+```latex
+\frac{d\langle L\rangle}{dt} = \frac{i}{\hbar}\,\langle\Psi|\,HL - LH\,|\Psi\rangle = -\frac{i}{\hbar}\,\langle[L, H]\rangle \qquad \Big(\text{shorthand: } \dot L = -\frac{i}{\hbar}\,[L, H]\Big)
+```
+
+**Energy is conserved** (← Heisenberg equation, L = H):
 
 ```latex
 \frac{d\langle H\rangle}{dt} = -\frac{i}{\hbar}\,\langle[H, H]\rangle = 0
@@ -535,4 +559,30 @@ In particular, perpendicular axes give ±1 with probability 1/2 each.
 
 ```latex
 \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}
+```
+
+**Pauli algebra** (← matrix multiplication): the commutators of the sigmas are again sigmas, with cyclic indices. Up to the factor 2i, this is the angular momentum algebra {L_x, L_y} = L_z.
+
+```latex
+[\sigma_x, \sigma_y] = 2i\sigma_z, \qquad [\sigma_y, \sigma_z] = 2i\sigma_x, \qquad [\sigma_z, \sigma_x] = 2i\sigma_y
+```
+
+**Spin components are incompatible** (← Pauli algebra + compatible observables): σ_x, σ_y, σ_z do not commute pairwise, so no two of them can be measured together. Each can be measured and confirmed, but not two at once.
+
+**Hamiltonian in a magnetic field** (postulate for spin): the energy is proportional to the spin component along the field n̂. It is the most general case: any Hermitian 2 × 2 matrix is a real combination of I, σ_x, σ_y, σ_z, and I only shifts the energy.
+
+```latex
+H = \frac{\hbar\omega}{2}\,\vec\sigma\cdot\hat n, \qquad \vec\sigma\cdot\hat n = n_x\sigma_x + n_y\sigma_y + n_z\sigma_z = \begin{pmatrix} n_z & n_x - i n_y \\ n_x + i n_y & -n_z \end{pmatrix}
+```
+
+**Any axis gives ±1** (← trace and determinant of σ·n̂, |n̂| = 1): so the energies are ±ħω/2, with the gap ħω for any direction of the field.
+
+```latex
+\lambda_1 + \lambda_2 = n_z - n_z = 0, \qquad \lambda_1\lambda_2 = -n_z^2 - n_x^2 - n_y^2 = -1 \;\Longrightarrow\; \lambda = \pm 1
+```
+
+**Precession** (← Heisenberg equation + Pauli algebra, field along z): the component along the field is conserved, and the average spin turns around the field with angular velocity ω. The operators do not change; the state does.
+
+```latex
+\frac{d\langle\sigma_x\rangle}{dt} = -\omega\,\langle\sigma_y\rangle, \qquad \frac{d\langle\sigma_y\rangle}{dt} = \omega\,\langle\sigma_x\rangle, \qquad \frac{d\langle\sigma_z\rangle}{dt} = 0
 ```
