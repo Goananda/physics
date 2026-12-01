@@ -2,16 +2,17 @@
 
 Nov 30, 2026 · @Ananda
 
-## Theories
+## Next theories
 
-- Classical mechanics: particles and fields
+- Classical field theory
   - Special relativity
-  - Electromagnetism: Maxwell's electrodynamics
+  - Electromagnetism: Maxwell's equations
   - Gravity: Newton's law, V = −GMm/r → general relativity
-- Quantum mechanics
+- Cosmology
+- Statistical mechanics: entropy and information
+- Quantum field theory: the Standard Model
 - Quantum gravity
   - Black hole information paradox
-- Statistical mechanics
 
 ## State and law
 
@@ -405,6 +406,12 @@ P(\lambda_i) = \langle A|\lambda_i\rangle\langle\lambda_i|A\rangle = |\langle\la
 S_{AI} = S_A \otimes S_I, \qquad \dim S_{AI} = D_A \cdot D_I, \qquad \langle b\,j|a\,i\rangle = \delta_{ab}\,\delta_{ij}, \qquad |\Psi\rangle = \sum_{a,i} \psi_{ai}\,|a\,i\rangle
 ```
 
+**Identical particles** (postulate): swapping two identical particles leaves the state unchanged up to a sign. Bosons take +, fermions take −.
+
+```latex
+\psi(\dots, x_i, \dots, x_j, \dots) = \pm\,\psi(\dots, x_j, \dots, x_i, \dots)
+```
+
 **Evolution** (postulate): between measurements, an isolated system evolves by a linear operator U(t). U(t) is the same for every initial state and is set by the system.
 
 ```latex
@@ -431,6 +438,12 @@ S_{AI} = S_A \otimes S_I, \qquad \dim S_{AI} = D_A \cdot D_I, \qquad \langle b\,
 (\lambda_i - \lambda_j)\,\langle\lambda_j|\lambda_i\rangle = 0
 ```
 
+**Spectral decomposition** (← orthonormal eigenbasis): an observable is a sum of projectors Π_λ onto its eigenspaces. This is the Born rule for degenerate eigenvalues: the probability adds over the eigenspace, and the measurement projects onto it.
+
+```latex
+L = \sum_\lambda \lambda\,\Pi_\lambda, \qquad \Pi_\lambda = \sum_{L|i\rangle = \lambda|i\rangle} |i\rangle\langle i|, \qquad P(\lambda) = \langle\psi|\Pi_\lambda|\psi\rangle, \qquad |\psi\rangle \to \frac{\Pi_\lambda|\psi\rangle}{\sqrt{P(\lambda)}}
+```
+
 **Orthogonal ⇔ distinguishable** (← the above + probabilities): two states are orthogonal exactly when one measurement tells them apart with certainty. This is not perpendicularity in space: ↑ and ↓ give orthogonal states.
 
 **Compatible observables** (← measurement): L and M can be measured together exactly when they commute, that is, when their commutator [L, M] = LM − ML vanishes. A joint measurement leaves the system in a common eigenvector, so the two must share an eigenbasis.
@@ -451,6 +464,12 @@ LM|i\rangle = l_i m_i|i\rangle = ML|i\rangle \;\text{ for every } |i\rangle \qua
 \psi_{ai} = \alpha_a\,\beta_i \quad\Longleftrightarrow\quad |\Psi\rangle = \Big(\sum_a \alpha_a|a\rangle\Big)\otimes\Big(\sum_i \beta_i|i\rangle\Big)
 ```
 
+**Pauli exclusion** (← identical particles, fermions): two fermions cannot be in the same state.
+
+```latex
+\psi(x, x) = -\psi(x, x) = 0
+```
+
 **Probabilities sum to 1** (← unit state + inserting Σ|λᵢ⟩⟨λᵢ|):
 
 ```latex
@@ -463,6 +482,16 @@ LM|i\rangle = l_i m_i|i\rangle = ML|i\rangle \;\text{ for every } |i\rangle \qua
 
 ```latex
 \langle L\rangle = \sum_i \lambda_i\,P(\lambda_i) = \sum_{i,j} \alpha_j^{*}\alpha_i\,\lambda_i\,\langle\lambda_j|\lambda_i\rangle = \langle A|L|A\rangle
+```
+
+**Uncertainty principle** (← average + Cauchy–Schwarz): the spreads of two observables are bounded by their commutator. Compatible observables can both be sharp; non-commuting ones cannot.
+
+```latex
+\Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}, \qquad \Delta A\,\Delta B \;\ge\; \tfrac12\,\big|\langle[A, B]\rangle\big|
+```
+
+```latex
+|\alpha\rangle = (A - \langle A\rangle)|\psi\rangle,\quad |\beta\rangle = (B - \langle B\rangle)|\psi\rangle: \qquad \Delta A^2\,\Delta B^2 = \langle\alpha|\alpha\rangle\langle\beta|\beta\rangle \ge |\langle\alpha|\beta\rangle|^2 \ge \big(\mathrm{Im}\,\langle\alpha|\beta\rangle\big)^2 = \tfrac14\,\big|\langle[A, B]\rangle\big|^2
 ```
 
 **Wave function** (definition): the components of the state in a basis labelled by the eigenvalues of commuting observables.
@@ -484,6 +513,18 @@ C(L, M) = \langle LM\rangle - \langle L\rangle\langle M\rangle, \qquad \text{pro
 ```
 
 **Entanglement test** (← density matrix): for a product state ρ = |ψ_A⟩⟨ψ_A| has one eigenvalue 1 and the rest 0. The more nonzero eigenvalues, the stronger the entanglement; in a maximally entangled state all of them equal 1/N.
+
+**Mixed states** (definition, ← density matrix): a density matrix also describes a statistical mixture of states with probabilities pᵢ. It is Hermitian, non-negative and has unit trace; the state is pure exactly when ρ² = ρ.
+
+```latex
+\rho = \sum_i p_i\,|\psi_i\rangle\langle\psi_i|, \qquad \mathrm{Tr}\,\rho = 1, \qquad \rho^2 = \rho \iff \text{pure}, \qquad \rho(t) = U\rho\,U^{\dagger}
+```
+
+**Entanglement entropy** (definition): measures how mixed ρ is, and for a subsystem of a pure state, how entangled it is. Zero for a product state, ln N for a maximally entangled one.
+
+```latex
+S = -\mathrm{Tr}\,\rho\ln\rho = -\sum_k p_k \ln p_k, \qquad 0 \le S \le \ln N
+```
 
 **Unitarity** (← conservation of information): every inner product is conserved, not only zero ones. So U is unitary.
 
@@ -513,10 +554,22 @@ U(\varepsilon) = I - \frac{i\varepsilon}{\hbar}H, \qquad U^{\dagger}U = I + \fra
 \rho'_{aa'} = \sum_b \psi'(a, b)\,\psi'^{*}(a', b) = \sum_{b', b''} \psi(a, b')\,\psi^{*}(a', b'')\,\underbrace{\sum_b U^{*}_{bb''}\,U_{bb'}}_{(U^{\dagger}U)_{b''b'} \,=\, \delta_{b''b'}} = \rho_{aa'}
 ```
 
+**No cloning** (← unitarity): no evolution copies an unknown state. Copying two states would preserve their inner product only if it were 0 or 1.
+
+```latex
+U|\psi\rangle|0\rangle = |\psi\rangle|\psi\rangle,\;\; U|\phi\rangle|0\rangle = |\phi\rangle|\phi\rangle \quad\Longrightarrow\quad \langle\phi|\psi\rangle = \langle\phi|\psi\rangle^2
+```
+
 **Measurement is entanglement** (← composite system + evolution): the apparatus starts in |0⟩ and clicks on "up". Seen from the spin alone, this is collapse; seen from spin + apparatus, it is only Schrödinger evolution. Where the boundary is drawn does not change the results.
 
 ```latex
 (\alpha_u|u\rangle + \alpha_d|d\rangle)\,|0\rangle \;\to\; \alpha_u|u\,1\rangle + \alpha_d|d\,0\rangle
+```
+
+**Decoherence** (← measurement is entanglement + density matrix): once the apparatus or the environment records the result, the system's density matrix loses its off-diagonal terms. The superposition then looks like a classical mixture of outcomes.
+
+```latex
+\begin{pmatrix} |\alpha_u|^2 & \alpha_u\alpha_d^{*} \\ \alpha_d\alpha_u^{*} & |\alpha_d|^2 \end{pmatrix} \;\to\; \begin{pmatrix} |\alpha_u|^2 & 0 \\ 0 & |\alpha_d|^2 \end{pmatrix} \qquad (\langle 0|1\rangle = 0)
 ```
 
 **Energy eigenstates** (definition, the time-independent Schrödinger equation): the possible energies and the states in which the energy is definite.
@@ -531,6 +584,12 @@ H|E_j\rangle = E_j|E_j\rangle
 |\Psi(t)\rangle = \sum_j \alpha_j(t)\,|E_j\rangle, \qquad \hbar\,\frac{d\alpha_j}{dt} = -iE_j\,\alpha_j \;\Longrightarrow\; |\Psi(t)\rangle = \sum_j \alpha_j(0)\,e^{-iE_j t/\hbar}\,|E_j\rangle
 ```
 
+**Evolution operator** (← general solution): for a time-independent H.
+
+```latex
+U(t) = e^{-iHt/\hbar} = \sum_j e^{-iE_j t/\hbar}\,|E_j\rangle\langle E_j|
+```
+
 **Averages in time** (← general solution + average): L_kj is the matrix of L in the energy basis.
 
 ```latex
@@ -541,6 +600,12 @@ H|E_j\rangle = E_j|E_j\rangle
 
 ```latex
 \frac{d\langle L\rangle}{dt} = \frac{i}{\hbar}\,\langle\Psi|\,HL - LH\,|\Psi\rangle = -\frac{i}{\hbar}\,\langle[L, H]\rangle \qquad \Big(\text{shorthand: } \dot L = -\frac{i}{\hbar}\,[L, H]\Big)
+```
+
+**Heisenberg picture** (← evolution operator): the operators evolve and the state stays fixed. The shorthand above becomes an exact equation for operators.
+
+```latex
+L(t) = U^{\dagger}(t)\,L\,U(t), \qquad \langle\psi(t)|L|\psi(t)\rangle = \langle\psi(0)|L(t)|\psi(0)\rangle, \qquad \frac{dL(t)}{dt} = -\frac{i}{\hbar}\,[L(t), H]
 ```
 
 **Energy is conserved** (← Heisenberg equation, L = H):
@@ -623,6 +688,12 @@ In particular, perpendicular axes give ±1 with probability 1/2 each.
 
 **Spin components are incompatible** (← Pauli algebra + compatible observables): σ_x, σ_y, σ_z do not commute pairwise, so no two of them can be measured together. Each can be measured and confirmed, but not two at once.
 
+**Spin uncertainty** (← uncertainty principle + Pauli algebra): σ_x and σ_y can both be sharp only when ⟨σ_z⟩ = 0.
+
+```latex
+\Delta\sigma_x\,\Delta\sigma_y \;\ge\; \big|\langle\sigma_z\rangle\big|
+```
+
 **Hamiltonian in a magnetic field** (postulate for spin): the energy is proportional to the spin component along the field n̂. It is the most general case: any Hermitian 2 × 2 matrix is a real combination of I, σ_x, σ_y, σ_z, and I only shifts the energy.
 
 ```latex
@@ -695,12 +766,30 @@ H = \frac{\hbar\omega}{2}\,\vec\sigma\cdot\hat n, \qquad \vec\sigma\cdot\hat n =
 
 **Bell's theorem** (Susskind's form, stated): a classical computer with random numbers can simulate one spin. Two separated classical computers cannot reproduce an entangled pair without an instantaneous link between them. Yet no signal can be sent this way (← no signalling). So the difference from classical physics is entanglement, not randomness.
 
+**Total spin** (← spin is angular momentum): S = (ħ/2)(σ + τ). The singlet has total spin 0, the three triplet states have total spin 1.
+
+```latex
+\vec S^{\,2} = \frac{\hbar^2}{4}\big(6 + 2\,\vec\sigma\cdot\vec\tau\big): \qquad |\text{sing}\rangle:\; \vec\sigma\cdot\vec\tau = -3,\; \vec S^{\,2} = 0; \qquad |uu\rangle,\; \tfrac{1}{\sqrt2}(|ud\rangle + |du\rangle),\; |dd\rangle:\; \vec\sigma\cdot\vec\tau = 1,\; \vec S^{\,2} = 2\hbar^2
+```
+
 ## Particle on a line
 
 **Position basis** (postulate): the states |x⟩ with a definite position form a continuous basis. Sums become integrals, and the Kronecker delta becomes the Dirac delta.
 
 ```latex
 \langle x|x'\rangle = \delta(x - x'), \qquad \int dx'\,\delta(x - x')\,f(x') = f(x)
+```
+
+**Several coordinates and particles** (postulate, empirical): different coordinates commute, so the wave function depends on all coordinates of all particles at once. It lives on configuration space, not in 3D space.
+
+```latex
+[X_i, X_j] = 0, \qquad [P_i, P_j] = 0, \qquad [X_i, P_j] = i\hbar\,\delta_{ij}, \qquad \psi = \psi(\vec x_1, \dots, \vec x_N)
+```
+
+**Delta as a sum of plane waves** (← Fourier transform and its inverse):
+
+```latex
+\int \frac{dp}{2\pi\hbar}\; e^{ip(x - x')/\hbar} = \delta(x - x')
 ```
 
 **Wave function** (← basis and components): |ψ(x)|² is a probability density, and functions are vectors.
@@ -715,10 +804,10 @@ H = \frac{\hbar\omega}{2}\,\vec\sigma\cdot\hat n, \qquad \vec\sigma\cdot\hat n =
 \langle\phi|L|\psi\rangle = \langle\psi|L|\phi\rangle^{*}
 ```
 
-**Position** (definition): multiplication by x. It is Hermitian because x is real.
+**Position** (definition): multiplication by x. It is Hermitian because x is real. Its eigenfunctions are delta functions: a particle exactly at x₀.
 
 ```latex
-X\,\psi(x) = x\,\psi(x)
+X\,\psi(x) = x\,\psi(x), \qquad X\,\delta(x - x_0) = x_0\,\delta(x - x_0)
 ```
 
 **Momentum** (← d/dx is anti-Hermitian, by integration by parts): the factor −i makes it Hermitian.
@@ -731,6 +820,24 @@ X\,\psi(x) = x\,\psi(x)
 
 ```latex
 [X, P]\,\psi = (XP - PX)\,\psi = i\hbar\,\psi \quad\Longrightarrow\quad [X, P] = i\hbar \;\longleftrightarrow\; \{x, p\} = 1
+```
+
+**Momentum eigenstates** (← P = −iħ d/dx): plane waves. The larger the momentum, the shorter the wave (de Broglie). A state of definite momentum is spread evenly over the whole line.
+
+```latex
+\langle x|p\rangle = \frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}, \qquad \langle p'|p\rangle = \delta(p - p'), \qquad \lambda = \frac{2\pi\hbar}{p}
+```
+
+**Momentum representation** (← wave function in the basis |p⟩): ψ̃(p) is the Fourier transform of ψ(x), and |ψ̃(p)|² is the probability density of momentum. X acts as a derivative, with the opposite sign.
+
+```latex
+\tilde\psi(p) = \langle p|\psi\rangle = \int \frac{dx}{\sqrt{2\pi\hbar}}\; e^{-ipx/\hbar}\,\psi(x), \qquad \psi(x) = \int \frac{dp}{\sqrt{2\pi\hbar}}\; e^{ipx/\hbar}\,\tilde\psi(p), \qquad X \to i\hbar\,\frac{d}{dp}
+```
+
+**Heisenberg uncertainty** (← uncertainty principle + [X, P] = iħ): a property of any Fourier pair: the narrower ψ(x), the wider ψ̃(p). A Gaussian packet gives equality.
+
+```latex
+\Delta x\,\Delta p \;\ge\; \frac{\hbar}{2}
 ```
 
 **Generators** (← Taylor series): an observable generates a transformation, as in Noether's theorem. A transformation by ε is U = e^(−iεF/ħ). F is conserved exactly when [F, H] = 0 (← Heisenberg equation).
@@ -749,10 +856,90 @@ X\,\psi(x) = x\,\psi(x)
 L_z = XP_y - YP_x = -i\hbar\,\frac{\partial}{\partial\varphi}, \qquad [L_x, L_y] = i\hbar\,L_z \;\longleftrightarrow\; \{L_x, L_y\} = L_z
 ```
 
-**Time is not an operator** (← H is bounded below): t is a parameter, so [t, H] = −iħ holds only on functions of t. No Hermitian time operator exists, and the energy–time relation is weaker than [X, P] = iħ.
+**Time is not an operator** (← H is bounded below): t is a parameter, so [t, H] = −iħ holds only on functions of t. No Hermitian time operator exists. Still, t and E behave as a Fourier pair: a packet with energy spread ΔE passes a given point within Δt ~ ħ/ΔE.
 
 **Spin is angular momentum** (← Pauli algebra): S = (ħ/2)σ obeys the same algebra, and rotations of a spin are generated by it. A full turn gives −1. Precession is a rotation: for H = (ħω/2)σ_z = ωS_z, evolution turns the spin by the angle ωt about z.
 
 ```latex
 [S_x, S_y] = i\hbar\,S_z, \qquad R_{\hat n}(\alpha) = e^{-i\alpha\,\hat n\cdot\vec S/\hbar} = \cos\tfrac{\alpha}{2}\,I - i\sin\tfrac{\alpha}{2}\,\hat n\cdot\vec\sigma, \qquad R(2\pi) = -I
+```
+
+**Angular momentum is quantized** (← [L_x, L_y] = iħL_z, by ladder operators L_± = L_x ± iL_y): L² and L_z commute and are measured together. Orbital angular momentum takes integer l; spin also allows half-integer values, and spin ½ has S² = ¾ħ².
+
+```latex
+\vec L^{\,2}\,|l\,m\rangle = \hbar^2\,l(l+1)\,|l\,m\rangle, \qquad L_z\,|l\,m\rangle = \hbar m\,|l\,m\rangle, \qquad m = -l, \dots, l
+```
+
+**A packet moving without change** (← Schrödinger equation with H = cP): any shape moves to the right at speed c, and ⟨x⟩ follows the classical ẋ = ∂H/∂p = c. A model of a massless particle in one dimension, or a phonon.
+
+```latex
+i\hbar\,\frac{\partial\psi}{\partial t} = -i\hbar c\,\frac{\partial\psi}{\partial x} \quad\Longrightarrow\quad \psi(x, t) = F(x - ct)
+```
+
+**Free particle** (← Schrödinger equation with the classical H = P²/2m):
+
+```latex
+i\hbar\,\frac{\partial\psi}{\partial t} = \frac{1}{2m}\left(-i\hbar\,\frac{\partial}{\partial x}\right)^{2}\psi = -\frac{\hbar^2}{2m}\,\frac{\partial^2\psi}{\partial x^2}
+```
+
+**Dispersion** (← plane wave e^(i(px − Et)/ħ) in the free equation): waves of different length move at different speeds, so a packet spreads. The packet as a whole moves at the group velocity, mv = p.
+
+```latex
+E = \frac{p^2}{2m}, \qquad v_{\text{phase}} = \frac{E}{p} = \frac{p}{2m}, \qquad v_{\text{group}} = \frac{dE}{dp} = \frac{p}{m}
+```
+
+**Particle in a potential** (← classical H; V(X) multiplies by V(x)):
+
+```latex
+H = \frac{P^2}{2m} + V(X), \qquad i\hbar\,\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^2\psi}{\partial x^2} + V(x)\,\psi, \qquad -\frac{\hbar^2}{2m}\,\psi'' + V\psi = E\,\psi
+```
+
+**Probability current** (← Schrödinger equation, V real): probability is conserved locally, like charge.
+
+```latex
+\frac{\partial|\psi|^2}{\partial t} + \frac{\partial j}{\partial x} = 0, \qquad j = \frac{\hbar}{m}\,\mathrm{Im}\Big(\psi^{*}\,\frac{\partial\psi}{\partial x}\Big)
+```
+
+**Ehrenfest theorem** (← Heisenberg equation + [X, P] = iħ): exact for any wave function.
+
+```latex
+[X, H] = \frac{i\hbar}{m}\,P, \quad [P, H] = -i\hbar\,V'(X) \quad\Longrightarrow\quad \frac{d\langle X\rangle}{dt} = \frac{\langle P\rangle}{m}, \qquad \frac{d\langle P\rangle}{dt} = -\big\langle V'(X)\big\rangle
+```
+
+**Classical limit** (← Ehrenfest theorem): Newton's law needs F(⟨x⟩), but the theorem gives ⟨F(x)⟩. They agree when the packet is narrow compared with the scale on which the force changes, and exactly for V of at most second degree. Heavy particles stay narrow; sharp details of V scatter the wave, as a grating scatters light.
+
+```latex
+\langle F(x)\rangle \approx F(\langle x\rangle), \qquad \Delta x\,\Delta v \sim \frac{\hbar}{m}
+```
+
+**Phase is the classical action** (← Schrödinger equation with ψ = A e^(iS/ħ), A and S real): the real part is the Hamilton–Jacobi equation plus a correction of order ħ², so p = ∂S/∂x as in classical mechanics. The imaginary part is the probability current.
+
+```latex
+\frac{\partial S}{\partial t} + \frac{1}{2m}\Big(\frac{\partial S}{\partial x}\Big)^2 + V = \frac{\hbar^2}{2m}\,\frac{A''}{A} \;\xrightarrow{\;\hbar\to0\;}\; \frac{\partial S}{\partial t} + H\Big(x, \frac{\partial S}{\partial x}\Big) = 0
+```
+
+## Harmonic oscillator
+
+**Hamiltonian** (← particle in a potential, V = mω²x²/2):
+
+```latex
+H = \frac{P^2}{2m} + \frac{m\omega^2 X^2}{2}
+```
+
+**Ladder operators** (definition): a lowers the energy by ħω, a† raises it.
+
+```latex
+a = \sqrt{\frac{m\omega}{2\hbar}}\Big(X + \frac{i}{m\omega}\,P\Big), \qquad [a, a^{\dagger}] = 1, \qquad H = \hbar\omega\Big(a^{\dagger}a + \frac12\Big), \qquad [H, a] = -\hbar\omega\,a
+```
+
+**Energy levels** (← ladder operators + H is bounded below): the ladder must stop at a ground state with a|0⟩ = 0. The levels are equally spaced, and the lowest energy is not zero: zero-point energy, required by the uncertainty principle.
+
+```latex
+E_n = \hbar\omega\Big(n + \frac12\Big), \qquad |n\rangle = \frac{(a^{\dagger})^n}{\sqrt{n!}}\,|0\rangle
+```
+
+**Ground state** (← a|0⟩ = 0): a Gaussian, a packet of minimum uncertainty.
+
+```latex
+\psi_0(x) \propto e^{-m\omega x^2/2\hbar}, \qquad \Delta x\,\Delta p = \frac{\hbar}{2}
 ```
