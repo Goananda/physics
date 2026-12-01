@@ -397,7 +397,13 @@ L|\lambda_i\rangle = \lambda_i\,|\lambda_i\rangle
 P(\lambda_i) = \langle A|\lambda_i\rangle\langle\lambda_i|A\rangle = |\langle\lambda_i|A\rangle|^2
 ```
 
-**Measurement** (postulate): a measurement that gives λᵢ leaves the system in |λᵢ⟩. So the apparatus that measures a state also prepares it, and repeating the measurement gives the same result.
+**Measurement** (postulate): a measurement that gives λᵢ leaves the system in |λᵢ⟩. So the apparatus that measures a state also prepares it, and repeating the measurement gives the same result. This "collapse" is expected to follow from the Schrödinger evolution of system + apparatus as one system.
+
+**Composite system** (postulate): the state space of two systems A and I is the tensor product. Its basis is all pairs |a i⟩, orthonormal because states that differ in either subsystem are distinguishable. A general state is any combination of them.
+
+```latex
+S_{AI} = S_A \otimes S_I, \qquad \dim S_{AI} = D_A \cdot D_I, \qquad \langle b\,j|a\,i\rangle = \delta_{ab}\,\delta_{ij}, \qquad |\Psi\rangle = \sum_{a,i} \psi_{ai}\,|a\,i\rangle
+```
 
 **Evolution** (postulate): between measurements, an isolated system evolves by a linear operator U(t). U(t) is the same for every initial state and is set by the system.
 
@@ -431,6 +437,18 @@ P(\lambda_i) = \langle A|\lambda_i\rangle\langle\lambda_i|A\rangle = |\langle\la
 
 ```latex
 LM|i\rangle = l_i m_i|i\rangle = ML|i\rangle \;\text{ for every } |i\rangle \quad\Longleftrightarrow\quad [L, M] = 0
+```
+
+**Observables of a subsystem** (← composite system): act on their own index and leave the other one unchanged. So observables of different subsystems commute and can be measured together.
+
+```latex
+[L_A, M_I] = 0
+```
+
+**Product and entangled states** (definition): in a product state the coefficients factorize, and each subsystem has a state of its own. Any other state is entangled: no state can be assigned to either subsystem alone.
+
+```latex
+\psi_{ai} = \alpha_a\,\beta_i \quad\Longleftrightarrow\quad |\Psi\rangle = \Big(\sum_a \alpha_a|a\rangle\Big)\otimes\Big(\sum_i \beta_i|i\rangle\Big)
 ```
 
 **Probabilities sum to 1** (← unit state + inserting Σ|λᵢ⟩⟨λᵢ|):
@@ -585,4 +603,44 @@ H = \frac{\hbar\omega}{2}\,\vec\sigma\cdot\hat n, \qquad \vec\sigma\cdot\hat n =
 
 ```latex
 \frac{d\langle\sigma_x\rangle}{dt} = -\omega\,\langle\sigma_y\rangle, \qquad \frac{d\langle\sigma_y\rangle}{dt} = \omega\,\langle\sigma_x\rangle, \qquad \frac{d\langle\sigma_z\rangle}{dt} = 0
+```
+
+## Two spins
+
+**Basis** (← composite system): σ is the first spin, τ the second; the first letter in |··⟩ refers to σ. Each operator acts on its own spin as before; the other spin is a spectator.
+
+```latex
+|uu\rangle,\quad |ud\rangle,\quad |du\rangle,\quad |dd\rangle, \qquad |\Psi\rangle = \psi_{uu}|uu\rangle + \psi_{ud}|ud\rangle + \psi_{du}|du\rangle + \psi_{dd}|dd\rangle
+```
+
+**Components of different spins commute** (← observables of a subsystem): any component of one spin can be measured together with any component of the other.
+
+```latex
+[\sigma_n, \tau_m] = 0 \quad \text{for all } n, m \in \{x, y, z\}
+```
+
+**Most states are entangled** (← 2 real parameters per spin): a product state has 2 + 2 = 4 real parameters, a general state 8 − 2 = 6.
+
+**A single spin always points somewhere** (← any spin state is the +1 eigenvector of some σ·n̂): so the three averages cannot all vanish. The same holds for σ in any product state.
+
+```latex
+\langle\vec\sigma\cdot\hat n\rangle = 1 \quad\Longrightarrow\quad (\langle\sigma_x\rangle, \langle\sigma_y\rangle, \langle\sigma_z\rangle) \ne 0
+```
+
+**Singlet** (example): a maximally entangled state.
+
+```latex
+|\text{sing}\rangle = \frac{1}{\sqrt2}\big(|ud\rangle - |du\rangle\big)
+```
+
+**Each spin alone tells nothing** (← averages in the singlet): so the singlet is not a product state.
+
+```latex
+\langle\sigma_x\rangle = \langle\sigma_y\rangle = \langle\sigma_z\rangle = 0 \quad (\text{and the same for } \tau)
+```
+
+**All information is in correlations** (← the singlet is an eigenvector of σ_nτ_n with eigenvalue −1): the same component of the two spins is always opposite. In a product state the average of a product would be the product of averages, here 0.
+
+```latex
+\langle\sigma_x\tau_x\rangle = \langle\sigma_y\tau_y\rangle = \langle\sigma_z\tau_z\rangle = -1
 ```
