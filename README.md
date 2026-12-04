@@ -6,6 +6,8 @@ Published page: https://claude.ai/artifact/AisNsy9XQiq8xJF7vTzUyB
 
 This repository is the source of that page. To change the course, change the files here, build, check and publish. Never edit the built page or the published page by hand: the next build replaces it.
 
+The repository also holds the textbook that is written from the course. It has its own sources, build, checks and published pages, and its own instruction: `textbook/README.md`.
+
 ## What is where
 
 | Path | What it holds |
@@ -15,6 +17,7 @@ This repository is the source of that page. To change the course, change the fil
 | `vendor/katex/` | KaTeX 0.19.1, which typesets the formulas: files of its npm package, unchanged. |
 | `tools/` | `build.py`, `check_formulas.js`, `test_page.py`. |
 | `build/` | What a build writes. Not committed. |
+| `textbook/` | The textbook written from the course, in Russian: its principles, its chapters with their sources and checks, and its build. |
 
 ## The steps of every change
 
