@@ -249,6 +249,21 @@ the real part is the Hamilton–Jacobi equation plus a correction of order ħ²,
 \frac{\partial S}{\partial t} + \frac{1}{2m}\Big(\frac{\partial S}{\partial x}\Big)^2 + V = \frac{\hbar^2}{2m}\,\frac{R''}{R} \;\xrightarrow{\;\hbar\to0\;}\; \frac{\partial S}{\partial t} + H\Big(x, \frac{\partial S}{\partial x}\Big) = 0
 ```
 
+### Levels of a bound motion
+- id: pl.levels
+- kind: consequence
+- tag: ← Counting states inside a closed orbit + Period of a closed orbit; many levels
+- graph label: Bound motion: levels ħω apart
+- rests on: pl.count, hp.period, pl.V, qd.sol
+
+the states with energy below E fill the part of the phase plane inside the classical orbit of energy E. Its area A(E) has room for A/2πħ states. So the n-th level lies where the area reaches about 2πħn, and neighbouring levels differ by the energy that adds one more 2πħ:
+
+```math
+A(E_n) \approx 2\pi\hbar\,n \quad\Longrightarrow\quad E_{n+1} - E_n \approx 2\pi\hbar\,\frac{dE}{dA} = \frac{2\pi\hbar}{T} = \hbar\,\omega
+```
+
+ω = 2π/T is the frequency of the classical motion at that energy. Averages oscillate at the frequencies (E_k − E_j)/ħ (← General solution), and for neighbouring levels this is ω: the classical periodic motion. A motion that repeats after the time T has energies 2πħ/T apart, as a wave that repeats after the length L has momenta 2πħ/L apart. For the harmonic oscillator, whose period is the same at every energy, the levels are equally spaced exactly (see Harmonic oscillator).
+
 ### Sum over paths
 - id: pl.paths
 - kind: consequence
