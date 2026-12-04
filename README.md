@@ -2,9 +2,7 @@
 
 The most fundamental theories of physics as one chain of reasoning. Every idea is stated only after everything it rests on. One page shows the course in two ways: as notes and as a graph of ideas.
 
-Published page: https://claude.ai/artifact/AisNsy9XQiq8xJF7vTzUyB
-
-On GitHub Pages: https://goananda.github.io/physics/
+Published page: https://goananda.github.io/physics/
 
 This repository is the source of that page. To change the course, change the files here, build, check and publish. Never edit the built page or the published page by hand: the next build replaces it.
 
@@ -119,7 +117,7 @@ The page has two published copies, and both are built from the same sources.
 
 **GitHub Pages.** Every push to `main` runs `.github/workflows/pages.yml`: it builds the page and publishes `build/` at https://goananda.github.io/physics/. A build that fails or prints `NOT CHECKED` publishes nothing. Nothing has to be done by hand.
 
-**The Claude artifact.** The published page is a Claude artifact that belongs to the owner of this repository; only a Claude session of the owner can update it.
+**The Claude artifact.** The owner of this repository also keeps the page as a Claude artifact titled “Physics: the full course”; only a Claude session of the owner can update it. Find it among the owner's artifacts (`list_artifacts`).
 
 Publish `build/index.html` as the file `index.html` of that same artifact, as a new version. Do not create a new artifact. With Claude's artifact tools: read the current version of the artifact (`get_artifact`), then `publish_files` with its `slug`, that version as `base_version`, and the file. Leave the title as it is.
 
