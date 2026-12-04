@@ -59,7 +59,7 @@ One function on the state space, the Hamiltonian, fixes the whole law. The law m
 - tag: postulate
 - rests on: sl.state
 
-in mechanics the state is a point (q, p). Here q stands for any coordinates (positions, angles, and so on) and p for their momenta; with d spatial dimensions and n free particles there are d·n of each (constraints reduce the count: a pendulum has one angle).
+in mechanics the state is a point (q, p). Here q stands for any coordinates (positions, angles, and so on) and p for their momenta; with d spatial dimensions and n particles there are d·n of each.
 
 ```math
 \dim(\text{phase space}) = 2\,d\,n
