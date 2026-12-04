@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебник физики, глава 1</title>
+<script>document.documentElement.classList.add('js','math-wait');setTimeout(function(){document.documentElement.classList.remove('math-wait')},3500);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex.css">
+<style>
+/* Учебник физики. Тетрадь в клетку: холодная бумага, чернила, синий акцент.
+   Текст набран Literata, подписи и управление рисунками — IBM Plex Sans, числа — IBM Plex Mono.
+   Колонка текста 700px, рисунки шире, до 940px. Цвета s1–s3 — ряды данных, проверены на различимость. */
+:root{
+  --bg:#eef1f5; --paper:#f8f9fb; --ink:#141b2c; --muted:#5c6577; --line:#c9d1dc; --soft:#e1e6ee;
+  --blue:#2457d6; --amber:#c9781a; --teal:#118a84; --violet:#7644b8; --mark:#f6e2bd;
+  --s1:#2457d6; --s2:#c9781a; --s3:#058d85; --onblue:#ffffff;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1522; --paper:#161d2c; --ink:#e7eaf0; --muted:#9aa4b6; --line:#2d3648; --soft:#1f2838;
+    --blue:#82a6ff; --amber:#f0b64a; --teal:#52d0c6; --violet:#b995f5; --mark:#4b3a17;
+    --s1:#6c93f4; --s2:#d0901e; --s3:#2db1a8; --onblue:#0f1522;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1522; --paper:#161d2c; --ink:#e7eaf0; --muted:#9aa4b6; --line:#2d3648; --soft:#1f2838;
+  --blue:#82a6ff; --amber:#f0b64a; --teal:#52d0c6; --violet:#b995f5; --mark:#4b3a17;
+  --s1:#6c93f4; --s2:#d0901e; --s3:#2db1a8; --onblue:#0f1522;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;overflow-x:hidden;
+  background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:32px 32px}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 110px;background:var(--bg);box-shadow:0 0 0 22px var(--bg)}
+main :is(p,ul,ol,h1,h2,h3,.stmt,.aside,.eq,.tbl,.sum,.kick){max-width:700px}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* верхняя полоса */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.84rem}
+.bar-in{max-width:940px;margin:0 auto;padding:9px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.bar-t{color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar-t span{color:var(--muted);font-weight:400}
+.nav{position:relative;flex:none}
+.nav summary{list-style:none;cursor:pointer;padding:4px 11px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font-weight:500;user-select:none}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary:hover{border-color:var(--blue)}
+.nav[open] summary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav ol{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:8px 0;list-style:none;width:min(340px,calc(100vw - 32px));max-width:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgb(10 18 40 / .18);max-height:70vh;overflow:auto}
+.nav li{margin:0}
+.nav ol a{display:flex;gap:.8em;padding:6px 16px;color:var(--ink);text-decoration:none;line-height:1.35}
+.nav ol a:hover{background:var(--soft)}
+.nav ol a span{color:var(--blue);font-variant-numeric:tabular-nums;min-width:1.9em}
+.prog{height:2px;background:transparent}
+.prog i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+
+/* заголовок главы */
+.head{padding:54px 0 6px}
+.kick{font-family:var(--sans);font-size:.95rem;color:var(--muted);margin:0 0 .5em}
+h1{font-weight:600;font-size:clamp(2.2rem,6vw,3.3rem);line-height:1.06;letter-spacing:-.015em;margin:0 0 .5em;text-wrap:balance}
+.lead{font-size:1.2rem;line-height:1.52;margin:0 0 1em}
+.lead + .lead{margin-top:-.2em}
+
+/* текст */
+h2{font-weight:600;font-size:1.6rem;line-height:1.22;margin:3em 0 .8em;padding-top:.7em;border-top:2px solid var(--ink);text-wrap:balance}
+h2 .num{color:var(--blue);font-variant-numeric:tabular-nums;margin-right:.55em}
+h3{font-weight:600;font-size:1.16rem;line-height:1.3;margin:2em 0 .45em;text-wrap:balance}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.3em;margin:0 0 1.05em}
+li{margin:0 0 .45em}
+.term{font-weight:600;font-style:normal;background:linear-gradient(transparent 60%,var(--mark) 60%);padding:0 1px}
+.nb{white-space:nowrap}
+sub,sup{line-height:0}
+
+ol.steps{list-style:none;counter-reset:st;padding-left:0}
+ol.steps>li{counter-increment:st;position:relative;padding-left:2.4em;margin:0 0 .75em}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:.14em;width:1.6em;height:1.6em;border:1.5px solid var(--blue);color:var(--blue);border-radius:50%;font:600 .8rem/1.5em var(--sans);text-align:center}
+
+/* формулы */
+.m{white-space:nowrap}
+.eq{margin:.9em 0 1.1em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.eq .katex-display{margin:0}
+.eq.tagbelow .katex-display>.katex>.katex-html>.katex-tag{position:static;display:block;text-align:right;margin-top:.15em}
+.eq.tagbelow .katex-display>.katex>.katex-html>.katex-tag>.katex-strut{display:none}
+.eqs{display:flex;flex-wrap:wrap;gap:.5em 2.2em;margin:.9em 0 1.1em;padding:4px 0 4px 1.6em;max-width:700px;overflow-x:auto;overflow-y:hidden}
+.katex{font-size:1.08em}
+.katex-display>.katex{text-align:left;padding-left:1.6em}
+.math-wait :is(.m,.eq){visibility:hidden}
+:is(.m,.eq):not(.done){font-family:var(--mono);font-size:.84em}
+
+/* утверждения: определение, требование, следствие */
+.stmt{background:var(--paper);border-left:3px solid var(--blue);padding:14px 20px 15px;margin:1.5em 0}
+.stmt>p{margin:0 0 .55em;max-width:none}
+.stmt>p:last-child{margin-bottom:0}
+.stmt .nm{font-weight:600;font-size:1.06em;margin-right:.6em}
+.stmt .tg{font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+.stmt.req{border-left-color:var(--amber)}
+.stmt.req .nm{background:linear-gradient(transparent 60%,var(--mark) 60%)}
+.stmt.req .tg{color:var(--ink);font-weight:500}
+.stmt.thm{border-left-color:var(--teal)}
+.aside{font-size:.94rem;line-height:1.56;color:var(--muted);border-left:3px solid var(--line);padding:1px 0 1px 16px;margin:1.3em 0}
+.aside>:last-child{margin-bottom:0}
+.sum{background:var(--paper);border-left:3px solid var(--ink);padding:16px 22px 6px;margin:1.2em 0 1.6em}
+.sum>p{max-width:none;margin:0 0 .85em}
+.sum .tg{font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-left:.5em}
+
+/* таблицы */
+.tscroll{overflow-x:auto;max-width:700px;margin:0 0 1.3em}
+.tbl{border-collapse:collapse;font-family:var(--sans);font-size:.9rem;font-variant-numeric:tabular-nums;margin:0}
+.tbl :is(td,th){padding:6px 16px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.tbl th{font-weight:600;color:var(--muted);font-size:.84rem}
+.tbl.c :is(td,th){text-align:center;padding:6px 12px}
+.tbl.c :is(td,th):first-child{text-align:left;padding-left:0;color:var(--muted);font-weight:500}
+
+/* рисунки */
+.fig{margin:1.9em 0 2.3em;padding:0}
+.stage{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 16px 14px;min-height:120px}
+.stage>*+*{margin-top:12px}
+figcaption{font-family:var(--sans);font-size:.88rem;line-height:1.5;color:var(--muted);margin:10px 0 0;max-width:820px}
+figcaption b{color:var(--ink);font-weight:600}
+.cv{position:relative;display:flex;justify-content:center;line-height:0}
+.cv canvas{display:block}
+.cvwrap{position:relative;line-height:0}
+svg.gs{display:block;margin:0 auto;max-width:100%;overflow:visible;font-family:var(--sans);user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-start}
+.row>*{min-width:0}
+.grow{flex:1 1 260px}
+
+/* управление */
+.controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-family:var(--sans);font-size:.88rem;color:var(--muted);line-height:1.3}
+.controls .sp{flex:1 1 auto}
+button,select{font:500 .86rem/1.25 var(--sans);color:var(--ink)}
+button{padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+button.pri{background:var(--blue);border-color:var(--blue);color:var(--onblue);min-width:5.4em}
+button.pri:hover{filter:brightness(1.08)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--bg)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+select{padding:5px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.ctl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--ink);max-width:100%}
+.ctl output{font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--muted);min-width:3em;white-space:nowrap}
+input[type=range]{accent-color:var(--blue);width:150px;max-width:44vw;margin:0}
+input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.note{font-family:var(--sans);font-size:.9rem;line-height:1.5;color:var(--ink);margin:0;max-width:none}
+.note b{font-weight:600}
+.note .mu,.mu{color:var(--muted)}
+.note.warn{border-left:3px solid var(--amber);padding-left:12px}
+.note.hintline{margin-top:6px;min-height:3em}   /* высота под две строки: подсказка меняется во время переноса стрелки, а рисунок при этом не должен прыгать */
+.note.ok{border-left:3px solid var(--teal);padding-left:12px}
+.num{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ручки для перетаскивания поверх рисунка */
+.hd{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none}
+.hd:hover{border:0}
+.hd:active{cursor:grabbing}
+.hd:focus-visible{outline:2px solid var(--amber);outline-offset:-8px}
+
+/* схемы состояний */
+.gs .ed path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.gs .ed polygon{fill:var(--ink)}
+.gs .ed.bad path{stroke:var(--amber);stroke-width:2.2}
+.gs .ed.bad polygon{fill:var(--amber)}
+.gs .ed.dim{opacity:.28}
+.gs .ed.tmp path{stroke:var(--blue);stroke-width:2.4;stroke-dasharray:5 4}
+.gs .ed.tmp.snap path{stroke-dasharray:none}
+.gs .ed.tmp polygon{fill:var(--blue)}
+.gs .ed.tmp{pointer-events:none}
+/* стрелки, которые можно переносить: вдоль каждой лежит широкая невидимая полоса .hit */
+.gs g.ed .hit{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke}
+.gs g.ed circle.hit{fill:transparent;stroke:none;pointer-events:fill}
+.gs .ed.grab{cursor:grab;touch-action:manipulation}
+.gs:not(.carrying) .ed.grab:hover path:not(.hit),.gs .ed.hot path:not(.hit),.gs .ed.held path:not(.hit){stroke:var(--blue);stroke-width:2.8}
+.gs:not(.carrying) .ed.grab:hover polygon,.gs .ed.hot polygon,.gs .ed.held polygon{fill:var(--blue)}
+.gs .ed.ghost{opacity:.22}
+.gs.carrying,.gs.carrying .ed.grab,.gs.carrying .nd.drag{cursor:grabbing}
+.gs{-webkit-user-select:none;user-select:none}
+.gs .tk{pointer-events:none}
+.gs .nd circle.b{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.gs .nd text{fill:var(--ink);font-weight:500;text-anchor:middle;dominant-baseline:central}
+.gs .nd.cur circle.b{fill:var(--blue);stroke:var(--blue)}
+.gs .nd.cur text{fill:var(--onblue)}
+.gs .nd.cur .pip{stroke:var(--onblue)}
+.gs .nd.cur .pip.on{fill:var(--onblue)}
+.gs .nd.empty circle.b{stroke-dasharray:3 3;stroke:var(--muted)}
+.gs .nd.empty text{fill:var(--muted)}
+.gs .nd.target circle.b{stroke:var(--blue);stroke-width:3}
+.gs .nd.act{cursor:pointer}
+.gs .nd.act:hover circle.b{stroke-width:2.6}
+.gs .nd.drag{cursor:grab;touch-action:none}
+.gs .nd:focus,svg:focus:not(:focus-visible){outline:none}   /* у рисунков SVG браузер рисует рамку и после нажатия мышью; оставляем её только для клавиатуры */
+.gs .nd:focus-visible circle.b{stroke:var(--amber);stroke-width:3}
+.gs .pip{fill:none;stroke:var(--ink);stroke-width:1.1}
+.gs .pip.on{fill:var(--ink)}
+.gs .run{fill:var(--blue);stroke:var(--paper);stroke-width:2}
+.gs .tk circle{fill:var(--s1);stroke:var(--paper);stroke-width:1.5}
+.gs .tk text{fill:var(--onblue);font-size:10px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.gs .lab{fill:var(--muted);font-size:12px;text-anchor:middle}
+.gs .ring{fill:none;stroke:var(--line);stroke-width:1}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 18px}
+.mini>div{text-align:center;font-family:var(--sans);font-size:.86rem;line-height:1.4;color:var(--muted)}
+.mini b{display:block;color:var(--ink);font-weight:600;margin-top:2px}
+.mini .okm{color:var(--teal)} .mini .nom{color:var(--amber)}
+
+/* монета */
+.coin{width:74px;height:74px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 1.7rem/1 var(--serif);background:var(--paper);color:var(--ink);cursor:pointer;flex:none;padding:0;transition:transform .16s ease-in}
+.coin.h{background:var(--ink);color:var(--paper)}
+.coin.flip{transform:scaleX(.04)}
+.coin:hover{border-color:var(--ink)}
+
+/* лента истории */
+.strip{display:flex;gap:0;overflow-x:auto;font-family:var(--sans);font-size:.82rem;border:1px solid var(--line);background:var(--bg);scrollbar-width:thin}
+.strip .hdr,.strip .cell{display:grid;grid-auto-rows:minmax(26px,auto);align-items:center;flex:none}
+.strip .hdr{position:sticky;left:0;z-index:1;background:var(--bg);border-right:1px solid var(--line);padding:0 10px;color:var(--muted);text-align:left}
+.strip .cell{min-width:42px;padding:0 6px;text-align:center;border-right:1px solid var(--soft);font-variant-numeric:tabular-nums}
+.strip .cell.last{background:var(--paper)}
+.strip .cell>*,.strip .hdr>*{border-bottom:1px solid var(--soft);align-self:stretch;display:flex;align-items:center;justify-content:center;gap:.28em;white-space:nowrap}
+.strip .hdr>*{justify-content:flex-start}
+.strip .cell>:last-child,.strip .hdr>:last-child{border-bottom:0}
+.strip .n{color:var(--muted);font-family:var(--mono);font-size:.76rem}
+.strip .hi{font-weight:600;background:var(--mark)}
+.strip .hdr .hi{font-weight:500;color:var(--ink)}
+
+/* закон таблицей */
+.lawtab{display:flex;gap:4px;align-items:end;font-family:var(--sans);font-size:.86rem}
+.lawtab .lt{display:grid;grid-template-rows:auto auto;gap:3px;text-align:center;flex:0 1 46px;min-width:0}
+.lawtab .lt span{color:var(--muted);font-variant-numeric:tabular-nums}
+.lawtab .lh{display:grid;grid-template-rows:auto auto;gap:3px;color:var(--muted);margin-right:6px;text-align:right;line-height:2;flex:none;font-family:var(--serif);font-style:italic}
+.lawtab select{width:100%;padding:5px 2px;text-align:center}
+.lawcap{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin:0 0 -6px}
+
+/* большие числа и сравнение */
+.bignum{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.5;margin:0;overflow-wrap:anywhere;color:var(--ink);max-width:none}
+.bignum b{font-family:var(--sans);font-weight:600;margin-right:.4em}
+.ladder{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.86rem;line-height:1.35;max-width:none}
+.ladder li{display:grid;grid-template-columns:5.6em 1fr;gap:10px;padding:4px 8px;margin:0;border-bottom:1px solid var(--soft);color:var(--muted)}
+.ladder li span:first-child{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.ladder li.me{background:var(--ink);color:var(--paper);border-bottom-color:var(--ink);font-weight:500}
+.ladder li.me span:first-child{color:var(--paper)}
+
+/* график */
+.chart{position:relative;font-family:var(--sans)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid{stroke:var(--soft);stroke-width:1}
+.chart .axis{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.chart text.t{fill:var(--ink);font-size:12px;font-weight:500}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .cur{stroke:var(--ink);stroke-width:1}
+.chart .cross{stroke:var(--muted);stroke-width:1}
+.chart .dot{stroke:var(--paper);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--sans);font-size:.84rem;color:var(--ink);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 9px;font-size:.8rem;line-height:1.45;color:var(--muted);white-space:nowrap;box-shadow:0 4px 14px rgb(10 18 40 / .14);z-index:3}
+.tip b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;height:0;border-top:2px solid var(--c);vertical-align:middle;margin-right:6px}
+details.tv{font-family:var(--sans);font-size:.84rem;color:var(--muted)}
+details.tv summary{cursor:pointer;width:fit-content}
+details.tv .tbl{margin-top:8px;font-size:.84rem}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 16px 80px}
+  .bar-in{padding:8px 16px}
+  .head{padding-top:36px}
+  .stage{margin:0 -16px;padding:14px 12px 12px}
+  h2{font-size:1.42rem}
+  .katex-display>.katex{padding-left:.4em}
+  .eqs{padding-left:.4em}
+  .note.hintline{min-height:6em}
+}
+
+</style>
+</head>
+<body>
+<div class="bar">
+<div class="bar-in">
+<a class="bar-t" href="#top">Глава 1. Состояние и закон</a>
+<details class="nav">
+<summary>Разделы</summary>
+<ol>
+<li><a href="#sistema"><span>1.1</span>Система и её состояния</a></li>
+<li><a href="#zakon"><span>1.2</span>Закон</a></li>
+<li><a href="#determinizm"><span>1.3</span>Детерминизм</a></li>
+<li><a href="#informaciya"><span>1.4</span>Сохранение информации</a></li>
+<li><a href="#cikly"><span>1.5</span>Циклы</a></li>
+<li><a href="#velichiny"><span>1.6</span>Сохраняющиеся величины</a></li>
+<li><a href="#nepreryvnye"><span>1.7</span>От монеты к планете</a></li>
+<li><a href="#haos"><span>1.8</span>Точность и хаос</a></li>
+<li><a href="#ostaetsya"><span>1.9</span>Что хаос не может отнять</a></li>
+<li><a href="#itog"><span></span>Итог главы</a></li>
+</ol>
+</details>
+</div>
+<div class="prog" aria-hidden="true"><i></i></div>
+</div>
+<main class="wrap" id="top">
+<header class="head">
+<p class="kick">Часть I. Классическая механика. Глава 1</p>
+<h1>Состояние и закон</h1>
+<p class="lead">Полное солнечное затмение 2 августа 2027 года начнётся в секунду, которая известна уже сегодня, а таблицы затмений составлены на тысячи лет вперёд. Какой стороной упадёт подброшенная монета, не знает никто, хотя её полёт длится полсекунды.</p>
+<p class="lead">И Луна, и монета подчиняются одним и тем же законам механики. Чтобы понять, откуда такая разница, начнём с вопроса, который кажется детским: что значит «знать, что происходит сейчас».</p>
+</header>
+
+<section>
+<h2 id="sistema"><span class="num">1.1</span>Система и её состояния</h2>
+
+<p>Физика никогда не описывает весь мир сразу. Она выбирает часть мира, за которой будет следить: монету, маятник, Солнечную систему. Эту часть называют <dfn class="term">системой</dfn>, а обо всём остальном на время забывают.</p>
+
+<p>Возьмём монету, лежащую на столе, и будем следить только за одним: какой стороной вверх она лежит. Возможностей две, орёл и решка; обозначим их буквами О и Р. Каждая такая возможность — это состояние системы.</p>
+
+<div class="stmt" id="def-sostoyanie">
+<p><span class="nm">Состояние</span><span class="tg">определение</span></p>
+<p>Состояние системы — это всё, что нужно знать о ней в данный момент, чтобы предсказать её будущее. Все возможные состояния вместе образуют <dfn class="term">пространство состояний</dfn>.</p>
+</div>
+
+<p>В определении есть слова, которые пока висят в воздухе: «предсказать будущее». Предсказывать можно, только зная правило, по которому система меняется. Оно появится в следующем разделе, и тогда определение заработает в полную силу. Пока будем понимать состояние как ответ на вопрос «в каком из возможных положений система находится сейчас».</p>
+
+<p>Перечень возможностей удобно записывать на языке множеств. <dfn class="term">Множество</dfn> — это набор различных предметов, которые называют его элементами. Элементы перечисляют в фигурных скобках через запятую, и порядок перечисления не важен. Пространство состояний принято обозначать буквой <span class="m">S</span>. Для монеты</p>
+
+<div class="eq">S = \{\text{О},\ \text{Р}\}.</div>
+
+<p>Запись <span class="m">\text{О} \in S</span> читается «О принадлежит <span class="m">S</span>» и означает, что О — один из элементов множества. Число элементов обозначают <span class="m">|S|</span>; у монеты <span class="m">|S| = 2</span>.</p>
+
+<p>Второй пример — колёсико механического счётчика, на ободе которого написаны цифры от 0 до 5. Его состояние — цифра, которая стоит напротив окошка:</p>
+
+<div class="eq">S = \{0,\ 1,\ 2,\ 3,\ 4,\ 5\}, \qquad |S| = 6.</div>
+
+<figure class="fig" id="fig-1">
+<div class="stage" data-w="states"></div>
+<figcaption><b>Рис. 1.</b> Состояния будем рисовать кружками. В пространстве состояний монеты два элемента, в пространстве состояний колёсика шесть.</figcaption>
+</figure>
+
+<p>Слово «пространство» не должно сбивать с толку. В этих примерах в нём нет ни расстояний, ни направлений: это полный список возможностей, и только.</p>
+
+<p>Что считать состоянием, зависит от того, за чем мы решили следить. У настоящей монеты есть ещё место на столе, температура, царапины. Мы их отбросили и получили <dfn class="term">модель</dfn>: упрощённое описание, в котором оставлено только существенное для задачи. Годится ли модель, выяснится, когда появится закон: в состоянии должно быть достаточно сведений, чтобы закон мог по ним работать.</p>
+
+<h3>Несколько монет</h3>
+
+<p>Положим рядом две монеты, рублёвую и двухрублёвую, чтобы их нельзя было перепутать. Состояние такой системы — пара букв: первая говорит о рублёвой монете, вторая о двухрублёвой. Всего пар четыре:</p>
+
+<div class="eq">S = \{\text{ОО},\ \text{ОР},\ \text{РО},\ \text{РР}\}.</div>
+
+<p>Четыре — это дважды два. У первой монеты две возможности, и при каждой из них у второй тоже две. Третья монета снова удвоит перечень: к каждому из четырёх состояний можно приписать О или Р, и получится <span class="m">2 \cdot 2 \cdot 2 = 8</span>. Каждая новая монета удваивает число состояний, поэтому у <span class="m">N</span> монет их</p>
+
+<div class="eq">|S| = \underbrace{2 \cdot 2 \cdot \ldots \cdot 2}_{N\ \text{раз}} = 2^N.</div>
+
+<p>Запись <span class="m">2^N</span> читается «два в степени <span class="m">N</span>» и означает произведение <span class="m">N</span> двоек.</p>
+
+<p>То же рассуждение годится для любых систем. Если у одной системы <span class="m">a</span> состояний, а у другой <span class="m">b</span>, то у пары, составленной из них, <span class="m">a \cdot b</span> состояний: каждое состояние первой сочетается с каждым состоянием второй. Монета и колёсико вместе имеют <span class="m">2 \cdot 6 = 12</span> состояний. Это <dfn class="term">правило произведения</dfn>; им мы ещё воспользуемся.</p>
+
+<figure class="fig" id="fig-2">
+<div class="stage" data-w="ncoins"></div>
+<figcaption><b>Рис. 2.</b> Каждая клетка — одно состояние <i>N</i> монет: тёмный кружок означает орла, светлый решку. Каждая добавленная монета делит все клетки пополам. Ползунок меняет число монет от 1 до 300; под рисунком число состояний сравнивается с другими большими числами.</figcaption>
+</figure>
+
+<p>Степени двойки растут с пугающей скоростью. У десяти монет 1024 состояния, у двадцати больше миллиона. У сотни монет состояний <span class="m">2^{100} \approx 1{,}27 \cdot 10^{30}</span>. Запись <span class="m">10^{30}</span> означает единицу с тридцатью нулями; это больше, чем атомов в теле человека. А у 266 монет состояний больше, чем атомов в наблюдаемой Вселенной, которых, по оценкам, около <span class="m">10^{80}</span>.</p>
+
+<p>Пространства состояний даже у скромных систем бывают чудовищно велики, и перебрать их по одному нельзя. Нужны способы рассуждать обо всех состояниях сразу.</p>
+</section>
+
+<section>
+<h2 id="zakon"><span class="num">1.2</span>Закон</h2>
+
+<p>Монета, которая лежит на столе, скучна: с ней ничего не происходит. Физика начинается, когда система меняется со временем. Устроим время самым простым способом: будем смотреть на систему через равные промежутки, например раз в секунду. Моменты наблюдения занумеруем целыми числами <span class="m">n = 0, 1, 2, 3</span> и так далее. Момент <span class="m">n = 0</span> считается начальным.</p>
+
+<p>Состояние в момент <span class="m">n</span> обозначим <span class="m">s_n</span>. Маленькая буква внизу называется индексом и служит номерком: <span class="m">s_0</span> — состояние в начальный момент, <span class="m">s_1</span> — через один шаг, <span class="m">s_2</span> — через два. Вся история системы записывается последовательностью</p>
+
+<div class="eq">s_0,\ s_1,\ s_2,\ s_3,\ \ldots</div>
+
+<div class="stmt" id="def-zakon">
+<p><span class="nm">Закон</span><span class="tg">определение</span></p>
+<p>Закон — это правило, которое по состоянию системы в данный момент определяет её состояние в следующий момент. Закон сдвигает состояние вперёд во времени.</p>
+</div>
+
+<p>Для монеты легко придумать два закона. Первый: ничего не менять. Орёл остаётся орлом, решка решкой, и история выглядит как ООООО… или РРРРР… Второй: каждую секунду переворачивать. Тогда история выглядит как ОРОРО… или РОРОР…</p>
+
+<p>Закон удобно рисовать стрелками: из каждого состояния стрелка ведёт в то состояние, которое наступит следом.</p>
+
+<figure class="fig" id="fig-3">
+<div class="stage" data-w="coin"></div>
+<figcaption><b>Рис. 3.</b> Монета и два её закона. Закрашенный кружок показывает нынешнее состояние. Кнопка «Шаг» применяет закон один раз, внизу записывается история. Начальное состояние меняется нажатием на монету или на кружок.</figcaption>
+</figure>
+
+<h3>Закон как функция</h3>
+
+<p>Математики называют такое правило <dfn class="term">функцией</dfn> или <dfn class="term">отображением</dfn>. Функция — это любое правило, которое каждому элементу одного множества сопоставляет ровно один элемент другого множества или того же самого. Привычные функции вроде <span class="m">y = x^2</span> сопоставляют числу число. Закон сопоставляет состоянию состояние. Обозначим его буквой <span class="m">f</span>. Запись</p>
+
+<div class="eq">f\colon S \to S</div>
+
+<p>читается «<span class="m">f</span> отображает <span class="m">S</span> в <span class="m">S</span>». Состояние, в которое закон переводит состояние <span class="m">s</span>, обозначают <span class="m">f(s)</span>.</p>
+
+<p>Функцию на маленьком множестве можно задать таблицей. Вот таблица закона «переворачивать»:</p>
+
+<div class="tscroll"><table class="tbl c">
+<tr><th>состояние <i>s</i></th><td>О</td><td>Р</td></tr>
+<tr><th>следующее состояние <i>f</i>(<i>s</i>)</th><td>Р</td><td>О</td></tr>
+</table></div>
+
+<p>В ней записано, что <span class="m">f(\text{О}) = \text{Р}</span> и <span class="m">f(\text{Р}) = \text{О}</span>. Таблица и картинка со стрелками говорят одно и то же: стрелка из <span class="m">s</span> ведёт в <span class="m">f(s)</span>.</p>
+
+<p>Теперь закон записывается одной строкой:</p>
+
+<div class="eq">s_{n+1} = f(s_n). \tag{1.1}</div>
+
+<p>Читается это так: чтобы получить состояние в следующий момент, нужно применить <span class="m">f</span> к нынешнему состоянию. Формула верна для любого <span class="m">n</span>, поэтому из неё разматывается вся история:</p>
+
+<div class="eqs"><span class="m">s_1 = f(s_0),</span><span class="m">s_2 = f(s_1) = f(f(s_0)),</span><span class="m">s_3 = f(s_2) = f(f(f(s_0))).</span></div>
+
+<p>Чтобы не громоздить скобки, применение функции <span class="m">n</span> раз подряд обозначают <span class="m">f^{\,n}</span>:</p>
+
+<div class="eq">s_n = f^{\,n}(s_0). \tag{1.2}</div>
+
+<p>Здесь <span class="m">n</span> вверху — не показатель степени, а число повторений: <span class="m">f^{\,3}(s)</span> означает <span class="m">f(f(f(s)))</span>.</p>
+
+<p>Формула (1.2) и есть предсказание. Зная начальное состояние <span class="m">s_0</span> и закон <span class="m">f</span>, мы знаем состояние в любой будущий момент. Теперь понятно, что значили слова «всё, что нужно знать» в определении состояния: на вход закону подаётся состояние и больше ничего. Если бы для предсказания требовались ещё какие‑то сведения о системе, их пришлось бы включить в состояние.</p>
+
+<h3>Числа вместо букв</h3>
+
+<p>С буквами нельзя вычислять, с числами можно. Сопоставим орлу число <span class="m">+1</span>, решке число <span class="m">-1</span> и обозначим это число греческой буквой <span class="m">\sigma</span> (сигма). Состояние монеты в момент <span class="m">n</span> теперь описывается числом <span class="m">\sigma_n</span>, равным <span class="m">+1</span> или <span class="m">-1</span>. Историю ОРОРО… с рисунка 3 можно переписать числами:</p>
+
+<div class="tscroll"><table class="tbl c">
+<tr><th>шаг <i>n</i></th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>состояние <i>s<sub>n</sub></i></th><td>О</td><td>Р</td><td>О</td><td>Р</td><td>О</td><td>Р</td></tr>
+<tr><th>число <i>σ<sub>n</sub></i></th><td>+1</td><td>−1</td><td>+1</td><td>−1</td><td>+1</td><td>−1</td></tr>
+</table></div>
+
+<p>Закон «переворачивать» на каждом шаге меняет знак этого числа:</p>
+
+<div class="eq">\sigma_{n+1} = -\sigma_n. \tag{1.3}</div>
+
+<p>Проследим несколько шагов:</p>
+
+<div class="eqs"><span class="m">\sigma_1 = -\sigma_0,</span><span class="m">\sigma_2 = -\sigma_1 = -(-\sigma_0) = \sigma_0,</span><span class="m">\sigma_3 = -\sigma_2 = -\sigma_0.</span></div>
+
+<p>Каждый шаг умножает число на <span class="m">-1</span>, так что за <span class="m">n</span> шагов оно умножится на <span class="m">-1</span> ровно <span class="m">n</span> раз:</p>
+
+<div class="eq">\sigma_n = (-1)^n\,\sigma_0. \tag{1.4}</div>
+
+<p>Число <span class="m">(-1)^n</span> равно <span class="m">+1</span> при чётном <span class="m">n</span> и <span class="m">-1</span> при нечётном, потому что каждая пара минусов даёт плюс. Формула (1.4) заменяет <span class="m">n</span> шагов одним вычислением. Через 1&nbsp;000&nbsp;001 шаг монета будет лежать не той стороной, что вначале, потому что это число нечётное; делать миллион шагов, чтобы это узнать, не понадобилось.</p>
+
+<p>Для закона «ничего не менять» всё ещё проще: <span class="m">\sigma_{n+1} = \sigma_n</span>, и потому <span class="m">\sigma_n = \sigma_0</span> при любом <span class="m">n</span>.</p>
+
+<h3>Шесть состояний по кругу</h3>
+
+<p>Пусть теперь колёсико счётчика раз в секунду поворачивается на одно деление: после 0 идёт 1, после 1 идёт 2, а после 5 снова 0. Закон «прибавить единицу» почти годится, мешает только возврат с пятёрки на ноль. Для таких случаев есть арифметика остатков.</p>
+
+<p>Запись <span class="m">a \bmod m</span> означает остаток от деления <span class="m">a</span> на <span class="m">m</span>. Например, <span class="m">17 \bmod 6 = 5</span>, потому что <span class="m">17 = 6 \cdot 2 + 5</span>: шестёрка помещается в семнадцати два раза, и ещё пять остаётся. Остаток всегда лежит между 0 и <span class="m">m - 1</span>. С такой арифметикой все знакомы по часам: через 5 часов после 10 часов стрелка покажет 3, потому что <span class="m">(10 + 5) \bmod 12 = 3</span>.</p>
+
+<p>Закон колёсика:</p>
+
+<div class="eq">s_{n+1} = (s_n + 1) \bmod 6. \tag{1.5}</div>
+
+<p>Пока <span class="m">s_n</span> меньше 5, остаток ничего не меняет, а при <span class="m">s_n = 5</span> получается <span class="m">6 \bmod 6 = 0</span>. За <span class="m">n</span> шагов единица прибавится <span class="m">n</span> раз, а полные обороты по шесть делений остаток отбросит:</p>
+
+<div class="eq">s_n = (s_0 + n) \bmod 6. \tag{1.6}</div>
+
+<p>Пусть колёсико стояло на четвёрке; найдём, где оно окажется через сто шагов. По формуле (1.6)</p>
+
+<div class="eqs"><span class="m">s_{100} = (4 + 100) \bmod 6 = 104 \bmod 6 = 2,</span><span class="m">\text{потому что}\ \ 104 = 6 \cdot 17 + 2.</span></div>
+
+<p>Колёсико будет показывать двойку. За сто шагов оно сделало семнадцать полных оборотов, но считать их по одному не пришлось.</p>
+
+<figure class="fig" id="fig-4">
+<div class="stage" data-w="wheel"></div>
+<figcaption><b>Рис. 4.</b> Колёсико с законом «прибавить единицу». Ползунок задаёт число шагов <i>n</i>, и состояние сразу вычисляется по формуле (1.6). Начальное состояние выбирается нажатием на кружок.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2 id="determinizm"><span class="num">1.3</span>Детерминизм: <span class="nb">одна стрелка</span> из каждого состояния</h2>
+
+<p>У всех законов, которые мы до сих пор рисовали, из каждого состояния выходит ровно одна стрелка. Именно это позволяет предсказывать: каким бы ни было состояние сейчас, следующее определено однозначно. Такие законы называют <dfn class="term">детерминированными</dfn>, от латинского determinare, «определять». Будущее детерминированной системы полностью определено её настоящим.</p>
+
+<p>Нарушить это свойство можно двумя способами.</p>
+
+<figure class="fig" id="fig-5">
+<div class="stage" data-w="notlaws"></div>
+<figcaption><b>Рис. 5.</b> Два правила, которые законами не являются. Слева из состояния 1 выходят две стрелки: попав в него, система может пойти и в 0, и в 2, а правило не говорит куда. Справа из состояния 2 не выходит ничего: правило неполно.</figcaption>
+</figure>
+
+<p>На языке функций детерминизм заложен в самом определении. Функция сопоставляет каждому <span class="m">s</span> ровно одно значение <span class="m">f(s)</span>, не два и не ноль. Поэтому слова «закон есть функция из <span class="m">S</span> в <span class="m">S</span>» и слова «из каждого состояния выходит ровно одна стрелка» означают одно и то же.</p>
+
+<p>Все законы классической физики детерминированы. Случайность, с которой мы встречаемся в жизни, например при бросании монеты, появляется по другой причине; до неё дойдёт очередь в разделе 1.8.</p>
+
+<h3>Сколько существует законов</h3>
+
+<p>Сосчитаем, сколько разных детерминированных законов можно задать на пространстве из <span class="m">N</span> состояний. Задать закон — значит для каждого состояния выбрать, куда ведёт его стрелка. Для первого состояния есть <span class="m">N</span> вариантов, для второго тоже <span class="m">N</span>, и так для каждого из <span class="m">N</span> состояний. Выборы независимы, поэтому по правилу произведения число законов равно</p>
+
+<div class="eq">\underbrace{N \cdot N \cdot \ldots \cdot N}_{N\ \text{раз}} = N^N.</div>
+
+<p>Для монеты это <span class="m">2^2 = 4</span> закона, для колёсика <span class="m">6^6 = 46\,656</span>. Два из четырёх законов монеты нам уже знакомы. Вот все четыре.</p>
+
+<figure class="fig" id="fig-6">
+<div class="stage" data-w="coinlaws"></div>
+<figcaption><b>Рис. 6.</b> Все четыре детерминированных закона для системы с двумя состояниями.</figcaption>
+</figure>
+
+<p>Законы «всегда орёл» и «всегда решка» безупречно детерминированы: будущее известно точно. После первого же шага монета лежит орлом вверх и останется так навсегда. И всё‑таки физика такие законы отвергает. Чем они плохи, видно, если посмотреть не в будущее, а в прошлое.</p>
+</section>
+
+<section>
+<h2 id="informaciya"><span class="num">1.4</span>Сохранение информации: одна стрелка в каждое состояние</h2>
+
+<p>Пусть действует закон «всегда орёл», и мы видим монету, лежащую орлом вверх. Узнать, какой стороной она лежала секунду назад, невозможно: в состояние О ведут две стрелки, из О и из Р, и оба прошлых одинаково годятся. Закон стёр различие между двумя состояниями. Сведения о том, как лежала монета, исчезли из мира этой модели бесследно. А в состояние Р не ведёт ни одна стрелка: попасть в него нельзя, с него можно только начать.</p>
+
+<p>Детерминизм требует, чтобы настоящее определяло будущее. Физика требует большего: настоящее должно определять и прошлое.</p>
+
+<div class="stmt req" id="req-informaciya">
+<p><span class="nm">Сохранение информации</span><span class="tg">требование к любому закону</span></p>
+<p>В каждое состояние ведёт ровно одна стрелка, и из каждого состояния выходит ровно одна. Траектории не сливаются и не разветвляются, поэтому нынешнее состояние определяет и будущее, и прошлое.</p>
+</div>
+
+<p><dfn class="term">Траекторией</dfn> называют путь системы по пространству состояний: последовательность состояний, которые она проходит одно за другим. Если бы две траектории слились, по общему состоянию нельзя было бы восстановить, какой из них система пришла. Если бы траектория разветвилась, нельзя было бы сказать, куда система пойдёт.</p>
+
+<p>Название объясняется так. Информация здесь означает различие: то, чем одно состояние отличается от другого. Закон, сохраняющий информацию, никогда не стирает различий. Если два состояния различны сейчас, они были различны раньше и останутся различными всегда. Формулой это записывается так: если <span class="m">s \neq s'</span>, то <span class="m">f(s) \neq f(s')</span>. Штрих у буквы <span class="m">s'</span> означает просто «какое‑то другое состояние».</p>
+
+<p>Слово «требование» выбрано не случайно. Это не теорема, которую можно доказать, и не определение. Это условие, которое физики предъявляют к любому закону, претендующему на роль фундаментального. Законы механики, с которых начинается этот курс, ему удовлетворяют. В школьных учебниках о нём обычно молчат, хотя это один из самых глубоких принципов физики.</p>
+
+<h3>Одно условие из двух</h3>
+
+<p>В требовании два условия: в каждое состояние входит не больше одной стрелки (нет слияний) и не меньше одной (нет недостижимых состояний). Для системы с конечным числом состояний достаточно проверить любое одно из них, второе выполнится само. Убедимся в этом подсчётом.</p>
+
+<p>Пусть состояний <span class="m">N</span>. Закон детерминирован, поэтому стрелок тоже ровно <span class="m">N</span>: по одной из каждого состояния. Каждая стрелка где‑то заканчивается. Обозначим <span class="m">k(s)</span> число стрелок, входящих в состояние <span class="m">s</span>. Если сложить эти числа по всем состояниям, каждая стрелка будет сосчитана один раз, там, где она заканчивается:</p>
+
+<div class="eq">\sum_{s \in S} k(s) = N.</div>
+
+<p>Большая греческая буква <span class="m">\Sigma</span> (сигма) — знак суммы; под ней написано, по чему складывать. Здесь складываются числа <span class="m">k(s)</span> для всех <span class="m">s</span> из <span class="m">S</span>.</p>
+
+<p>Допустим, что слияний нет: каждое <span class="m">k(s)</span> равно 0 или 1. В сумме <span class="m">N</span> слагаемых, каждое не больше единицы, а сумма равна <span class="m">N</span>. Так бывает, только если все слагаемые равны единице: стоит хоть одному оказаться нулём, и сумма будет меньше <span class="m">N</span>. Значит, в каждое состояние входит ровно одна стрелка.</p>
+
+<p>Допустим теперь, что нет недостижимых состояний: каждое <span class="m">k(s)</span> не меньше 1. Слагаемых <span class="m">N</span>, каждое не меньше единицы, а сумма равна <span class="m">N</span>. Стоит хоть одному оказаться больше единицы, и сумма превысит <span class="m">N</span>. Значит, и в этом случае все <span class="m">k(s)</span> равны единице.</p>
+
+<p>Итак, в конечной системе слияние двух состояний обязательно оставляет какое‑то состояние без входящих стрелок, и наоборот. На рисунке 6 это видно: у закона «всегда орёл» в О входят две стрелки, зато в Р ни одной.</p>
+
+<h3>Закон, запущенный назад</h3>
+
+<p>Если закон сохраняет информацию, его можно обратить: развернуть все стрелки. Получится новый закон, который по нынешнему состоянию выдаёт предыдущее. Его называют <dfn class="term">обратной функцией</dfn> и обозначают <span class="m">f^{-1}</span> (читается «эф в минус первой»); здесь <span class="m">-1</span> опять не показатель степени, а знак обращения. По определению</p>
+
+<div class="eq">f^{-1}(f(s)) = s.</div>
+
+<p>Шаг вперёд и шаг назад возвращают в исходное состояние. Закон, у которого есть обратный, называют <dfn class="term">обратимым</dfn>. Слова «закон обратим» и «закон сохраняет информацию» означают одно и то же.</p>
+
+<p>Для закона «переворачивать» обратным будет он сам: чтобы вернуть перевёрнутую монету, её нужно перевернуть ещё раз. Для колёсика обратный закон — «вычесть единицу»:</p>
+
+<div class="eq">s_{n-1} = (s_n - 1) \bmod 6.</div>
+
+<p>Из нуля при этом получается <span class="m">(0 - 1) \bmod 6 = 5</span>, потому что <span class="m">-1 = 6 \cdot (-1) + 5</span>: остаток по‑прежнему берётся между 0 и 5. С обратным законом прошлое вычисляется так же уверенно, как будущее. Формула (1.6) остаётся верной и при отрицательных <span class="m">n</span>: момент <span class="m">n = -3</span> отстоит от начального на три шага назад.</p>
+
+<p>У закона «всегда орёл» обратного нет. Разворот стрелок даёт картинку, на которой из О выходят две стрелки, а из Р ни одной: это в точности два нарушения с рисунка 5. Необратимый закон, прочитанный назад, перестаёт быть законом.</p>
+
+<h3>Сколько законов сохраняют информацию</h3>
+
+<p>Сосчитаем обратимые законы на <span class="m">N</span> состояниях. Стрелка первого состояния может вести в любое из <span class="m">N</span> состояний. Стрелке второго остаётся <span class="m">N - 1</span> вариант: занятое состояние выбрать уже нельзя, иначе получится слияние. Третьей остаётся <span class="m">N - 2</span>, и так до последнего состояния, у которого выбора нет. По правилу произведения обратимых законов</p>
+
+<div class="eq">N \cdot (N-1) \cdot (N-2) \cdot \ldots \cdot 2 \cdot 1 = N!</div>
+
+<p>Произведение всех целых чисел от 1 до <span class="m">N</span> называется <dfn class="term">факториалом</dfn> числа <span class="m">N</span> и обозначается <span class="m">N!</span>. Для монеты <span class="m">2! = 2</span>: это законы «не менять» и «переворачивать». Для колёсика <span class="m">6! = 720</span> из 46&nbsp;656, то есть обратим лишь один закон из шестидесяти пяти. Требование сохранения информации отсекает подавляющее большинство мыслимых законов.</p>
+
+<figure class="fig" id="fig-7">
+<div class="stage" data-w="builder"></div>
+<figcaption><b>Рис. 7.</b> Конструктор законов для шести состояний. Чтобы изменить закон, возьмитесь мышью или пальцем за любую стрелку (или за кружок, из которого она выходит) и перенесите её остриё на другой кружок; тот же выбор можно сделать в таблице. Синие жетоны помечены номером состояния, из которого они стартовали: шесть жетонов изображают шесть возможных начальных состояний. Стрелки, из‑за которых закон необратим, выделены цветом.</figcaption>
+</figure>
+
+<p>Жетоны на рисунке 7 показывают сохранение информации ещё с одной стороны. Представим, что точное состояние системы нам неизвестно: мы знаем только, что оно одно из нескольких. Шесть жетонов — шесть вариантов. При обратимом законе жетоны на каждом шаге переходят в новые кружки, но никогда не встречаются: вариантов остаётся шесть, и по любому жетону видно, откуда он начал. При необратимом законе жетоны сливаются, и число занятых состояний убывает. Система сама уничтожает сведения о том, с чего начинала. Обратимый закон не уменьшает и не увеличивает число возможных вариантов; в этом точный смысл слов «информация сохраняется».</p>
+
+<aside class="aside">
+<p>Подсчёт стрелок опирался на то, что состояний конечное число. В бесконечном пространстве состояний два условия уже не следуют друг из друга. Пусть состояния — все целые неотрицательные числа 0, 1, 2, 3 и так далее, а закон прибавляет единицу. Слияний нет, но в состояние 0 не ведёт ни одна стрелка: у него нет прошлого. Поэтому в общем случае требование включает оба условия. Если же взять все целые числа, вместе с отрицательными, тот же закон становится обратимым.</p>
+</aside>
+</section>
+
+<section>
+<h2 id="cikly"><span class="num">1.5</span>Циклы</h2>
+
+<p>Нарисуем наугад какой-нибудь обратимый закон на конечном пространстве состояний. Стрелки переплетаются, но в этой путанице всегда скрыт один и тот же порядок: стрелки складываются в замкнутые кольца. Такое кольцо называют циклом, а число состояний в нём — длиной цикла.</p>
+
+<figure class="fig" id="fig-8">
+<div class="stage" data-w="cycles"></div>
+<figcaption><b>Рис. 8.</b> Случайный обратимый закон. Кнопка «По циклам» передвигает кружки, не меняя ни одной стрелки, и путаница распадается на отдельные кольца. «Другой закон» выбирает новый случайный закон, ползунок меняет число состояний, нажатие на кружок ставит систему в это состояние.</figcaption>
+</figure>
+
+<div class="stmt thm" id="thm-cikly">
+<p><span class="nm">Циклы</span><span class="tg">следствие сохранения информации и конечности числа состояний</span></p>
+<p>Если состояний конечное число, а закон обратим, то система, выйдя из любого состояния, через некоторое число шагов возвращается в него и дальше повторяет свой путь. Всё пространство состояний распадается на замкнутые кольца, <dfn class="term">циклы</dfn>, не имеющие общих состояний.</p>
+</div>
+
+<p>Докажем это. Пусть состояний <span class="m">N</span>, система начинает с <span class="m">s_0</span>, и мы выписываем её историю: <span class="m">s_0, s_1, s_2, \ldots</span></p>
+
+<ol class="steps">
+<li><b>Повторение неизбежно.</b> Среди первых <span class="m">N + 1</span> членов истории, от <span class="m">s_0</span> до <span class="m">s_N</span>, обязательно найдутся два одинаковых: членов <span class="m">N + 1</span>, а различных состояний всего <span class="m">N</span>. Это рассуждение называют принципом Дирихле: если <span class="m">N + 1</span> кролика рассадить по <span class="m">N</span> клеткам, в какой‑то клетке окажутся двое. Итак, <span class="m">s_i = s_j</span> для некоторых номеров <span class="m">i &lt; j</span>.</li>
+<li><b>Повторяется именно начало.</b> Применим к обеим частям равенства <span class="m">s_i = s_j</span> обратный закон. Слева получится <span class="m">s_{i-1}</span>, справа <span class="m">s_{j-1}</span>, и они равны, потому что у одинаковых состояний одно и то же прошлое: <span class="m">s_{i-1} = s_{j-1}</span>. Проделаем так всего <span class="m">i</span> раз, каждый раз уменьшая оба номера на единицу, пока левый номер не станет нулём: <span class="m">s_0 = s_{j-i}</span>. Значит, через <span class="m">p = j - i</span> шагов система вернулась в начальное состояние.</li>
+<li><b>Дальше всё повторяется.</b> После возврата закон делает то же, что делал вначале: <span class="m">s_{p+1} = f(s_p) = f(s_0) = s_1</span>, затем <span class="m">s_{p+2} = s_2</span>, и так далее. История ходит по кругу.</li>
+<li><b>Циклы не пересекаются.</b> Если бы у двух циклов нашлось общее состояние, закон вёл бы из него оба цикла вперёд одинаково, а обратный закон одинаково назад. Циклы совпали бы целиком.</li>
+</ol>
+
+<p>Наименьшее число шагов, через которое система возвращается, называется <dfn class="term">периодом</dfn> цикла. Из доказательства видно, что период не больше <span class="m">N</span>.</p>
+
+<p>Обратимость понадобилась во втором шаге. Без неё повторение всё равно неизбежно, но повториться может не начало. Закон «всегда орёл», начав с решки, не возвращается в решку никогда: его история РООО… сначала проходит «хвост», а потом застревает в цикле из одного состояния.</p>
+
+<p>Возврат обещан, но ждать его иногда приходится долго. Представим систему из ста монет, закон которой обходит все <span class="m">2^{100}</span> состояний одним циклом и делает миллиард шагов в секунду. На полный круг уйдёт</p>
+
+<div class="eq">\frac{2^{100}}{10^{9}}\ \text{с} \approx 1{,}27 \cdot 10^{21}\ \text{с} \approx 4 \cdot 10^{13}\ \text{лет}.</div>
+
+<p>Это примерно в три тысячи раз больше возраста Вселенной, который составляет около 14 миллиардов лет.</p>
+</section>
+
+<section>
+<h2 id="velichiny"><span class="num">1.6</span>Сохраняющиеся величины</h2>
+
+<p>Из картины с циклами следует простое, но важное наблюдение. Система никогда не перескакивает с одного цикла на другой. Пронумеруем циклы; тогда номер цикла, в котором находится система, не меняется никогда. Мы можем не знать, в каком именно состоянии система окажется через миллион шагов, но номер её цикла знаем наверняка.</p>
+
+<div class="stmt" id="def-velichina">
+<p><span class="nm">Сохраняющаяся величина</span><span class="tg">определение</span></p>
+<p>Сохраняющаяся величина — это функция на пространстве состояний, значение которой остаётся постоянным вдоль каждой траектории.</p>
+</div>
+
+<p>«Функция на пространстве состояний» — это правило, которое каждому состоянию <span class="m">s</span> сопоставляет число <span class="m">Q(s)</span>. Её не следует путать с законом: закон <span class="m">f</span> сопоставляет состоянию состояние, а величина <span class="m">Q</span> сопоставляет состоянию число. Номер цикла, число орлов среди монет, цифра на колёсике — всё это функции на пространстве состояний. Сохраняются из них не все.</p>
+
+<p>Чтобы величина сохранялась, достаточно, чтобы она не менялась за один шаг, из какого бы состояния этот шаг ни делался:</p>
+
+<div class="eq">Q(f(s)) = Q(s) \quad \text{для каждого } s \in S. \tag{1.7}</div>
+
+<p>Тогда она не изменится и за любое число шагов. В самом деле, <span class="m">Q(s_1) = Q(f(s_0)) = Q(s_0)</span>. Далее <span class="m">Q(s_2) = Q(f(s_1)) = Q(s_1)</span>, а это, как только что выяснено, равно <span class="m">Q(s_0)</span>. Продолжая шаг за шагом, получаем</p>
+
+<div class="eq">Q(s_n) = Q(s_0) \quad \text{при любом } n. \tag{1.8}</div>
+
+<p>Такой способ рассуждать, когда утверждение для номера <span class="m">n + 1</span> выводится из утверждения для номера <span class="m">n</span>, называется математической индукцией.</p>
+
+<h3>Пример: две монеты</h3>
+
+<p>Возьмём две монеты и закон «каждую секунду переворачивать обе». Состояний четыре, и закон разбивает их на два цикла.</p>
+
+<figure class="fig" id="fig-9">
+<div class="stage" data-w="twocoins"></div>
+<figcaption><b>Рис. 9.</b> Закон «перевернуть обе монеты» разбивает четыре состояния на два цикла. В левом монеты лежат одинаково, в правом по‑разному.</figcaption>
+</figure>
+
+<p>Сохраняющаяся величина видна сразу: одинаково ли лежат монеты. Запишем её формулой. Пусть <span class="m">\sigma_1</span> и <span class="m">\sigma_2</span> — числа <span class="m">+1</span> или <span class="m">-1</span>, которые описывают первую и вторую монету, как в разделе 1.2. Положим</p>
+
+<div class="eq">Q = \sigma_1 \sigma_2.</div>
+
+<p>Если монеты лежат одинаково, перемножаются два числа одного знака и <span class="m">Q = +1</span>: таков левый цикл на рисунке 9. Если по‑разному, <span class="m">Q = -1</span>: это правый цикл. Закон меняет знак у обоих чисел, и после шага</p>
+
+<div class="eq">Q(f(s)) = (-\sigma_1)(-\sigma_2) = \sigma_1 \sigma_2 = Q(s).</div>
+
+<p>Два минуса при умножении дают плюс, и условие (1.7) выполнено. А вот величина <span class="m">\sigma_1</span>, описывающая одну первую монету, не сохраняется: закон меняет её знак на каждом шаге.</p>
+
+<h3>Пример: монеты по кругу</h3>
+
+<p>Разложим три монеты по кругу, и пусть закон каждую секунду передвигает все монеты на соседнее место по часовой стрелке. Сторона, которой лежит каждая монета, при этом не меняется, меняются только места. Состояний <span class="m">2^3 = 8</span>.</p>
+
+<figure class="fig" id="fig-10">
+<div class="stage" data-w="rot"></div>
+<figcaption><b>Рис. 10.</b> Монеты ходят по кругу. Слева нынешнее расположение; справа все состояния, разложенные по циклам (тёмная точка означает орла, верхняя точка соответствует месту № 1). В таблице вдоль траектории число орлов постоянно, а сторона монеты на месте № 1 меняется.</figcaption>
+</figure>
+
+<p>Число орлов сохраняется по очевидной причине: закон переставляет монеты, но не переворачивает их. Формулой это записывается так. Пусть <span class="m">\sigma_1, \sigma_2, \sigma_3</span> описывают монеты на местах 1, 2 и 3. После шага на первом месте окажется монета с третьего, на втором с первого, на третьем со второго:</p>
+
+<div class="eq">f(\sigma_1,\ \sigma_2,\ \sigma_3) = (\sigma_3,\ \sigma_1,\ \sigma_2).</div>
+
+<p>Величина <span class="m">Q = \sigma_1 + \sigma_2 + \sigma_3</span> после шага равна <span class="m">\sigma_3 + \sigma_1 + \sigma_2</span>, то есть той же сумме в другом порядке. С числом орлов она связана однозначно: если орлов <span class="m">h</span>, а решек <span class="m">3 - h</span>, то <span class="m">Q = h - (3 - h) = 2h - 3</span>. Раз сохраняется <span class="m">Q</span>, сохраняется и <span class="m">h</span>.</p>
+
+<p>На рисунке 10 четыре цикла и четыре возможных значения числа орлов: 0, 1, 2 и 3. Каждому циклу досталось своё значение, так что число орлов в точности говорит, в каком цикле система. Переключатель «4 монеты» показывает, что так бывает не всегда. У четырёх монет шесть циклов, а значений числа орлов пять, и двум разным циклам достаётся одно и то же значение 2: в одном орлы лежат рядом, в другом через одного. Число орлов эти циклы не различает. Их различает другая сохраняющаяся величина, например число пар соседних мест, на которых лежат два орла.</p>
+
+<p>В общем виде связь между сохраняющимися величинами и циклами такая.</p>
+
+<ul>
+<li>Любая сохраняющаяся величина постоянна на каждом цикле: это и сказано в формуле (1.8).</li>
+<li>Обратно, если каждому циклу приписать произвольное число и объявить его значением <span class="m">Q</span> во всех состояниях этого цикла, получится сохраняющаяся величина.</li>
+</ul>
+
+<p>Поэтому знать значения всех сохраняющихся величин — то же самое, что знать, в каком цикле находится система. Если цикл всего один, как у колёсика на рисунке 4, сохраняются только величины, одинаковые во всех состояниях, а они ничего не сообщают.</p>
+
+<p>Сохраняющаяся величина — это часть будущего, известная заранее и навсегда. Чтобы её узнать, не нужно прослеживать траекторию шаг за шагом: достаточно один раз вычислить <span class="m">Q</span> в начальном состоянии. Чем длиннее и запутаннее траектории, тем ценнее такое знание.</p>
+</section>
+
+<section>
+<h2 id="nepreryvnye"><span class="num">1.7</span>От монеты к планете: непрерывные состояния</h2>
+
+<p>У монеты два состояния, у ста монет <span class="m">2^{100}</span>, но это всё ещё перечень: состояния можно, хотя бы мысленно, выписать одно за другим. С планетой так не получится. Планета может находиться в любой точке пространства, а между любыми двумя точками найдётся третья. Состояния такой системы различают не метками из списка, а числами, которые могут меняться плавно: координатами. Такие состояния называют <dfn class="term">непрерывными</dfn>.</p>
+
+<p>Выясним, какие числа составляют состояние планеты. Первое, что приходит в голову, — её положение. Пусть планета движется в плоскости, Солнце находится в начале координат, а положение планеты задаётся двумя числами <span class="m">x</span> и <span class="m">y</span>. Проверим эту догадку по определению: состояние обязано определять будущее.</p>
+
+<figure class="fig" id="fig-11">
+<div class="stage" data-w="planet"></div>
+<figcaption><b>Рис. 11.</b> Три планеты стартуют из одной и той же точки на расстоянии 1 а. е. от Солнца (астрономическая единица, а. е., равна расстоянию от Земли до Солнца). Различаются только скорости, показанные стрелками; кружки на концах стрелок можно перетаскивать. Планета A движется как Земля. В таблице записаны положение и скорость каждой планеты в нынешний момент.</figcaption>
+</figure>
+
+<p>Положение одно, а будущих три. Значит, положение само по себе состоянием не является: зная только <span class="m">x</span> и <span class="m">y</span>, предсказать ничего нельзя. Не хватает скорости. Скорость на плоскости тоже задаётся двумя числами, <span class="m">v_x</span> и <span class="m">v_y</span>: они показывают, как быстро меняются координаты <span class="m">x</span> и <span class="m">y</span>. Состояние планеты — четвёрка чисел</p>
+
+<div class="eq">(x,\ y,\ v_x,\ v_y).</div>
+
+<p>Эти четыре числа и записаны для каждой планеты в таблице под рисунком 11. А вот ускорение включать в состояние уже не нужно. Так устроена природа: ускорение планеты определяется её положением относительно Солнца, то есть вычисляется по числам, которые уже входят в состояние. Это опытный факт, и на нём держится вся механика: чтобы предсказать движение тел, достаточно знать их положения и скорости в один момент времени.</p>
+
+<p>Французский математик Пьер-Симон Лаплас в 1814 году довёл эту мысль до предела. Он вообразил разум, которому в некоторый момент известны все силы, действующие в природе, и расположение всех её частей. Для такого разума, писал Лаплас, не осталось бы ничего неясного: и будущее, и прошлое стояли бы у него перед глазами. На языке этой главы разум Лапласа знает закон и нынешнее состояние Вселенной. «Будущее и прошлое» в его фразе — это два свойства закона из предыдущих разделов, детерминизм и обратимость.</p>
+
+<h3>Закон для малого шага</h3>
+
+<p>Закон по‑прежнему должен сдвигать состояние вперёд во времени, но шагов «раз в секунду» у планеты нет: время течёт непрерывно. Поэтому закон формулируют для очень малого промежутка времени, который обозначают <span class="m">\Delta t</span>. Греческая буква <span class="m">\Delta</span> (дельта) в физике означает небольшое изменение: <span class="m">\Delta t</span> — небольшое приращение времени.</p>
+
+<p>За малое время <span class="m">\Delta t</span> происходит две вещи. Во‑первых, положение меняется из‑за скорости. Скорость <span class="m">v_x</span> показывает, на сколько меняется <span class="m">x</span> за единицу времени, поэтому за время <span class="m">\Delta t</span> координата изменится на <span class="m">v_x\,\Delta t</span>. Во‑вторых, скорость меняется из‑за ускорения: если ускорение вдоль оси <span class="m">x</span> равно <span class="m">a_x</span>, то за время <span class="m">\Delta t</span> скорость <span class="m">v_x</span> изменится на <span class="m">a_x\,\Delta t</span>. Со второй координатой всё точно так же:</p>
+
+<div class="eq">\begin{aligned}
+x &amp;\to x + v_x\,\Delta t, &amp;\qquad v_x &amp;\to v_x + a_x\,\Delta t,\\
+y &amp;\to y + v_y\,\Delta t, &amp;\qquad v_y &amp;\to v_y + a_y\,\Delta t.
+\end{aligned} \tag{1.9}</div>
+
+<p>Стрелка здесь означает «заменяется на».</p>
+
+<p>Осталось сказать, чему равно ускорение. Из школьного курса известен закон всемирного тяготения: Солнце сообщает планете ускорение, направленное к Солнцу и равное <span class="m">GM/r^2</span>, где <span class="m">r</span> — расстояние от планеты до Солнца, <span class="m">M</span> — масса Солнца, <span class="m">G</span> — гравитационная постоянная. Расстояние находится по теореме Пифагора: <span class="m">r = \sqrt{x^2 + y^2}</span>.</p>
+
+<p>Найдём составляющие ускорения по осям. Стрелка (вектор), проведённая от Солнца к планете, имеет составляющие <span class="m">x</span> и <span class="m">y</span> и длину <span class="m">r</span>. Стрелка той же длины, направленная к Солнцу, имеет составляющие <span class="m">-x</span> и <span class="m">-y</span>. Нам нужна стрелка того же направления, но длины <span class="m">GM/r^2</span>. Чтобы изменить длину стрелки, не меняя направления, обе её составляющие умножают на отношение новой длины к старой, здесь на <span class="m">\dfrac{GM/r^2}{r} = \dfrac{GM}{r^3}</span>:</p>
+
+<div class="eq">a_x = -\frac{GM\,x}{r^3}, \qquad a_y = -\frac{GM\,y}{r^3}. \tag{1.10}</div>
+
+<p>Правило (1.9) вместе с формулами (1.10) и есть закон движения планеты: рецепт, по которому из четырёх чисел сейчас получаются четыре числа мгновением позже. Компьютер, который двигает планеты на рисунке 11, применяет этот рецепт много раз подряд (в слегка уточнённом виде, чтобы ошибки отдельных шагов не накапливались); вблизи земной орбиты его шаг равен семи часам. Эллипсы в рецепт нигде не заложены; они получаются сами.</p>
+
+<p>Чтобы рассмотреть пространство состояний целиком, четырёх чисел слишком много: четырёхмерную картинку не нарисовать. Возьмём систему попроще.</p>
+
+<h3>Грузик на пружине</h3>
+
+<p>Грузик массы <span class="m">m</span> скользит без трения вдоль прямой и прикреплён к стене пружиной. Его положение <span class="m">x</span> будем отсчитывать от точки, где пружина не растянута и не сжата. Состояние грузика — пара чисел <span class="m">(x, v)</span>: положение и скорость.</p>
+
+<p>По закону Гука пружина действует на грузик с силой <span class="m">-kx</span>, где <span class="m">k</span> — жёсткость пружины; знак минус означает, что сила тянет назад, к точке <span class="m">x = 0</span>. По второму закону Ньютона ускорение равно силе, делённой на массу: <span class="m">a = -(k/m)\,x</span>. Закон для малого шага:</p>
+
+<div class="eq">x \to x + v\,\Delta t, \qquad v \to v - \frac{k}{m}\,x\,\Delta t. \tag{1.11}</div>
+
+<p>Правило (1.11) верно лишь приближённо. За время шага скорость сама успевает немного измениться, а мы считали её постоянной; то же относится к ускорению. Чем короче шаг, тем меньше эта неучтённая поправка. Проследим, что получается при разной длине шага.</p>
+
+<figure class="fig" id="fig-12">
+<div class="stage" data-w="euler"></div>
+<figcaption><b>Рис. 12.</b> Состояние грузика изображено точкой на плоскости: по горизонтали положение, по вертикали скорость. Серая окружность — настоящая траектория за один период колебаний. Синяя ломаная построена по правилу (1.11); чем мельче шаги, тем ближе она к окружности. Здесь <i>k</i>/<i>m</i> = 1 с<sup>−2</sup>, и один оборот занимает 2π ≈ 6,28 с.</figcaption>
+</figure>
+
+<p>При 32 шагах на оборот ломаная заметно раскручивается наружу. При 512 шагах её трудно отличить от окружности, а при 4096 промах составляет меньше половины миллиметра. Настоящее движение — то, к чему ломаные приближаются, когда шаг стремится к нулю. <b>Закон для непрерывного времени есть правило для сколь угодно малого шага.</b></p>
+
+<h3>Плоскость состояний</h3>
+
+<p>Плоскость, на которой по одной оси отложено положение, а по другой скорость, — это пространство состояний грузика. Здесь слово «пространство» наконец оправдывает себя: у состояний появились координаты, расстояния и площади. Каждая точка плоскости — одно состояние, а движение грузика изображается линией, которую чертит эта точка: траекторией.</p>
+
+<figure class="fig" id="fig-13">
+<div class="stage" data-w="spring"></div>
+<figcaption><b>Рис. 13.</b> Вверху грузик на пружине, внизу плоскость его состояний. Кружок отмечает нынешнее состояние; его можно перетащить в любое место плоскости. Синие точки вокруг — облачко близких состояний, каждое из которых движется по тому же закону. Флажок «Трение» добавляет силу сопротивления.</figcaption>
+</figure>
+
+<p>Без трения каждая траектория замкнута: грузик колеблется, и точка на плоскости раз за разом обходит одну и ту же кривую. Это прямой аналог циклов из раздела 1.5. Как и циклы, траектории не имеют общих точек: через каждую точку плоскости проходит ровно одна траектория. Так звучит для непрерывных систем требование «одна стрелка входит, одна выходит». Если бы две траектории пересеклись, у состояния в точке пересечения оказалось бы два будущих и два прошлых.</p>
+
+<p>В обычном пространстве пути пересекаться могут: орбиты на рисунке 11 пересекаются, и ничего страшного не происходит. Дело в том, что положение не есть состояние. В точке пересечения орбит планеты имели бы одинаковые <span class="m">x</span> и <span class="m">y</span>, но разные скорости, а значит, находились бы в разных состояниях.</p>
+
+<h3>Сохраняющаяся величина грузика</h3>
+
+<p>Траектории грузика замкнуты и не пересекаются, поэтому естественно искать сохраняющуюся величину, которая играла бы роль номера цикла. Она известна из школьного курса: это энергия, сумма кинетической энергии грузика и потенциальной энергии пружины:</p>
+
+<div class="eq">E(x, v) = \frac{m v^2}{2} + \frac{k x^2}{2}. \tag{1.12}</div>
+
+<p>Это функция на пространстве состояний: каждой точке <span class="m">(x, v)</span> она сопоставляет число. Проверим, что закон её сохраняет. Сделаем один шаг по правилу (1.11) и вычислим энергию в новой точке. Новые положение и скорость обозначим штрихами:</p>
+
+<div class="eq">x' = x + v\,\Delta t, \qquad v' = v - \frac{k}{m}\,x\,\Delta t.</div>
+
+<p>Возведём их в квадрат по формуле <span class="m">(a + b)^2 = a^2 + 2ab + b^2</span>:</p>
+
+<div class="eq">\begin{aligned}
+x'^{\,2} &amp;= x^2 + 2xv\,\Delta t + v^2\,\Delta t^2,\\
+v'^{\,2} &amp;= v^2 - 2\,\frac{k}{m}\,xv\,\Delta t + \frac{k^2}{m^2}\,x^2\,\Delta t^2.
+\end{aligned}</div>
+
+<p>Подставим в формулу (1.12), умножив первую строку на <span class="m">k/2</span>, а вторую на <span class="m">m/2</span>:</p>
+
+<div class="eq">\begin{aligned}
+E' = {} &amp;\frac{m v^2}{2} - kxv\,\Delta t + \frac{k^2}{2m}\,x^2\,\Delta t^2\\[0.6ex]
+{} + {} &amp;\frac{k x^2}{2} + kxv\,\Delta t + \frac{k}{2}\,v^2\,\Delta t^2.
+\end{aligned}</div>
+
+<p>В первой строке собрана кинетическая энергия, во второй потенциальная. Слагаемые <span class="m">-kxv\,\Delta t</span> и <span class="m">+kxv\,\Delta t</span> взаимно уничтожаются: сколько прибавилось к потенциальной энергии, ровно столько убавилось от кинетической. Первые слагаемые обеих строк вместе дают прежнюю энергию <span class="m">E</span>. В двух оставшихся, с множителем <span class="m">\Delta t^2</span>, вынесем за скобку <span class="m">(k/m)\,\Delta t^2</span>:</p>
+
+<div class="eq">\begin{aligned}
+&amp;\frac{k^2}{2m}\,x^2\,\Delta t^2 + \frac{k}{2}\,v^2\,\Delta t^2\\[0.6ex]
+&amp;\qquad = \frac{k}{m}\,\Delta t^2 \left( \frac{k x^2}{2} + \frac{m v^2}{2} \right) = \frac{k}{m}\,\Delta t^2 \cdot E.
+\end{aligned}</div>
+
+<p>Итого</p>
+
+<div class="eq">E' = E \left( 1 + \frac{k}{m}\,\Delta t^2 \right). \tag{1.13}</div>
+
+<p>За один шаг длины <span class="m">\Delta t</span> энергия вырастает на долю <span class="m">(k/m)\,\Delta t^2</span>. Вот почему ломаные на рисунке 12 раскручиваются наружу. Посмотрим, что происходит при уменьшении шага. Пусть мы следим за грузиком в течение времени <span class="m">T</span>. Шагов понадобится <span class="m">T/\Delta t</span>, и на каждом энергия получает малую прибавку, пропорциональную <span class="m">\Delta t^2</span>. Пока прибавки малы, общий прирост примерно равен их сумме, то есть пропорционален числу шагов, умноженному на <span class="m">\Delta t^2</span>:</p>
+
+<div class="eq">\frac{T}{\Delta t} \cdot \Delta t^2 = T\,\Delta t.</div>
+
+<p>Он тем меньше, чем короче шаг, и в пределе бесконечно малых шагов исчезает совсем. Для настоящего движения, в непрерывном времени, энергия не меняется: это сохраняющаяся величина.</p>
+
+<p>Теперь понятна и форма траекторий. Вдоль траектории <span class="m">E</span> постоянна, поэтому траектория состоит из точек, в которых <span class="m">mv^2/2 + kx^2/2</span> равно одному и тому же числу. На наших рисунках единицы подобраны так, что <span class="m">k/m = 1</span>, и условие превращается в <span class="m">x^2 + v^2 = \text{const}</span>. По теореме Пифагора <span class="m">x^2 + v^2</span> есть квадрат расстояния от точки <span class="m">(x, v)</span> до начала координат, так что траектория — окружность. При других <span class="m">k</span> и <span class="m">m</span> окружность вытягивается в эллипс. Каждому значению энергии соответствует своя окружность, как в разделе 1.6 каждому значению сохраняющейся величины соответствовал свой цикл.</p>
+
+<h3>Трение и кажущаяся потеря информации</h3>
+
+<p>Включим на рисунке 13 трение. Траектории превращаются в спирали, которые сходятся к одной точке: грузик останавливается в положении равновесия, где <span class="m">x = 0</span> и <span class="m">v = 0</span>. Из какого бы состояния он ни стартовал, итог один. Это очень похоже на закон «всегда орёл».</p>
+
+<p>На рисунке сила сопротивления пропорциональна скорости. При такой силе спирали, строго говоря, не сливаются: каждая приближается к центру бесконечно долго, никогда его не достигая, и через каждую точку плоскости по‑прежнему проходит одна траектория. Но различия между состояниями стремительно тают. Облачко на рисунке сжимается, и вскоре все его точки оказываются ближе друг к другу, чем способен различить любой прибор. Счёту состояний из раздела 1.4 на плоскости соответствует площадь: под действием трения область состояний теряет площадь, пока не стянется в точку. Без трения то же облачко ходит по кругу, не уменьшаясь.</p>
+
+<p>Информация при этом не исчезла. Трение не фундаментальный закон. Грузик трётся о воздух и о поверхность, и его энергия переходит в беспорядочное движение их молекул: всё немного нагревается. Сведения о начальном состоянии грузика перешли к молекулам. Полная система, грузик вместе со всеми молекулами, подчиняется обратимому закону, и её состояние ничего не забывает. Необратимой выглядит только та часть картины, которую мы оставили себе, отбросив молекулы. Требование сохранения информации относится к полному описанию.</p>
+
+<p>Так же можно понять и закон «всегда орёл». Чтобы монета через секунду непременно лежала орлом, кто‑то должен на неё посмотреть и, если нужно, перевернуть. Память о том, как она лежала раньше, останется у этого «кого‑то».</p>
+</section>
+
+<section>
+<h2 id="haos"><span class="num">1.8</span>Точность и хаос</h2>
+
+<p>У непрерывных состояний есть свойство, которого не было у монет. Состояние монеты можно знать точно: орёл или решка, третьего не дано. Состояние грузика — это числа, а число на практике известно лишь с какой‑то точностью. Линейка даёт положение с точностью до миллиметра, лучшие приборы — до малых долей размера атома, но бесконечно много знаков после запятой не даст никакой прибор.</p>
+
+<p>Поэтому то, что мы на самом деле знаем о системе, изображается не точкой в пространстве состояний, а маленьким облачком: множеством всех состояний, совместимых с измерениями. Такое облачко уже было на рисунке 13. Закон сдвигает каждую его точку. Предсказать будущее — значит узнать, где окажется облачко. Если оно остаётся маленьким, предсказание хорошее. Если расползается, плохое. Всё зависит от того, как закон обращается с малыми различиями.</p>
+
+<h3>Когда ошибка растёт медленно</h3>
+
+<p>Самый простой случай — тело, которое движется по прямой с постоянной скоростью. Его положение в момент <span class="m">t</span> равно</p>
+
+<div class="eq">x(t) = x_0 + v_0\,t.</div>
+
+<p>Пусть начальное положение известно с ошибкой <span class="m">\Delta x_0</span>, а скорость с ошибкой <span class="m">\Delta v_0</span>. Это значит, что на самом деле тело могло стартовать из точки <span class="m">x_0 + \Delta x_0</span> со скоростью <span class="m">v_0 + \Delta v_0</span> и в момент <span class="m">t</span> оказаться в точке <span class="m">(x_0 + \Delta x_0) + (v_0 + \Delta v_0)\,t</span>. Разность между этим числом и нашим предсказанием и есть ошибка:</p>
+
+<div class="eq">\Delta x(t) = \Delta x_0 + \Delta v_0 \cdot t. \tag{1.14}</div>
+
+<p>Ошибка растёт пропорционально времени. Если скорость известна с точностью до миллиметра в секунду, то через час, то есть через 3600 секунд, положение будет известно с точностью до 3,6 метра. Чтобы предсказывать в десять раз дальше с той же точностью, скорость нужно измерить в десять раз точнее. Сделка честная.</p>
+
+<h3>Почему монета падает случайно</h3>
+
+<p>Вернёмся к монете, с которой началась глава. Подброшенная монета — обычное твёрдое тело. Рассмотрим самую простую модель броска, которую в 1986 году разобрал американский математик Джозеф Келлер: монету подбрасывают вертикально вверх со скоростью <span class="m">v</span>, закрутив вокруг горизонтальной оси так, что она делает <span class="m">\nu</span> оборотов в секунду (<span class="m">\nu</span> — греческая буква «ню»), и ловят на той же высоте. В начале монета лежит орлом вверх.</p>
+
+<p>Движение вверх и вниз описывается школьной формулой. Скорость монеты убывает на <span class="m">g \approx 9{,}8</span> м/с за каждую секунду и обращается в нуль через время <span class="m">v/g</span>. Столько длится подъём; спуск занимает столько же, и весь полёт длится</p>
+
+<div class="eq">t = \frac{2v}{g}.</div>
+
+<p>За это время монета сделает <span class="m">\nu t = 2v\nu/g</span> оборотов. Если это число близко к целому, она вернётся орлом вверх; если к полуцелому, решкой. При <span class="m">v = 2{,}5</span> м/с полёт длится 0,51 с, и при 38 оборотах в секунду монета успевает сделать почти девятнадцать с половиной оборотов.</p>
+
+<p>Исход броска, таким образом, полностью определён двумя числами, <span class="m">v</span> и <span class="m">\nu</span>. Никакой случайности в законе нет. Картина исходов показана на рисунке 14.</p>
+
+<figure class="fig" id="fig-14">
+<div class="stage" data-w="toss"></div>
+<figcaption><b>Рис. 14.</b> Каждая точка диаграммы — один способ бросить монету. Светлые полосы состоят из бросков, после которых монета ложится орлом вверх, тёмные — решкой. Синяя точка отмечает выбранный бросок, её можно двигать. Рамка вокруг показывает, с какой точностью рука способна бросок повторить.</figcaption>
+</figure>
+
+<p>Полосы узкие. Чтобы монета сделала на пол‑оборота больше, скорость броска или скорость вращения достаточно изменить на одну сороковую, то есть примерно на 2,6&nbsp;%. Рука так точно бросать не умеет: её разброс составляет несколько процентов, и облачко возможных бросков накрывает сразу много полос, светлых и тёмных поровну. Орёл и решка выпадают одинаково часто не потому, что закон случаен, а потому, что мы плохо знаем начальное состояние. Будь рука точнее, рамка умещалась бы в одной полосе, и «случайная» монета всегда падала бы одной стороной. При точности 0,2&nbsp;% рамка на рисунке умещается в одной полосе, если только бросок не нацелен в самую её границу.</p>
+
+<p>Ошибка здесь растёт так же медленно, как в формуле (1.14): угол поворота монеты равен скорости вращения, умноженной на время, и ошибка в угле пропорциональна времени. Монета непредсказуема лишь потому, что для смены исхода хватает половины оборота, а оборотов много. Бывают системы, в которых ошибки растут несравненно быстрее.</p>
+
+<h3>Хаос: ошибка умножается</h3>
+
+<div class="stmt" id="def-haos">
+<p><span class="nm">Хаос</span><span class="tg">определение</span></p>
+<p>Закон остаётся детерминированным, но малые ошибки в начальном состоянии растут, и предсказание на практике перестаёт работать.</p>
+</div>
+
+<p>Слово «растут» здесь нужно понимать в сильном смысле. В формуле (1.14) ошибка за каждую секунду увеличивается на одну и ту же величину. В хаотической системе она за каждую секунду увеличивается в одно и то же число раз. Разница между «прибавлять» и «умножать» огромна. Посмотрим, откуда берётся умножение и к чему оно приводит, на системе, в которой всё видно глазами.</p>
+
+<h3>Хаос на бильярдном столе</h3>
+
+<p>Возьмём идеальный бильярд: точечный шарик движется по столу без трения и упруго отражается от бортов. Закон прост. Между ударами шарик летит по прямой с постоянной скоростью. При ударе о борт составляющая скорости, перпендикулярная борту, меняет знак, а составляющая вдоль борта не меняется: угол падения равен углу отражения. Закон детерминирован и обратим: если развернуть скорость шарика, он пройдёт весь свой путь назад.</p>
+
+<p>На пустом прямоугольном столе ошибки растут медленно, как в формуле (1.14): два шарика, пущенные из одной точки под чуть разными углами, расходятся пропорционально пройденному пути. Всё меняется, если поставить посреди стола круглую преграду.</p>
+
+<figure class="fig" id="fig-15">
+<div class="stage" data-w="mirror"></div>
+<figcaption><b>Рис. 15.</b> Выпуклая стенка увеличивает расхождение. Два шарика летят параллельно на расстоянии <i>d</i> друг от друга; после удара их пути расходятся под углом 2α, где α — угол между перпендикулярами к стенке в точках удара.</figcaption>
+</figure>
+
+<p>Причина в том, что круглая стенка в разных точках повёрнута по‑разному. Углы здесь удобно измерять в <dfn class="term">радианах</dfn>: величина угла в радианах равна длине дуги окружности, на которую он опирается, делённой на радиус. Полный оборот составляет <span class="m">2\pi</span> радиан, прямой угол <span class="m">\pi/2</span>.</p>
+
+<p>Точки удара отстоят друг от друга вдоль стенки примерно на <span class="m">d</span>. Если радиус преграды равен <span class="m">R</span>, то перпендикуляры к стенке в этих точках, которые идут вдоль радиусов, образуют угол <span class="m">\alpha \approx d/R</span> радиан. Из оптики известно: если зеркало повернуть на угол <span class="m">\alpha</span>, отражённый луч повернётся на <span class="m">2\alpha</span>. Значит, после удара пути шариков расходятся под углом <span class="m">2d/R</span>. Два пути, расходящиеся под малым углом, на расстоянии <span class="m">L</span> от точки расхождения отстоят друг от друга на <span class="m">L</span>, умноженное на угол в радианах. Пролетев расстояние <span class="m">L</span>, шарики окажутся друг от друга на расстоянии</p>
+
+<div class="eq">d + L \cdot \frac{2d}{R} = d \left( 1 + \frac{2L}{R} \right). \tag{1.15}</div>
+
+<p>Расстояние умножилось на число, которое не зависит от <span class="m">d</span>. В этом всё дело: ошибка не прибавляется, а умножается. Мы считали, что шарики ударяют в стенку почти в лоб; при косом ударе точки удара отстоят друг от друга дальше, и множитель ещё больше. На рисунке 16 радиус преграды равен 0,3 м, а между двумя ударами о неё шарик пролетает в среднем около двух метров, так что каждый такой удар увеличивает ошибку в десять с лишним раз.</p>
+
+<figure class="fig" id="fig-16">
+<div class="stage" data-w="billiard"></div>
+<figcaption><b>Рис. 16.</b> Двести шариков пущены из одной точки стола размером 2 × 1 м со скоростью 1 м/с; их направления чуть различаются. Шарики A и B крайние: угол между их начальными направлениями задаётся ползунком. На графике показано расстояние между A и B. Шкала расстояний неравномерная: каждая следующая подпись означает расстояние в тысячу раз больше. Кнопка «Обратить скорости» разворачивает все шарики вспять.</figcaption>
+</figure>
+
+<p>Вертикальная шкала графика устроена необычно: равные отрезки на ней соответствуют не одинаковым прибавкам, а одинаковым множителям. Умножение на такой шкале выглядит как равномерное движение вверх, и кривая для стола с преградой действительно в среднем поднимается по прямой, пока расстояние не достигнет размеров стола. Кривая для пустого стола на той же шкале почти горизонтальна.</p>
+
+<h3>Цена предсказания</h3>
+
+<p>Расстояние между шариками A и B на рисунке 16 вырастает в десять раз в среднем за полторы‑две секунды: примерно столько проходит между ударами о преграду. Допустим, мы хотим предсказывать движение на эти две секунды дольше. За них ошибка вырастет ещё вдесятеро, и чтобы к концу срока она осталась прежней, начальное состояние нужно знать в десять раз точнее, то есть ещё на один верный десятичный знак. Следующие две секунды потребуют ещё одного знака, и так без конца: каждый новый знак точности покупает одно и то же небольшое время.</p>
+
+<p>Рисунок это подтверждает. При различии направлений в одну миллионную радиана шарики после первого метра пути разделяет один микрон. Через семь-восемь секунд они оказываются в разных концах стола. Уменьшим различие в тысячу раз, до одной миллиардной радиана: теперь после метра пути шарики разделяет нанометр, несколько атомов. Предсказание продлевается всего до четырнадцати секунд. Три лишних знака точности принесли шесть-семь лишних секунд. На пустом столе, где ошибка прибавляется, а не умножается, тот же выигрыш в точности продлил бы предсказание в тысячу раз.</p>
+
+<p>Хаос не отменяет ни детерминизма, ни сохранения информации. Кнопка «Обратить скорости» это показывает: шарики, разлетевшиеся по всему столу, послушно собираются обратно в одну точку. Закон ничего не забыл. Сведения о начальном состоянии никуда не исчезли: они записаны в далёких десятичных знаках положений и скоростей шариков, слишком мелких, чтобы их измерить. У этого опыта есть граница, и она поучительна. Компьютер хранит числа с шестнадцатью значащими цифрами, и его собственные ошибки округления растут по тому же закону умножения, съедая по знаку каждые полторы‑две секунды. Если дать шарикам полетать дольше двадцати секунд и только потом развернуть их, собрать их в точку уже не удаётся, и чем позже разворот, тем заметнее промах. Компьютер, как и мы, знает состояние лишь приближённо.</p>
+
+<p>Хаос встречается в природе повсюду. Игральный кубик, прыгающий по столу, ведёт себя как шарик на нашем бильярде: каждый удар умножает ошибку, и после нескольких отскоков исход непредсказуем. Атмосфера Земли хаотична. Это обнаружил в 1961 году американский метеоролог Эдвард Лоренц: повторяя расчёт погоды на компьютере, он ввёл начальные числа с тремя знаками после запятой вместо шести и получил совсем другой прогноз. Поэтому надёжно предсказать погоду больше чем на две недели вперёд невозможно, какими бы точными ни стали измерения. Хаотична, как выяснилось, и Солнечная система, только очень медленно. По расчётам французского астронома Жака Ласкара, ошибка в положении планеты вырастает в десять раз примерно за десять миллионов лет. Ошибка в 15 метров в сегодняшнем положении Земли через сто миллионов лет превратится в 150 миллионов километров, то есть в полную неопределённость положения Земли на орбите.</p>
+
+<p>Теперь понятно, чем затмение отличается от броска монеты. Законы одни и те же, и оба детерминированы. Разная скорость роста ошибок. Для движения планет заметный рост ошибки занимает миллионы лет, и расположение Солнца, Земли и Луны уверенно рассчитывается на тысячи лет вперёд. Монете хватает половины оборота, кубику на столе — нескольких отскоков.</p>
+</section>
+
+<section>
+<h2 id="ostaetsya"><span class="num">1.9</span>Что хаос не может отнять</h2>
+
+<p>Через полминуты после старта мы ничего не можем сказать о том, где на столе с преградой находится шарик. Но одну вещь о нём мы знаем точно и будем знать через час, через год и через миллиард ударов: его скорость по‑прежнему равна одному метру в секунду.</p>
+
+<p>Проверим это по закону. Между ударами скорость не меняется вовсе. При ударе о борт, идущий вдоль оси <span class="m">x</span>, составляющая <span class="m">v_y</span> меняет знак, а <span class="m">v_x</span> остаётся прежней. Величина скорости находится по теореме Пифагора,</p>
+
+<div class="eq">|v| = \sqrt{v_x^2 + v_y^2},</div>
+
+<p>а квадрат числа не зависит от его знака. Значит, удар величину скорости не меняет. С круглой стенкой то же самое, только составляющие нужно брать не вдоль осей, а вдоль стенки и перпендикулярно к ней. Величина скорости — функция на пространстве состояний, постоянная вдоль каждой траектории, то есть сохраняющаяся величина. Вместе с ней сохраняется и кинетическая энергия шарика <span class="m">mv^2/2</span>.</p>
+
+<figure class="fig" id="fig-17">
+<div class="stage" data-w="billvel"></div>
+<figcaption><b>Рис. 17.</b> Слева триста шариков на столе, справа их скорости: каждая точка показывает составляющие скорости <i>v<sub>x</sub></i> и <i>v<sub>y</sub></i> одного шарика. Положения шариков быстро становятся непредсказуемыми, но точки на правой картинке никогда не покидают окружность радиуса 1 м/с.</figcaption>
+</figure>
+
+<p>Правая картинка на рисунке 17 показывает, как устроено наше знание о хаотической системе. Облачко возможных состояний расползлось, но не куда попало: оно обязано оставаться там, где сохраняющаяся величина имеет своё начальное значение. Хаос размазал точки по всей окружности, но сойти с неё не дал.</p>
+
+<p>На пустом столе сохраняющихся величин больше. Удар о длинный борт меняет знак <span class="m">v_y</span> и не трогает <span class="m">v_x</span>, удар о короткий борт делает наоборот. Поэтому <span class="m">v_x^2</span> и <span class="m">v_y^2</span> сохраняются по отдельности, и на правой картинке точки навсегда остаются в четырёх местах окружности. Движение при этом упорядочено, ошибки растут медленно. Круглая преграда разрушает эти две сохраняющиеся величины и оставляет только их сумму <span class="m">v_x^2 + v_y^2</span>. Это общее правило: чем больше у системы сохраняющихся величин, тем меньше в ней места для хаоса.</p>
+
+<p><b>Сохраняющиеся величины — та часть будущего, которую хаос не может у нас отнять.</b> Даже когда само состояние предсказать нельзя, они известны точно и навсегда.</p>
+
+<p>Так обстоит дело и с Солнечной системой. Где окажется Земля на своей орбите через сто миллионов лет, рассчитать нельзя. Но полная энергия Солнца и планет известна на всё это время вперёд, пока Солнечную систему можно считать предоставленной самой себе.</p>
+</section>
+
+<section>
+<h2 id="itog">Итог главы</h2>
+
+<div class="sum">
+<p><b>Состояние</b> <span class="tg">определение</span><br>Всё, что нужно знать о системе, чтобы предсказать её будущее. Все возможные состояния образуют пространство состояний <span class="m">S</span>.</p>
+<p><b>Закон</b> <span class="tg">определение</span><br>Правило, которое сдвигает состояние вперёд во времени: <span class="m">s_{n+1} = f(s_n)</span>. Для непрерывного времени это правило для сколь угодно малого шага.</p>
+<p><b>Сохранение информации</b> <span class="tg">требование к любому закону</span><br>В каждое состояние одна стрелка входит, из каждого одна выходит. Траектории не сливаются и не разветвляются; настоящее определяет и будущее, и прошлое.</p>
+<p><b>Хаос</b> <span class="tg">определение</span><br>Закон детерминирован, но малые ошибки в начальном состоянии растут, умножаясь, и предсказание на практике перестаёт работать.</p>
+<p><b>Сохраняющаяся величина</b> <span class="tg">определение</span><br>Функция на пространстве состояний, постоянная вдоль каждой траектории: <span class="m">Q(f(s)) = Q(s)</span>. Эту часть будущего хаос отнять не может.</p>
+</div>
+
+<h3>Обозначения, введённые в главе</h3>
+
+<div class="tscroll"><table class="tbl">
+<tr><th>запись</th><th>что означает</th></tr>
+<tr><td><span class="m">S,\ |S|</span></td><td>пространство состояний и число состояний в нём</td></tr>
+<tr><td><span class="m">s \in S</span></td><td>состояние <i>s</i> принадлежит пространству <i>S</i></td></tr>
+<tr><td><span class="m">s_n</span></td><td>состояние в момент с номером <i>n</i></td></tr>
+<tr><td><span class="m">f\colon S \to S</span></td><td>закон: функция, которая состоянию сопоставляет следующее состояние</td></tr>
+<tr><td><span class="m">f^{\,n},\ f^{-1}</span></td><td>закон, применённый <i>n</i> раз; обратный закон</td></tr>
+<tr><td><span class="m">a \bmod m</span></td><td>остаток от деления <i>a</i> на <i>m</i></td></tr>
+<tr><td><span class="m">N!</span></td><td>факториал: произведение всех целых чисел от 1 до <i>N</i></td></tr>
+<tr><td><span class="m">\sum</span></td><td>знак суммы</td></tr>
+<tr><td><span class="m">\Delta t</span></td><td>малый промежуток времени</td></tr>
+</table></div>
+</section>
+</main>
+
+<script>
+// ======== 00_core.js ========
+'use strict';
+/* Общие инструменты: создание элементов, числа по-русски, цвета темы, холст, анимация, управление. */
+const D = document;
+const NS = 'http://www.w3.org/2000/svg';
+const W = {};                                   // рисунки: имя из data-w → функция, которая строит рисунок внутри .stage
+const TAU = Math.PI * 2;
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const MINUS = '−', NBSP = ' ', NNBSP = ' ';
+const FONT = '"IBM Plex Sans", system-ui, sans-serif';
+const MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+
+function h(tag, attrs, ...kids) {
+  const el = D.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : D.createTextNode(kid));
+  return el;
+}
+function sv(tag, attrs, ...kids) {
+  const el = D.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) if (attrs[k] != null) el.setAttribute(k, attrs[k]);
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : D.createTextNode(kid));
+  return el;
+}
+
+/* ---- числа ---- */
+function fmt(x, d = 2) {
+  const s = Math.abs(x).toFixed(d);
+  return (x < 0 && +s !== 0 ? MINUS : '') + s.replace('.', ',');
+}
+const group = (s) => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
+const SUPS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+const sup = (n) => String(n).replace(/[0-9-]/g, (c) => SUPS[c]);
+function sci(x, d = 2) {                         // 1,27·10³⁰
+  if (x === 0) return '0';
+  let e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, e);
+  if (+m.toFixed(d) >= 10) { m /= 10; e++; }
+  return fmt(m, d) + '·10' + sup(e);
+}
+function plural(n, one, few, many) {             // 1 шаг, 2 шага, 5 шагов
+  const a = Math.abs(n) % 100, b = a % 10;
+  return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many;
+}
+function fmtLen(m) {                             // длина в удобных единицах
+  const a = Math.abs(m);
+  if (a === 0) return '0';
+  const pick = a >= 1 ? [1, 'м'] : a >= 1e-3 ? [1e-3, 'мм'] : a >= 1e-6 ? [1e-6, 'мкм'] : [1e-9, 'нм'];
+  const v = a / pick[0];
+  return fmt(v, v >= 100 ? 0 : v >= 10 ? 1 : 2) + NBSP + pick[1];
+}
+
+/* ---- цвета темы для холста ---- */
+const Theme = { c: {}, subs: [] };
+function readTheme() {
+  const cs = getComputedStyle(D.documentElement);
+  for (const k of ['bg', 'paper', 'ink', 'muted', 'line', 'soft', 'blue', 'amber', 'teal', 'violet', 'mark', 's1', 's2', 's3', 'onblue']) Theme.c[k] = cs.getPropertyValue('--' + k).trim();
+}
+readTheme();
+function themeChanged() { readTheme(); for (const f of Theme.subs) { try { f(); } catch (e) { console.error(e); } } }
+new MutationObserver(themeChanged).observe(D.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeChanged);
+if (D.fonts && D.fonts.ready) D.fonts.ready.then(themeChanged);
+const onTheme = (f) => { Theme.subs.push(f); };
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+
+/* ---- холст: размер по контейнеру, чёткость на плотных экранах ---- */
+function Canvas(parent, o) {
+  const cv = h('canvas', { role: 'img', 'aria-label': o.label || '' });
+  const box = h('div', { class: 'cv' }, h('div', { class: 'cvwrap' }, cv));
+  parent.append(box);
+  let ready = false;                             // первый раз рисуем после того, как рисунок закончит собираться
+  const api = {
+    cv, box: cv.parentNode, ctx: cv.getContext('2d'), w: 0, h: 0, dpr: 1,
+    redraw() {
+      if (!ready || !api.w) return;
+      const c = api.ctx;
+      c.setTransform(api.dpr, 0, 0, api.dpr, 0, 0);
+      c.clearRect(0, 0, api.w, api.h);
+      o.draw(c, api.w, api.h);
+    },
+  };
+  function size() {
+    const w = Math.floor(Math.min(box.clientWidth, o.maxW || 1e9));
+    if (w < 60) return;                           // рисунок ещё не размещён или сжат до нечитаемого
+    const hh = Math.round(clamp(w * (o.ratio || 0.6), o.minH || 0, o.maxH || 1e9));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (w === api.w && hh === api.h && dpr === api.dpr) return;
+    api.w = w; api.h = hh; api.dpr = dpr;
+    cv.style.width = w + 'px'; cv.style.height = hh + 'px';
+    cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr);
+    if (ready) { if (o.resize) o.resize(w, hh); api.redraw(); }
+  }
+  new ResizeObserver(size).observe(box);
+  onTheme(() => api.redraw());
+  size();
+  queueMicrotask(() => { ready = true; if (api.w) { if (o.resize) o.resize(api.w, api.h); api.redraw(); } });
+  return api;
+}
+
+/* ---- ручка: кнопка поверх холста, которую можно тащить мышью, пальцем или стрелками ---- */
+function Handle(cvApi, label, onMove, o = {}) {
+  const el = h('button', { type: 'button', class: 'hd', 'aria-label': label, title: label });
+  cvApi.box.append(el);
+  const api = { el, x: 0, y: 0, place(x, y) { api.x = x; api.y = y; el.style.transform = `translate(${x}px,${y}px)`; } };
+  /* Обработчики движения висят на window: перетаскивание не зависит от того, удался ли захват указателя,
+     и не «залипает», если кнопку отпустили за пределами страницы. */
+  let dragId = null;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || dragId != null) return;
+    e.preventDefault();
+    el.focus({ preventScroll: true });
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* без захвата тоже работает */ }
+    dragId = e.pointerId;
+    const r0 = cvApi.box.getBoundingClientRect();
+    const dx = api.x - (e.clientX - r0.left), dy = api.y - (e.clientY - r0.top);
+    const mv = (ev) => {
+      if (ev.pointerId !== dragId) return;
+      if (ev.pointerType === 'mouse' && ev.buttons === 0) { up(ev); return; }     // кнопку отпустили там, где страница этого не увидела
+      const r = cvApi.box.getBoundingClientRect();
+      onMove(ev.clientX - r.left + dx, ev.clientY - r.top + dy);
+    };
+    const up = (ev) => {
+      if (ev.pointerId !== dragId) return;
+      dragId = null;
+      for (const type of ['pointermove', 'pointerup', 'pointercancel']) window.removeEventListener(type, type === 'pointermove' ? mv : up, true);
+      try { el.releasePointerCapture(ev.pointerId); } catch (err) { /* захвата могло и не быть */ }
+      if (o.end) o.end();
+    };
+    for (const type of ['pointermove', 'pointerup', 'pointercancel']) window.addEventListener(type, type === 'pointermove' ? mv : up, true);
+    if (o.start) o.start();
+  });
+  el.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    const s = e.shiftKey ? 1 : 6;
+    if (o.start) o.start();
+    onMove(api.x + k[0] * s, api.y + k[1] * s);
+    if (o.end) o.end();
+  });
+  return api;
+}
+
+/* ---- анимация: идёт, только пока рисунок на экране ---- */
+function Ticker(el, step) {
+  let raf = 0, last = 0, on = false, vis = true;
+  new IntersectionObserver((es) => {
+    vis = es[es.length - 1].isIntersecting;
+    if (vis && on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }, { rootMargin: '150px' }).observe(el);
+  function frame(t) {
+    raf = 0;
+    if (!on || !vis) return;
+    const dt = last ? Math.min((t - last) / 1000, 0.05) : 1 / 60;
+    last = t;
+    step(dt);
+    if (on && !raf) raf = requestAnimationFrame(frame);
+  }
+  return {
+    get on() { return on; },
+    start() { if (on) return; on = true; last = 0; if (vis && !raf) raf = requestAnimationFrame(frame); },
+    stop() { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; },
+  };
+}
+function tween(ms, onFrame, onDone) {            // разовая анимация 0→1
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || ms <= 0) { onFrame(1); if (onDone) onDone(); return { cancel() {} }; }
+  let raf, t0 = 0, dead = false;
+  const f = (t) => {
+    if (dead) return;
+    if (!t0) t0 = t;
+    const k = Math.min((t - t0) / ms, 1);
+    onFrame(k);
+    if (k < 1) raf = requestAnimationFrame(f); else if (onDone) onDone();
+  };
+  raf = requestAnimationFrame(f);
+  return { cancel() { dead = true; cancelAnimationFrame(raf); } };
+}
+
+/* ---- управление ---- */
+function btn(text, onclick, cls) { return h('button', { type: 'button', class: cls || null, onclick }, text); }
+function playBtn(ticker, onToggle, labels = ['Пуск', 'Пауза']) {
+  const b = btn(labels[0], () => { if (ticker.on) ticker.stop(); else ticker.start(); sync(); if (onToggle) onToggle(ticker.on); }, 'pri');
+  function sync() { b.textContent = ticker.on ? labels[1] : labels[0]; }
+  b.sync = sync;
+  return b;
+}
+function seg(name, options, value, onchange) {
+  const g = h('div', { class: 'seg', role: 'group', 'aria-label': name });
+  const bs = options.map((o) => {
+    const b = h('button', { type: 'button', 'aria-pressed': String(o.value === value), onclick() { if (g.value === o.value) return; g.set(o.value); onchange(o.value); } }, o.label);
+    g.append(b);
+    return b;
+  });
+  g.value = value;
+  g.set = (v) => { g.value = v; options.forEach((o, i) => bs[i].setAttribute('aria-pressed', String(o.value === v))); };
+  return g;
+}
+function range(id, label, a, oninput, format) {
+  const out = h('output', { for: id });
+  const inp = h('input', { type: 'range', id, min: a.min, max: a.max, step: a.step || 1, value: a.value });
+  const upd = () => { out.textContent = format ? format(+inp.value) : inp.value; };
+  inp.addEventListener('input', () => { upd(); oninput(+inp.value); });
+  upd();
+  const el = h('label', { class: 'ctl', for: id }, h('span', { text: label }), inp, out);
+  el.input = inp;
+  el.set = (v) => { inp.value = v; upd(); };
+  return el;
+}
+function check(id, label, checked, onchange) {
+  const inp = h('input', { type: 'checkbox', id });
+  inp.checked = !!checked;
+  inp.addEventListener('change', () => onchange(inp.checked));
+  const el = h('label', { class: 'ctl', for: id }, inp, h('span', { text: label }));
+  el.input = inp;
+  return el;
+}
+function select(id, label, options, value, onchange) {
+  const s = h('select', { id, 'aria-label': label }, options.map((o) => h('option', { value: o.value }, o.label)));
+  s.value = value;
+  s.addEventListener('change', () => onchange(s.value));
+  return s;
+}
+
+/* ---- мелкие средства рисования на холсте ---- */
+function arrow(ctx, x0, y0, x1, y1, head = 8) {
+  const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0);
+  if (L < 1) return;
+  const hl = Math.min(head, L * 0.6);
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - Math.cos(a) * hl * 0.8, y1 - Math.sin(a) * hl * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - Math.cos(a - 0.42) * hl, y1 - Math.sin(a - 0.42) * hl);
+  ctx.lineTo(x1 - Math.cos(a + 0.42) * hl, y1 - Math.sin(a + 0.42) * hl);
+  ctx.closePath(); ctx.fill();
+}
+function dot(ctx, x, y, r, fill, ring) {
+  if (ring) { ctx.beginPath(); ctx.arc(x, y, r + 2, 0, TAU); ctx.fillStyle = ring; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = fill; ctx.fill();
+}
+function label(ctx, text, x, y, o = {}) {
+  ctx.font = `${o.weight || 400} ${o.size || 12}px ${o.mono ? MONO : FONT}`;
+  ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
+  if (o.halo) { ctx.lineWidth = 3.5; ctx.strokeStyle = o.halo; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y); }
+  ctx.fillStyle = o.color || Theme.c.muted;
+  ctx.fillText(text, x, y);
+}
+function mulberry(seed) {                        // воспроизводимые «случайные» числа
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+// ======== 10_graph.js ========
+/* Схемы «состояния и стрелки»: кружки — состояния, стрелки — закон f, жетоны показывают, где система. */
+const GEO = {
+  // стрелка из a в b по квадратичной кривой с управляющей точкой c; концы подрезаны по радиусам кружков
+  quad(a, b, ra, rb, c, head = 8) {
+    let ux = c.x - a.x, uy = c.y - a.y; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+    let wx = b.x - c.x, wy = b.y - c.y; const wl = Math.hypot(wx, wy) || 1; wx /= wl; wy /= wl;
+    const p0 = { x: a.x + ux * ra, y: a.y + uy * ra }, tip = { x: b.x - wx * rb, y: b.y - wy * rb };
+    const hw = head * 0.45, e = { x: tip.x - wx * head * 0.8, y: tip.y - wy * head * 0.8 }, bx = tip.x - wx * head, by = tip.y - wy * head;
+    return {
+      d: `M${p0.x.toFixed(1)},${p0.y.toFixed(1)}Q${c.x.toFixed(1)},${c.y.toFixed(1)} ${e.x.toFixed(1)},${e.y.toFixed(1)}`,
+      tri: `${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${(bx - wy * hw).toFixed(1)},${(by + wx * hw).toFixed(1)} ${(bx + wy * hw).toFixed(1)},${(by - wx * hw).toFixed(1)}`,
+      tip,
+    };
+  },
+  // петля «из состояния в него же», вынесенная наружу под углом ang
+  loopPts(a, r, ang) {
+    const k = r * 3.1, s = 0.5;
+    const P = (rad, t) => ({ x: a.x + rad * Math.cos(t), y: a.y + rad * Math.sin(t) });
+    return [P(r, ang - s), P(k, ang - s - 0.32), P(k, ang + s + 0.32), P(r, ang + s)];
+  },
+  loop(a, r, ang, head = 8) {
+    const [p0, c1, c2, p3] = GEO.loopPts(a, r, ang);
+    let wx = p3.x - c2.x, wy = p3.y - c2.y; const wl = Math.hypot(wx, wy) || 1; wx /= wl; wy /= wl;
+    const hw = head * 0.45, e = { x: p3.x - wx * head * 0.8, y: p3.y - wy * head * 0.8 }, bx = p3.x - wx * head, by = p3.y - wy * head;
+    return {
+      d: `M${p0.x.toFixed(1)},${p0.y.toFixed(1)}C${c1.x.toFixed(1)},${c1.y.toFixed(1)} ${c2.x.toFixed(1)},${c2.y.toFixed(1)} ${e.x.toFixed(1)},${e.y.toFixed(1)}`,
+      tri: `${p3.x.toFixed(1)},${p3.y.toFixed(1)} ${(bx - wy * hw).toFixed(1)},${(by + wx * hw).toFixed(1)} ${(bx + wy * hw).toFixed(1)},${(by - wx * hw).toFixed(1)}`,
+      tip: p3,
+    };
+  },
+  autoCtrl(a, b, bend) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    return { x: (a.x + b.x) / 2 - dy * bend, y: (a.y + b.y) / 2 + dx * bend };
+  },
+  bez2(a, c, b, t) { const u = 1 - t; return { x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y }; },
+  bez3(a, c1, c2, b, t) { const u = 1 - t; return { x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x, y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y }; },
+};
+
+function ringPts(n, cx, cy, R, a0 = -Math.PI / 2) {
+  return Array.from({ length: n }, (_, i) => ({ x: cx + R * Math.cos(a0 + TAU * i / n), y: cy + R * Math.sin(a0 + TAU * i / n) }));
+}
+function cyclesOf(f) {                           // циклы обратимого закона
+  const seen = new Array(f.length).fill(false), out = [];
+  for (let i = 0; i < f.length; i++) {
+    if (seen[i]) continue;
+    const c = [];
+    for (let j = i; !seen[j]; j = f[j]) { seen[j] = true; c.push(j); }
+    out.push(c);
+  }
+  return out;
+}
+function inDegrees(f) { const k = new Array(f.length).fill(0); for (const j of f) k[j]++; return k; }
+const isBijection = (f) => inDegrees(f).every((k) => k === 1);
+function randomPerm(n, rnd = Math.random) {
+  const p = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  return p;
+}
+
+/* раскладка: каждый цикл — отдельное кольцо, кольца идут рядами */
+function cycleLayout(cycles, Wd, o = {}) {
+  let rn = o.rn || 14, sp = o.sp || 46;
+  const pad = o.pad || 18, gap = o.gap || 10, top = o.top || 8;
+  const radius = (L) => (L === 1 ? 0 : L === 2 ? sp / 2 : sp / (2 * Math.sin(Math.PI / L)));
+  const Lmax = Math.max(...cycles.map((c) => c.length));
+  const maxSide = 2 * radius(Lmax) + 2 * rn + pad;
+  if (maxSide > Wd) { const k = (Wd - 2 * rn - pad) / (2 * radius(Lmax)); sp *= k; rn = Math.max(7, Math.min(rn, sp * 0.36)); }
+  const order = cycles.map((c, i) => i).sort((a, b) => cycles[b].length - cycles[a].length || cycles[a][0] - cycles[b][0]);
+  const boxes = order.map((ci) => { const L = cycles[ci].length, R = radius(L); return { ci, L, R, w: 2 * R + 2 * rn + pad, h: L === 1 ? 2 * rn + pad + rn * 2.2 : 2 * R + 2 * rn + pad }; });
+  const rows = []; let row = [], x = 0;
+  for (const b of boxes) {
+    if (row.length && x + b.w > Wd) { rows.push(row); row = []; x = 0; }
+    row.push(b); x += b.w + gap;
+  }
+  if (row.length) rows.push(row);
+  const n = cycles.reduce((s, c) => s + c.length, 0);
+  const pts = new Array(n), ctrl = new Map(), outA = new Array(n), rings = [];
+  let y = top;
+  for (const r of rows) {
+    const rw = r.reduce((s, b) => s + b.w, 0) + gap * (r.length - 1), rh = Math.max(...r.map((b) => b.h));
+    let cx0 = (Wd - rw) / 2;
+    for (const b of r) {
+      const cx = cx0 + b.w / 2, cy = y + rh / 2 + (b.L === 1 ? rn * 1.1 : 0), ids = cycles[b.ci], L = b.L, R = b.R;
+      rings.push({ cx, cy, R, ids, ci: b.ci });
+      ids.forEach((id, k) => {
+        const a = -Math.PI / 2 + TAU * k / L;
+        pts[id] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+        outA[id] = a;
+        if (L > 1) {
+          const am = a + Math.PI / L, d = 2 * R - R * Math.cos(Math.PI / L);
+          ctrl.set(id, { x: cx + d * Math.cos(am), y: cy + d * Math.sin(am) });
+        }
+      });
+      cx0 += b.w + gap;
+    }
+    y += rh + gap;
+  }
+  return { pts, h: y - gap + top, rn, ctrl: (i) => ctrl.get(i) || null, out: (i) => outA[i], rings };
+}
+
+/* Схема с законом f. o: n, f, r, label(i), layout(w)→{pts,h,ctrl?,out?,rn?}, tokens: 'one'|'all'|'none', editable, pick, glyph, edgeClass, nodeClass, onchange */
+function Graph(parent, o) {
+  const svg = sv('svg', { class: 'gs', role: 'img', 'aria-label': o.aria || 'Схема: кружки — состояния, стрелки — закон' });
+  const gE = sv('g'), gN = sv('g'), gT = sv('g');
+  svg.append(gE, gN, gT);
+  parent.append(svg);
+  const G = { svg, n: o.n, f: o.f.slice(), cur: o.cur || 0, tok: [], busy: false, pts: [], r: o.r || 20, lay: null, layoutFn: o.layout };
+  const nodes = [], edges = [];
+  let width = 0, anim = null, animStop = null;
+  let carry = null, hot = -1;                       // carry — стрелка, которую читатель сейчас переносит; hot — стрелка, подсвеченная под указателем
+  /* Одновременно идёт одно движение: шаг или смена раскладки. Действие читателя никогда не пропадает из-за него:
+     G.finish() сразу доводит движение до конца (шаг засчитывается), G.cancel() отменяет шаг, как будто его не было. */
+  function animate(ms, frame, stop) {
+    G.busy = true;
+    const fin = (commit) => { if (animStop !== fin) return; anim = null; animStop = null; G.busy = false; stop(commit); };
+    animStop = fin;
+    const a = tween(ms, frame, () => fin(true));
+    if (animStop === fin) anim = a;
+  }
+  const halt = (commit) => { if (!animStop) return; const fin = animStop; if (anim) anim.cancel(); fin(commit); };
+  G.finish = () => halt(true);
+  G.cancel = () => halt(false);
+
+  function build() {
+    gN.textContent = '';
+    nodes.length = 0;
+    for (let i = 0; i < G.n; i++) {
+      const g = sv('g', { class: 'nd' });
+      g.append(sv('circle', { class: 'b', r: G.r }));
+      if (o.glyph) o.glyph(i, g, G.r); else g.append(sv('text', { 'font-size': Math.max(9, Math.round(G.r * 0.78)) }, o.label ? o.label(i) : String(i)));
+      if (o.editable) {
+        g.classList.add('drag');
+        g.addEventListener('pointerdown', (e) => startCarry(e, i));
+        g.addEventListener('pointerenter', () => setHot(i)); g.addEventListener('pointerleave', () => setHot(-1));   // под указателем подсвечивается стрелка, которую этот кружок отдаёт
+      }
+      else if (o.pick) {
+        g.classList.add('act'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', 'Поставить систему в состояние ' + (o.label ? o.label(i) : i));
+        g.addEventListener('click', () => { G.cancel(); G.cur = i; G.render(); o.onchange && o.onchange('pick'); });
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new Event('click')); } });
+      }
+      gN.append(g);
+      nodes.push(g);
+    }
+    G.tok = Array.from({ length: G.n }, (_, k) => k);
+  }
+  function relayout(force) {
+    const w = Math.floor(Math.min(parent.clientWidth, o.maxW || 720));
+    if (w <= 0 || (w === width && !force)) return;
+    G.finish();
+    width = w;
+    G.lay = G.layoutFn(w, G);
+    if (G.lay.rn && G.lay.rn !== G.r) { G.r = G.lay.rn; build(); }
+    G.pts = G.lay.pts.map((p) => ({ x: p.x, y: p.y }));
+    svg.setAttribute('width', w); svg.setAttribute('height', Math.ceil(G.lay.h)); svg.setAttribute('viewBox', `0 0 ${w} ${Math.ceil(G.lay.h)}`);
+    G.render();
+  }
+  const ctrlOf = (i, lay) => {
+    const j = G.f[i], a = G.pts[i], b = G.pts[j];
+    const c = lay && lay.ctrl ? lay.ctrl(i, j) : null;
+    return c || GEO.autoCtrl(a, b, G.f[j] === i ? 0.24 : (o.bend == null ? 0.12 : o.bend));
+  };
+  const outOf = (i, lay) => {
+    if (lay && lay.out) return lay.out(i);
+    let cx = 0, cy = 0; for (const p of G.pts) { cx += p.x; cy += p.y; }
+    cx /= G.n; cy /= G.n;
+    const a = Math.atan2(G.pts[i].y - cy, G.pts[i].x - cx);
+    return Number.isFinite(a) && (G.pts[i].x !== cx || G.pts[i].y !== cy) ? a : -Math.PI / 2;
+  };
+  function edgePoint(i, t, lay) {                // точка на стрелке из i (от центра к центру), 0 ≤ t ≤ 1
+    const j = G.f[i], a = G.pts[i];
+    if (i === j) { const q = GEO.loopPts(a, G.r, outOf(i, lay)); return GEO.bez3(a, q[1], q[2], a, t); }
+    return GEO.bez2(a, ctrlOf(i, lay), G.pts[j], t);
+  }
+  function slot(node, k, m) {                    // место k-го из m жетонов возле кружка
+    const a0 = outOf(node, G.lay), a = a0 + (k - (m - 1) / 2) * (m > 4 ? 0.5 : 0.62), d = G.r + 11;
+    return { x: d * Math.cos(a), y: d * Math.sin(a) };
+  }
+  function occupancy(tok) { const at = Array.from({ length: G.n }, () => []); tok.forEach((nd, k) => at[nd].push(k)); return at; }
+
+  G.render = (lay = G.lay) => {
+    if (!G.pts.length) return;
+    gE.textContent = '';
+    edges.length = 0;
+    if (carry) carry.tmp = null;                    // временная стрелка стёрта вместе с остальными, её нарисует следующее движение указателя
+    const kin = inDegrees(G.f);
+    for (let i = 0; i < G.n; i++) {
+      const j = G.f[i], cls = o.edgeClass ? o.edgeClass(i, j, kin, G) : '';
+      const geo = i === j ? GEO.loop(G.pts[i], G.r + 2, outOf(i, lay)) : GEO.quad(G.pts[i], G.pts[j], G.r + 2, G.r + 3, ctrlOf(i, lay));
+      const g = sv('g', { class: 'ed ' + cls }, sv('path', { d: geo.d }), sv('polygon', { points: geo.tri }));
+      if (o.editable) {                            // за стрелку можно взяться в любом месте: вдоль неё лежит широкая невидимая полоса
+        g.classList.add('grab');
+        if (carry && carry.i === i) g.classList.add(carry.tmp ? 'ghost' : 'held'); else if (hot === i && !carry) g.classList.add('hot');
+        g.append(sv('path', { class: 'hit', d: geo.d }), sv('circle', { class: 'hit', cx: geo.tip.x.toFixed(1), cy: geo.tip.y.toFixed(1), r: 11 }));
+        g.addEventListener('pointerdown', (e) => startCarry(e, i));
+      }
+      gE.append(g);
+      edges[i] = g;
+    }
+    for (let i = 0; i < G.n; i++) {
+      nodes[i].setAttribute('transform', `translate(${G.pts[i].x.toFixed(1)},${G.pts[i].y.toFixed(1)})`);
+      nodes[i].classList.toggle('cur', o.tokens === 'one' && i === G.cur);
+      if (o.nodeClass) { const c = o.nodeClass(i, kin, G); nodes[i].classList.toggle('empty', c === 'empty'); }
+    }
+    if (o.tokens === 'all') drawTokens(G.tok, null, 0);
+    if (o.decorate) o.decorate(G, gE);
+  };
+  function drawTokens(tok, tokNext, t) {
+    gT.textContent = '';
+    const at = occupancy(tok), atN = tokNext ? occupancy(tokNext) : null;
+    for (let k = 0; k < G.n; k++) {
+      const nd = tok[k], s0 = slot(nd, at[nd].indexOf(k), at[nd].length);
+      let x = G.pts[nd].x + s0.x, y = G.pts[nd].y + s0.y;
+      if (tokNext) {
+        const nn = tokNext[k], s1 = slot(nn, atN[nn].indexOf(k), atN[nn].length), p = edgePoint(nd, t, G.lay);
+        x = p.x + lerp(s0.x, s1.x, t); y = p.y + lerp(s0.y, s1.y, t);
+      }
+      gT.append(sv('g', { class: 'tk', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` }, sv('circle', { r: 8.5 }), sv('text', {}, o.label ? o.label(k) : String(k))));
+    }
+  }
+
+  /* шаг вперёд (dir = 1) или назад (dir = −1); возвращает false, если шаг невозможен */
+  G.step = (dir = 1, done, ms = 430) => {
+    G.finish();
+    if (o.tokens === 'all') {
+      if (dir < 0 && !isBijection(G.f)) return false;
+      const inv = []; G.f.forEach((j, i) => { inv[j] = i; });
+      const next = G.tok.map((nd) => (dir > 0 ? G.f[nd] : inv[nd]));
+      animate(ms, (k) => {
+        const t = ease(k);
+        if (dir > 0) drawTokens(G.tok, next, t);
+        else { // назад: идём по тем же стрелкам в обратную сторону
+          gT.textContent = '';
+          const at = occupancy(G.tok), atN = occupancy(next);
+          for (let q = 0; q < G.n; q++) {
+            const nd = G.tok[q], nn = next[q], s0 = slot(nd, at[nd].indexOf(q), at[nd].length), s1 = slot(nn, atN[nn].indexOf(q), atN[nn].length), p = edgePoint(nn, 1 - t, G.lay);
+            gT.append(sv('g', { class: 'tk', transform: `translate(${(p.x + lerp(s0.x, s1.x, t)).toFixed(1)},${(p.y + lerp(s0.y, s1.y, t)).toFixed(1)})` }, sv('circle', { r: 8.5 }), sv('text', {}, o.label ? o.label(q) : String(q))));
+          }
+        }
+      }, (commit) => { if (commit) G.tok = next; G.render(); if (commit && done) done(); });
+      return true;
+    }
+    let from = G.cur, to;
+    if (dir > 0) to = G.f[from];
+    else { const pre = []; G.f.forEach((j, i) => { if (j === from) pre.push(i); }); if (pre.length !== 1) return false; to = pre[0]; }
+    const run = sv('circle', { class: 'run', r: 6.5 });
+    gT.append(run);
+    nodes[from].classList.remove('cur');
+    animate(ms, (k) => {
+      const t = ease(k), p = dir > 0 ? edgePoint(from, t, G.lay) : edgePoint(to, 1 - t, G.lay);
+      run.setAttribute('cx', p.x.toFixed(1)); run.setAttribute('cy', p.y.toFixed(1));
+    }, (commit) => { run.remove(); if (commit) G.cur = to; G.render(); if (commit && done) done(); });
+    return true;
+  };
+  G.preds = (i) => { const pre = []; G.f.forEach((j, q) => { if (j === i) pre.push(q); }); return pre; };
+  G.setLaw = (f) => { G.cancel(); G.f = f.slice(); G.render(); };
+  G.setCur = (i) => { G.cancel(); G.cur = i; G.render(); };
+  G.resetTokens = () => { G.cancel(); G.tok = Array.from({ length: G.n }, (_, k) => k); G.render(); };
+  G.reset = (n, f) => { if (carry) endCarry(-1); if (anim) anim.cancel(); anim = null; animStop = null; G.busy = false; gT.textContent = ''; G.n = n; G.f = f.slice(); G.cur = Math.min(G.cur, n - 1); build(); relayout(true); };
+  /* плавный переход к другой раскладке */
+  G.setLayout = (fn, ms = 700) => {
+    G.finish();
+    G.layoutFn = fn;
+    const lay = fn(width, G), from = G.pts.map((p) => ({ x: p.x, y: p.y }));
+    if (lay.rn && lay.rn !== G.r) { G.lay = lay; G.r = lay.rn; build(); G.pts = lay.pts.map((p) => ({ x: p.x, y: p.y })); svg.setAttribute('height', Math.ceil(lay.h)); svg.setAttribute('viewBox', `0 0 ${width} ${Math.ceil(lay.h)}`); G.render(); return; }
+    const h0 = +svg.getAttribute('height'), h1 = Math.ceil(lay.h), hm = Math.max(h0, h1);
+    svg.setAttribute('height', hm); svg.setAttribute('viewBox', `0 0 ${width} ${hm}`);
+    animate(ms, (k) => {
+      const t = ease(k);
+      for (let i = 0; i < G.n; i++) { G.pts[i].x = lerp(from[i].x, lay.pts[i].x, t); G.pts[i].y = lerp(from[i].y, lay.pts[i].y, t); }
+      G.render(k < 1 ? null : lay);
+    }, () => { G.lay = lay; G.pts = lay.pts.map((p) => ({ x: p.x, y: p.y })); svg.setAttribute('height', h1); svg.setAttribute('viewBox', `0 0 ${width} ${h1}`); G.render(); });
+  };
+
+  /* Перенос стрелки на редактируемой схеме. Взяться можно за саму стрелку (в любом её месте) или за кружок, из которого она
+     выходит. Дальше два способа, и оба работают мышью, пальцем и пером:
+       — тянуть, не отпуская, и отпустить над нужным кружком;
+       — нажать и отпустить на месте: стрелка остаётся «в руке» и идёт за указателем, следующее нажатие на кружок её ставит.
+     Обработчики висят на window, поэтому перенос не зависит от того, удался ли захват указателя и где отпущена кнопка. */
+  const local = (ev) => { const r = svg.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+  const nearest = (p) => { let best = -1, bd = G.r * 1.9; for (let j = 0; j < G.n; j++) { const d = Math.hypot(G.pts[j].x - p.x, G.pts[j].y - p.y); if (d < bd) { bd = d; best = j; } } return best; };
+  function setHot(i) {
+    if (hot === i) return;
+    if (edges[hot]) edges[hot].classList.remove('hot');
+    hot = i;
+    if (edges[hot] && !carry) edges[hot].classList.add('hot');
+  }
+  const LISTEN = [['pointermove', (e) => onMove(e)], ['pointerup', (e) => onUp(e)], ['pointercancel', (e) => onCancel(e)], ['pointerdown', (e) => onDown(e)], ['keydown', (e) => onKey(e)]];
+  function startCarry(e, i) {
+    if (carry || e.button > 0) return;              // вторая кнопка мыши не считается; если стрелка уже в руке, нажатие обработает onDown
+    G.finish();
+    e.preventDefault();
+    carry = { i, id: e.pointerId, moved: false, sticky: false, away: false, target: -1, p0: local(e), t0: performance.now(), tmp: null };
+    try { svg.setPointerCapture(e.pointerId); } catch (err) { /* без захвата перенос тоже работает */ }
+    for (const [type, fn] of LISTEN) window.addEventListener(type, fn, true);
+    svg.classList.add('carrying');
+    if (edges[hot]) edges[hot].classList.remove('hot');
+    if (edges[i]) edges[i].classList.add('held');
+    if (o.oncarry) o.oncarry(i, false);
+  }
+  function follow(p) {                             // взятая стрелка идёт за указателем и «прилипает» к кружку рядом с ним
+    const c = carry, a = G.pts[c.i];
+    let t = nearest(p);
+    if (t !== c.i) c.away = true;                  // указатель ушёл от своего кружка
+    else if (!c.away) t = -1;                      // а пока не уходил, петлю «в себя» не предлагаем: иначе её создавало бы любое случайное движение
+    if (t !== c.target) { if (c.target >= 0) nodes[c.target].classList.remove('target'); c.target = t; if (t >= 0) nodes[t].classList.add('target'); }
+    if (c.tmp) { c.tmp.remove(); c.tmp = null; }
+    let geo = null;
+    if (t === c.i) geo = GEO.loop(a, G.r + 2, outOf(c.i, G.lay));
+    else if (t >= 0) geo = GEO.quad(a, G.pts[t], G.r + 2, G.r + 3, GEO.autoCtrl(a, G.pts[t], G.f[t] === c.i ? 0.24 : (o.bend == null ? 0.12 : o.bend)));
+    else if (Math.hypot(p.x - a.x, p.y - a.y) > G.r + 6) geo = GEO.quad(a, p, G.r + 2, 0, { x: (a.x + p.x) / 2, y: (a.y + p.y) / 2 });
+    if (geo) { c.tmp = sv('g', { class: 'ed tmp' + (t >= 0 ? ' snap' : '') }, sv('path', { d: geo.d }), sv('polygon', { points: geo.tri })); gE.append(c.tmp); }
+    if (edges[c.i]) { edges[c.i].classList.remove('held'); edges[c.i].classList.add('ghost'); }
+  }
+  function onMove(e) {
+    const c = carry;
+    if (!c || (!c.sticky && e.pointerId !== c.id)) return;
+    if (!c.sticky && e.pointerType === 'mouse' && e.buttons === 0) stick();     // кнопку отпустили там, где страница этого не увидела: стрелка остаётся в руке
+    const p = local(e);
+    if (!c.sticky && !c.moved && Math.hypot(p.x - c.p0.x, p.y - c.p0.y) < 5) return;
+    if (!c.sticky) c.moved = true;
+    follow(p);
+  }
+  function stick() {                               // стрелка «в руке»: кнопка отпущена, следующее нажатие её поставит
+    carry.sticky = true;
+    try { svg.releasePointerCapture(carry.id); } catch (err) { /* захвата могло и не быть */ }
+    if (o.oncarry) o.oncarry(carry.i, true);
+  }
+  function onUp(e) {
+    const c = carry;
+    if (!c || c.sticky || e.pointerId !== c.id) return;
+    if (!c.moved) { stick(); return; }               // нажали и отпустили на месте
+    follow(local(e));
+    endCarry(c.target);
+  }
+  function onDown(e) {                             // стрелка в руке, новое нажатие: на кружке ставит её, в любом другом месте отменяет перенос
+    const c = carry;
+    if (!c || !c.sticky) return;
+    const t = nearest(local(e));
+    if (t >= 0) { e.preventDefault(); e.stopPropagation(); }    // это указание цели, а не начало нового переноса
+    if (t === c.i && !c.away && performance.now() - c.t0 < 400) return;   // вторая половина двойного щелчка по тому же кружку: ничего не делаем
+    endCarry(t);
+  }
+  function onCancel(e) { if (carry && !carry.sticky && e.pointerId === carry.id) endCarry(-1); }
+  function onKey(e) { if (carry && e.key === 'Escape') { e.preventDefault(); endCarry(-1); } }
+  function endCarry(t) {                           // t — кружок, куда поставить стрелку, или −1, если перенос отменён
+    const c = carry;
+    if (!c) return;
+    carry = null;
+    for (const [type, fn] of LISTEN) window.removeEventListener(type, fn, true);
+    try { svg.releasePointerCapture(c.id); } catch (err) { /* захвата могло и не быть */ }
+    if (c.tmp) c.tmp.remove();
+    for (const nd of nodes) nd.classList.remove('target');
+    svg.classList.remove('carrying');
+    const changed = t >= 0 && G.f[c.i] !== t;
+    if (changed) G.f[c.i] = t;
+    G.render();
+    if (o.oncarry) o.oncarry(-1, false);
+    if (changed && o.onchange) o.onchange('law');
+  }
+  G.drop = () => endCarry(-1);                      // отменить перенос снаружи
+
+  build();
+  new ResizeObserver(() => relayout(false)).observe(parent);
+  relayout(true);
+  return G;
+}
+
+/* неподвижная маленькая схема: nodes [{x,y,t}], edges [[i,j,класс]] */
+function miniDiagram(parent, d) {
+  const r = d.r || 17;
+  const svg = sv('svg', { class: 'gs', width: d.w, height: d.h, viewBox: `0 0 ${d.w} ${d.h}`, role: 'img', 'aria-label': d.aria || '' });
+  const gE = sv('g'), gN = sv('g');
+  const cx = d.nodes.reduce((s, p) => s + p.x, 0) / d.nodes.length, cy = d.nodes.reduce((s, p) => s + p.y, 0) / d.nodes.length;
+  const has = (i, j) => d.edges.some((e) => e[0] === i && e[1] === j);
+  for (const [i, j, cls, bendO] of d.edges) {
+    const a = d.nodes[i], b = d.nodes[j];
+    let ang = Math.atan2(a.y - cy, a.x - cx);
+    if (Math.hypot(a.x - cx, a.y - cy) < 2) ang = -Math.PI / 2;
+    if (a.loop != null) ang = a.loop;
+    const bend = bendO != null ? bendO : has(j, i) ? 0.24 : (d.bend == null ? 0 : d.bend);
+    const geo = i === j ? GEO.loop(a, r + 2, ang) : GEO.quad(a, b, r + 2, r + 3, GEO.autoCtrl(a, b, bend));
+    gE.append(sv('g', { class: 'ed ' + (cls || '') }, sv('path', { d: geo.d }), sv('polygon', { points: geo.tri })));
+  }
+  d.nodes.forEach((p) => {
+    const g = sv('g', { class: 'nd' + (p.cls ? ' ' + p.cls : ''), transform: `translate(${p.x},${p.y})` }, sv('circle', { class: 'b', r }));
+    if (p.t != null) g.append(sv('text', { 'font-size': p.fs || Math.round(r * 0.8) }, p.t));
+    gN.append(g);
+  });
+  svg.append(gE, gN);
+  for (const L of d.labels || []) svg.append(sv('text', { class: 'lab', x: L.x, y: L.y }, L.t));
+  parent.append(svg);
+  return svg;
+}
+
+// ======== 20_discrete.js ========
+/* Рисунки первой половины главы: системы с конечным числом состояний. */
+
+function Strip(rows) {                           // лента «история по шагам»: строки rows, столбцы добавляются
+  const el = h('div', { class: 'strip', tabindex: '0', role: 'group', 'aria-label': 'История системы по шагам' });
+  const hdr = h('div', { class: 'hdr' }, rows.map((t) => h('div', {}, h('span', { html: t }))));
+  el.append(hdr);
+  let last = null, count = 0;
+  return {
+    el,
+    push(vals, hi = []) {
+      if (last) last.classList.remove('last');
+      last = h('div', { class: 'cell last' }, vals.map((v, i) => h('div', { class: i === 0 ? 'n' : hi.includes(i) ? 'hi' : null }, v)));
+      el.append(last);
+      if (++count > 80) { hdr.nextSibling.remove(); count--; }
+      el.scrollLeft = el.scrollWidth;
+    },
+    clear() { while (hdr.nextSibling) hdr.nextSibling.remove(); last = null; count = 0; },
+  };
+}
+const OR = ['О', 'Р'];                            // 0 — орёл, 1 — решка
+
+/* Рис. 1. Два пространства состояний */
+W.states = (stage) => {
+  const row = h('div', { class: 'mini' });
+  const a = h('div'), b = h('div');
+  miniDiagram(a, { w: 190, h: 96, r: 24, nodes: [{ x: 56, y: 48, t: 'О' }, { x: 134, y: 48, t: 'Р' }], edges: [], aria: 'Два состояния монеты: орёл и решка' });
+  a.append(h('b', { text: 'Монета' }), 'два состояния');
+  const R = 62, nodes = ringPts(6, 100, 84, R).map((p, i) => ({ x: p.x, y: p.y, t: String(i) }));
+  miniDiagram(b, { w: 200, h: 168, r: 17, nodes, edges: [], aria: 'Шесть состояний колёсика: цифры от 0 до 5' });
+  b.append(h('b', { text: 'Колёсико счётчика' }), 'шесть состояний');
+  row.append(a, b);
+  stage.append(row);
+};
+
+/* Рис. 3. Монета и её закон */
+W.coin = (stage) => {
+  const laws = { stay: [0, 1], flip: [1, 0] };
+  let law = 'flip', n = 0, acc = 0, s0 = 0;       // acc — время с последнего шага при автоматическом воспроизведении; s0 — состояние на шаге 0
+  const coin = h('button', { type: 'button', class: 'coin h', 'aria-label': 'Монета. Нажмите, чтобы изменить начальное состояние', title: 'Изменить начальное состояние' }, 'О');
+  const gbox = h('div', { style: 'flex:0 1 340px' });
+  stage.append(h('div', { class: 'row', style: 'align-items:center;justify-content:center' }, coin, gbox));
+  const G = Graph(gbox, {
+    n: 2, f: laws[law], r: 24, tokens: 'one', pick: true, maxW: 360, label: (i) => OR[i],
+    aria: 'Два состояния монеты и стрелки закона',
+    layout: (w) => ({ pts: [{ x: w / 2 - 72, y: 84 }, { x: w / 2 + 72, y: 84 }], h: 136, out: () => -Math.PI / 2 }),
+    onchange: () => restart(),
+  });
+  const strip = Strip(['шаг <i>n</i>', 'состояние <i>s<sub>n</sub></i>']);   // число σ появляется в тексте позже, поэтому здесь его нет
+  stage.append(strip.el);
+  let face = 0, faceId = 0;                       // face — сторона, которую сейчас показывает большая монета
+  const showCoin = (s, animate) => {
+    const id = ++faceId;                          // отложенный переворот не должен затереть более позднее состояние
+    const set = () => { if (id !== faceId) return; face = s; coin.textContent = OR[s]; coin.classList.toggle('h', s === 0); coin.classList.remove('flip'); };
+    if (!animate || face === s) return set();
+    coin.classList.add('flip'); setTimeout(set, 170);
+  };
+  const record = () => strip.push([String(n), OR[G.cur]]);
+  function restart() { n = 0; acc = 0; s0 = G.cur; strip.clear(); showCoin(G.cur, false); record(); }   // acc = 0: выбранное состояние успеет побыть на экране до следующего шага
+  function step() {
+    acc = 0;
+    G.finish();                                   // сначала довести до конца предыдущий шаг, если он ещё идёт
+    const to = G.f[G.cur];                        // куда ведёт закон; G.step без анимации меняет G.cur сразу, поэтому запоминаем заранее
+    G.step(1, () => { n++; record(); });
+    showCoin(to, true);
+  }
+  coin.addEventListener('click', () => { G.setCur(1 - face); restart(); });   // переворачивается та сторона, которую читатель видит, даже посреди шага
+  const tick = Ticker(stage, (dt) => { acc += dt; if (acc > 0.85 && !G.busy) step(); });
+  const pb = playBtn(tick);
+  stage.append(h('div', { class: 'controls' },
+    h('span', { text: 'Закон:' }),
+    seg('Закон', [{ value: 'stay', label: 'Не менять' }, { value: 'flip', label: 'Переворачивать' }], law, (v) => { law = v; G.setLaw(laws[v]); restart(); }),
+    btn('Шаг', step), pb,
+    btn('В начало', () => { tick.stop(); pb.sync(); G.setCur(s0); restart(); })));
+  restart();
+};
+
+/* Рис. 4. Колёсико: шесть состояний по кругу */
+W.wheel = (stage) => {
+  let s0 = 4, n = 0;
+  const cyc = [[0, 1, 2, 3, 4, 5]];
+  const gbox = h('div', { class: 'grow' }), side = h('div', { class: 'grow', style: 'display:grid;gap:12px;align-content:center' });
+  stage.append(h('div', { class: 'row', style: 'align-items:center' }, gbox, side));
+  const G = Graph(gbox, {
+    n: 6, f: [1, 2, 3, 4, 5, 0], r: 20, tokens: 'one', pick: true, cur: s0, maxW: 300,
+    aria: 'Шесть состояний по кругу: стрелки ведут от каждой цифры к следующей',
+    layout: (w) => cycleLayout(cyc, w, { rn: 20, sp: Math.min(86, (w - 70) / 2.05), pad: 26, top: 4 }),
+    onchange: () => { s0 = G.cur; n = 0; sl.set(0); show(); },
+  });
+  const out = h('p', { class: 'note', 'aria-live': 'polite' });
+  const sl = range('wheel-n', 'Число шагов n', { min: 0, max: 120, value: 0 }, (v) => { n = v; G.setCur((s0 + n) % 6); show(); });
+  function show() {
+    const sum = s0 + n, q = Math.floor(sum / 6), r = sum % 6;
+    out.innerHTML = `Начальное состояние <b>s<sub>0</sub> = ${s0}</b>, прошло <b>${n}</b> ${plural(n, 'шаг', 'шага', 'шагов')}.<br>` +
+      `<span class="num">(${s0} + ${n}) mod 6 = ${sum} mod 6 = <b>${r}</b></span>` +
+      (sum >= 6 ? `<br><span class="mu">потому что ${sum} = 6·${q} + ${r}</span>` : `<br><span class="mu">${sum} меньше 6, делить нечего</span>`);
+  }
+  side.append(out, h('div', { class: 'controls' }, sl),
+    h('div', { class: 'controls' }, btn('Ещё один шаг', () => { G.finish(); if (n >= 120) return; G.step(1, () => { n++; sl.set(n); show(); }); }), btn('В начало', () => { n = 0; sl.set(0); G.setCur(s0); show(); })));
+  show();
+};
+
+/* Рис. 5. Что не является законом */
+W.notlaws = (stage) => {
+  const row = h('div', { class: 'mini' });
+  const a = h('div'), b = h('div');
+  const N3 = [{ x: 44, y: 92, t: '0' }, { x: 110, y: 34, t: '1' }, { x: 176, y: 92, t: '2' }];
+  miniDiagram(a, { w: 220, h: 128, nodes: N3, edges: [[0, 1], [1, 2, 'bad'], [1, 0, 'bad'], [2, 0, '', 0.2]], aria: 'Из состояния 1 выходят две стрелки' });
+  a.append(h('b', { text: 'Две стрелки из состояния 1' }), 'будущее не определено');
+  miniDiagram(b, { w: 220, h: 128, nodes: [N3[0], N3[1], { x: 176, y: 92, t: '2', cls: 'empty' }], edges: [[0, 1], [1, 0]], aria: 'Из состояния 2 не выходит ни одной стрелки' });
+  b.append(h('b', { text: 'Ни одной стрелки из состояния 2' }), 'правило молчит');
+  row.append(a, b);
+  stage.append(row);
+};
+
+/* Рис. 6. Все четыре закона монеты */
+W.coinlaws = (stage) => {
+  const row = h('div', { class: 'mini' });
+  const nodes = [{ x: 42, y: 70, t: 'О', loop: -Math.PI / 2 }, { x: 128, y: 70, t: 'Р', loop: -Math.PI / 2 }];
+  const all = [
+    ['Не менять', 'О → О, Р → Р', [[0, 0], [1, 1]]],
+    ['Переворачивать', 'О → Р, Р → О', [[0, 1], [1, 0]]],
+    ['Всегда орёл', 'О → О, Р → О', [[0, 0], [1, 0]]],
+    ['Всегда решка', 'О → Р, Р → Р', [[0, 1], [1, 1]]],
+  ];
+  for (const [name, rule, edges] of all) {
+    const d = h('div');
+    miniDiagram(d, { w: 170, h: 104, r: 19, nodes, edges, aria: name + ': ' + rule });
+    d.append(h('b', { text: name }), rule);
+    row.append(d);
+  }
+  stage.append(row);
+};
+
+/* Рис. 7. Конструктор законов */
+W.builder = (stage) => {
+  const N = 6, lab = (i) => String(i);
+  const presets = {
+    ring: ['Круг из шести', [1, 2, 3, 4, 5, 0]],
+    two: ['Два круга по три', [2, 3, 4, 5, 0, 1]],
+    pairs: ['Три пары', [3, 4, 5, 0, 1, 2]],
+    merge: ['Два состояния сливаются', [1, 2, 3, 4, 5, 3]],
+    all0: ['Всё в ноль', [0, 0, 0, 0, 0, 0]],
+  };
+  const gbox = h('div', { class: 'grow', style: 'flex-basis:330px' }), side = h('div', { class: 'grow', style: 'display:grid;gap:12px;align-content:start' });
+  stage.append(h('div', { class: 'row' }, gbox, side));
+  const G = Graph(gbox, {
+    n: N, f: presets.merge[1], r: 21, tokens: 'all', editable: true, maxW: 420, label: lab, bend: 0.1,
+    aria: 'Шесть состояний и стрелки закона, который можно менять',
+    layout: (w) => { const R = Math.min(w / 2 - 62, 128), cy = R + 62; return { pts: ringPts(N, w / 2, cy, R), h: 2 * cy }; },
+    edgeClass: (i, j, kin) => (kin[j] > 1 ? 'bad' : ''),
+    nodeClass: (i, kin) => (kin[i] === 0 ? 'empty' : ''),
+    onchange: () => { G.resetTokens(); sync(); },
+    oncarry: (i, inHand) => {                     // подсказка под схемой: что делать со стрелкой
+      hint.classList.toggle('mu', i < 0);
+      hint.innerHTML = i < 0 ? IDLE : inHand
+        ? `Стрелка из состояния <b>${i}</b> у вас в руке: нажмите на нужный кружок. Нажатие мимо кружков её отпустит.`
+        : `Стрелка из состояния <b>${i}</b>: отпустите её над нужным кружком.`;
+    },
+  });
+  const IDLE = 'Возьмитесь за любую стрелку и перенесите её остриё на другой кружок. Можно и в два нажатия: на стрелку, потом на кружок.';
+  const hint = h('p', { class: 'note mu hintline', 'aria-live': 'polite', html: IDLE });
+  gbox.append(hint);
+  // закон таблицей
+  const sels = [];
+  const tab = h('div', { class: 'lawtab', role: 'group', 'aria-label': 'Закон в виде таблицы' }, h('div', { class: 'lh' }, h('span', { text: 's' }), h('span', { text: 'f(s)' })));
+  for (let i = 0; i < N; i++) {
+    const s = select('bld-f' + i, 'Куда ведёт стрелка из состояния ' + i, Array.from({ length: N }, (_, j) => ({ value: j, label: String(j) })), G.f[i], (v) => { const f = G.f.slice(); f[i] = +v; G.setLaw(f); G.resetTokens(); sync(); });
+    sels.push(s);
+    tab.append(h('div', { class: 'lt' }, h('span', { text: String(i) }), s));
+  }
+  const verdict = h('p', { class: 'note', 'aria-live': 'polite' }), occ = h('p', { class: 'note' });
+  const list = (a) => (a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' и ' + a[a.length - 1]);
+  const back = btn('Шаг назад', () => { if (G.step(-1, sync)) return; });
+  function sync() {
+    const f = G.f, kin = inDegrees(f);
+    sels.forEach((s, i) => { s.value = f[i]; });
+    const merges = [], dead = [];
+    kin.forEach((k, j) => { if (k > 1) merges.push(`в состояние <b>${j}</b> ведут стрелки из ${list(G.preds(j))}`); if (k === 0) dead.push(j); });
+    if (!merges.length) {
+      verdict.className = 'note ok';
+      verdict.innerHTML = 'В каждое состояние входит ровно одна стрелка. <b>Закон обратим:</b> по нынешнему состоянию однозначно восстанавливается предыдущее.';
+    } else {
+      verdict.className = 'note warn';
+      verdict.innerHTML = `<b>Закон необратим:</b> ${merges.join('; ')}. Попав туда, система «забывает», откуда пришла. ` +
+        (dead.length ? `Зато в ${dead.length === 1 ? 'состояние' : 'состояния'} ${list(dead)} не ведёт ни одна стрелка: попасть туда нельзя.` : '');
+    }
+    const used = new Set(G.tok).size;
+    occ.innerHTML = `Жетоны занимают <b>${used}</b> ${plural(used, 'состояние', 'состояния', 'состояний')} из 6.` + (used < 6 ? ' Жетоны, оказавшиеся вместе, больше не разойдутся.' : '');
+    back.disabled = !isBijection(f);
+    back.title = back.disabled ? 'У необратимого закона прошлое не определено' : '';
+  }
+  side.append(h('p', { class: 'lawcap', text: 'Тот же закон таблицей: под каждым состоянием — следующее за ним.' }), tab, verdict, occ);
+  const ps = select('bld-preset', 'Готовый закон', [{ value: '', label: 'Готовые законы…' }].concat(Object.entries(presets).map(([k, v]) => ({ value: k, label: v[0] })), [{ value: 'rf', label: 'Случайный закон' }, { value: 'rp', label: 'Случайный обратимый' }]), '', (v) => {
+    if (!v) return;
+    const f = v === 'rf' ? Array.from({ length: N }, () => Math.floor(Math.random() * N)) : v === 'rp' ? randomPerm(N) : presets[v][1];
+    G.setLaw(f); G.resetTokens(); sync(); ps.value = '';
+  });
+  stage.append(h('div', { class: 'controls' }, btn('Шаг вперёд', () => G.step(1, sync), 'pri'), back, btn('Вернуть жетоны на места', () => { G.resetTokens(); sync(); }), ps));
+  sync();
+};
+
+/* Рис. 8. Циклы обратимого закона */
+W.cycles = (stage) => {
+  let N = 14, mode = 'mix', rnd = mulberry(20), acc = 0;
+  let f = randomPerm(N, rnd);
+  const gbox = h('div');
+  stage.append(gbox);
+  const rOf = () => (N <= 16 ? 14 : N <= 24 ? 12 : 10.5);
+  const layMix = (w) => { const H = clamp(w * 0.56, 250, 350), r = rOf(), a = w / 2 - r - 26, b = H / 2 - r - 26; return { pts: Array.from({ length: N }, (_, i) => ({ x: w / 2 + a * Math.cos(-Math.PI / 2 + TAU * i / N), y: H / 2 + b * Math.sin(-Math.PI / 2 + TAU * i / N) })), h: H, rn: r }; };
+  const layCyc = (w, G) => { const r = rOf(), L = cycleLayout(cyclesOf(G ? G.f : f), w, { rn: r, sp: r * 3.5, pad: 22, top: 10 }); L.h = Math.max(L.h, 120); return L; };
+  const note = h('p', { class: 'note', 'aria-live': 'polite' });
+  const G = Graph(gbox, {
+    n: N, f, tokens: 'one', pick: true, cur: 0, maxW: 720, bend: 0.1, label: (i) => String(i + 1),
+    aria: 'Состояния и стрелки случайного обратимого закона',
+    layout: layMix, onchange: () => { steps = 0; acc = 0; show(); },
+  });
+  let steps = 0;
+  function show() {
+    const cs = cyclesOf(G.f).sort((a, b) => b.length - a.length), mine = cs.find((c) => c.includes(G.cur));
+    note.innerHTML = `Циклы: <span class="num">${cs.map((c) => c.length).join(' + ')} = ${N}</span>. Система сейчас в состоянии <b>${G.cur + 1}</b>; оно лежит в цикле длины <b>${mine.length}</b>, так что через ${mine.length} ${plural(mine.length, 'шаг', 'шага', 'шагов')} система вернётся сюда же.` +
+      (steps ? ` <span class="mu">Сделано шагов: ${steps}.</span>` : '');
+  }
+  const sg = seg('Раскладка', [{ value: 'mix', label: 'Вперемешку' }, { value: 'cyc', label: 'По циклам' }], mode, (v) => { mode = v; G.setLayout(v === 'mix' ? layMix : layCyc); });
+  function fresh() { tick.stop(); pb.sync(); f = randomPerm(N, rnd); G.layoutFn = mode === 'mix' ? layMix : layCyc; G.cur = 0; G.reset(N, f); steps = 0; show(); }
+  const step = (ms) => { acc = 0; G.step(1, () => { steps++; show(); }, ms); };
+  const tick = Ticker(stage, (dt) => { acc += dt; if (acc > 0.62 && !G.busy) step(380); });
+  const pb = playBtn(tick);
+  stage.append(note, h('div', { class: 'controls' }, sg, pb, btn('Шаг', () => step()), btn('Другой закон', fresh),
+    range('cyc-n', 'Состояний', { min: 5, max: 30, value: N }, (v) => { N = v; fresh(); })));
+  show();
+};
+
+/* Рис. 9. Две монеты, закон «перевернуть обе» */
+W.twocoins = (stage) => {
+  const d = h('div', { style: 'display:flex;justify-content:center' });
+  miniDiagram(d, {
+    w: 420, h: 150, r: 23, aria: 'Четыре состояния двух монет: стрелки соединяют ОО с РР и ОР с РО',
+    nodes: [{ x: 52, y: 62, t: 'ОО', fs: 15 }, { x: 160, y: 62, t: 'РР', fs: 15 }, { x: 260, y: 62, t: 'ОР', fs: 15 }, { x: 368, y: 62, t: 'РО', fs: 15 }],
+    edges: [[0, 1], [1, 0], [2, 3], [3, 2]],
+    labels: [{ x: 106, y: 138, t: 'монеты лежат одинаково' }, { x: 314, y: 138, t: 'монеты лежат по-разному' }],
+  });
+  stage.append(d);
+};
+
+/* Рис. 10. Монеты по кругу: число орлов сохраняется */
+W.rot = (stage) => {
+  let n = 3, steps = 0, acc = 0, start = 0;       // start — состояние на шаге 0
+  const strOf = (s, nn = n) => Array.from({ length: nn }, (_, k) => ((s >> (nn - 1 - k)) & 1 ? 'О' : 'Р')).join('');   // место 1 — старший бит
+  const heads = (s) => { let c = 0; for (let k = 0; k < n; k++) c += (s >> k) & 1; return c; };
+  const rotR = (s, nn = n) => (s >> 1) | ((s & 1) << (nn - 1));              // каждая монета переходит на следующее место по часовой стрелке
+  const lawFor = (nn) => Array.from({ length: 1 << nn }, (_, s) => rotR(s, nn));
+  const tbl = h('div', { style: 'flex:none' }), gbox = h('div', { class: 'grow', style: 'flex-basis:300px' });
+  stage.append(h('div', { class: 'row', style: 'align-items:center;justify-content:center' }, tbl, gbox));
+  // «стол» с монетами
+  const TS = 150, tsvg = sv('svg', { class: 'gs', width: TS, height: TS + 22, viewBox: `0 0 ${TS} ${TS + 22}`, role: 'img', 'aria-label': 'Монеты, разложенные по кругу' });
+  const tg = sv('g', { style: 'transform-origin:75px 75px;transform-box:view-box' });
+  tsvg.append(sv('circle', { class: 'ring', cx: 75, cy: 75, r: 46 }), tg, sv('text', { class: 'lab', x: 75, y: TS + 14 }, 'место № 1 сверху'), sv('path', { d: 'M75,6 l-5,-6 h10 z', fill: 'var(--muted)' }));
+  tbl.append(tsvg);
+  function drawTable(s) {
+    tg.textContent = ''; tg.style.transition = 'none'; tg.style.transform = 'rotate(0deg)';
+    const str = strOf(s);
+    ringPts(n, 75, 75, 46).forEach((p, k) => {
+      const hd = str[k] === 'О';
+      tg.append(sv('g', { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})` },
+        sv('circle', { r: 17, fill: hd ? 'var(--ink)' : 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 1.5 }),
+        sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 15, 'font-weight': 600, fill: hd ? 'var(--paper)' : 'var(--ink)' }, str[k])));
+    });
+  }
+  const glyph = (i, g, r) => {
+    const str = strOf(i), pr = Math.max(2.4, r * 0.17);
+    ringPts(n, 0, 0, r * 0.5).forEach((p, k) => g.append(sv('circle', { class: 'pip' + (str[k] === 'О' ? ' on' : ''), cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: pr })));
+  };
+  const lay = (w, G) => cycleLayout(cyclesOf(G ? G.f : lawFor(n)), w, { rn: 19, sp: 54, pad: 40, gap: 4, top: 4 });
+  const G = Graph(gbox, {
+    n: 8, f: lawFor(3), r: 19, tokens: 'one', pick: true, cur: 0b100, maxW: 520, glyph, layout: lay,
+    aria: 'Все состояния монет, разложенные по циклам закона',
+    decorate: (G, gE) => { for (const r of G.lay.rings) gE.append(sv('text', { class: 'lab', x: r.cx, y: r.cy + r.R + G.r + 17 }, 'орлов: ' + heads(r.ids[0]))); },
+    onchange: () => restart(),
+  });
+  const strip = Strip(['шаг <i>n</i>', 'состояние', 'число орлов', 'монета на месте № 1']);
+  stage.append(strip.el);
+  const record = () => { const s = strOf(G.cur); strip.push([String(steps), s, String(heads(G.cur)), s[0]], [2]); };
+  function restart() { steps = 0; acc = 0; start = G.cur; strip.clear(); drawTable(G.cur); record(); }
+  function step() {
+    acc = 0;
+    G.finish();                                   // довести до конца предыдущий шаг: стол уже нарисован в новом положении, без поворота
+    void getComputedStyle(tg).transform;          // чтение стиля фиксирует это исходное положение, и поворот начнётся с нуля
+    tg.style.transition = 'transform .5s ease-in-out'; tg.style.transform = `rotate(${360 / n}deg)`;
+    G.step(1, () => { steps++; drawTable(G.cur); record(); }, 520);   // в конце шага стол перерисовывается без поворота
+  }
+  const tick = Ticker(stage, (dt) => { acc += dt; if (acc > 0.95 && !G.busy) step(); });
+  const pb = playBtn(tick);
+  stage.append(h('div', { class: 'controls' },
+    seg('Число монет', [{ value: 3, label: '3 монеты' }, { value: 4, label: '4 монеты' }], 3, (v) => { tick.stop(); pb.sync(); n = v; G.cur = v === 3 ? 0b100 : 0b1100; G.reset(1 << n, lawFor(n)); restart(); }),
+    btn('Шаг', step), pb, btn('В начало', () => { tick.stop(); pb.sync(); G.setCur(start); restart(); })));
+  restart();
+};
+
+// ======== 21_ncoins.js ========
+/* Рис. 2. Сколько состояний у N монет */
+W.ncoins = (stage) => {
+  let N = 3;
+  const marks = [                                // с чем сравнить: десятичный порядок числа
+    { e: 80, t: '10<sup>80</sup>', d: 'атомов в наблюдаемой Вселенной' },
+    { e: 50, t: '10<sup>50</sup>', d: 'атомов в земном шаре' },
+    { e: 27.85, t: '7·10<sup>27</sup>', d: 'атомов в теле человека' },
+    { e: 23, t: '10<sup>23</sup>', d: 'звёзд в наблюдаемой Вселенной' },
+    { e: 18.9, t: '10<sup>19</sup>', d: 'песчинок на всех пляжах Земли' },
+    { e: 9.9, t: '8·10<sup>9</sup>', d: 'людей на Земле' },
+    { e: 6.3, t: '2·10<sup>6</sup>', d: 'точек на экране Full HD' },
+  ];
+  const cv = Canvas(stage, { ratio: 0.5, maxW: 600, minH: 170, maxH: 300, draw, label: 'Прямоугольник, разделённый на клетки: по одной на каждое состояние N монет' });
+  const big = h('p', { class: 'bignum', 'aria-live': 'polite' }), ladder = h('ol', { class: 'ladder' });
+  function draw(ctx, w, hh) {
+    const c = Theme.c, cols = Math.pow(2, Math.ceil(N / 2)), rows = Math.pow(2, Math.floor(N / 2));
+    const cw = w / cols, ch = hh / rows;
+    ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, hh);
+    if (cw * cv.dpr >= 2.5 && ch * cv.dpr >= 2.5) {
+      if (cw >= 6 && ch >= 6) {                  // клетки с границами
+        ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath();
+        for (let i = 1; i < cols; i++) { const x = Math.round(i * cw) + 0.5; ctx.moveTo(x, 0); ctx.lineTo(x, hh); }
+        for (let j = 1; j < rows; j++) { const y = Math.round(j * ch) + 0.5; ctx.moveTo(0, y); ctx.lineTo(w, y); }
+        ctx.stroke();
+      } else {                                   // мелкая шахматка
+        ctx.fillStyle = c.line;
+        for (let j = 0; j < rows; j++) for (let i = j % 2; i < cols; i += 2) ctx.fillRect(i * cw, j * ch, cw, ch);
+      }
+      const rr = Math.min(7, (cw - 8) / (2.6 * N), (ch - 8) / 2.4);
+      if (rr >= 2.2) {                           // сами монеты: тёмная — орёл, светлая — решка
+        const showText = ch >= 62 && cw >= N * 14;
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+          let str = '';
+          for (let k = 0; k < N; k++) { const col = k % 2 === 0, idx = Math.floor(k / 2), bits = col ? Math.ceil(N / 2) : Math.floor(N / 2); str += ((col ? i : j) >> (bits - 1 - idx)) & 1 ? 'Р' : 'О'; }
+          const x0 = (i + 0.5) * cw - (N - 1) * rr * 1.3, y0 = (j + 0.5) * ch - (showText ? 8 : 0);
+          for (let k = 0; k < N; k++) {
+            ctx.beginPath(); ctx.arc(x0 + k * rr * 2.6, y0, rr, 0, TAU);
+            ctx.fillStyle = str[k] === 'О' ? c.ink : c.paper; ctx.fill();
+            ctx.strokeStyle = c.ink; ctx.lineWidth = 1.1; ctx.stroke();
+          }
+          if (showText) label(ctx, str, (i + 0.5) * cw, y0 + rr + 17, { align: 'center', size: 13, color: c.muted, mono: true });
+        }
+      }
+    } else {
+      ctx.fillStyle = c.line; ctx.fillRect(0, 0, w, hh);
+      label(ctx, 'Клеток больше, чем точек на этом рисунке', w / 2, hh / 2, { align: 'center', base: 'middle', size: 14, color: c.ink, weight: 500 });
+    }
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(0.75, 0.75, w - 1.5, hh - 1.5);
+  }
+  function show() {
+    const v = 2n ** BigInt(N), e10 = N * Math.log10(2);
+    const approx = N > 26 ? ` ≈ ${fmt(Math.pow(10, e10 - Math.floor(e10)), 2)}·10<sup>${Math.floor(e10)}</sup>` : '';
+    big.innerHTML = `<b>2<sup>${N}</sup> =</b>${group(v.toString())}${approx ? `<span class="mu">${approx}</span>` : ''}`;
+    ladder.textContent = '';
+    const me = h('li', { class: 'me' }, h('span', { html: `2<sup>${N}</sup>` }), h('span', { text: `состояний у ${N} ${plural(N, 'монеты', 'монет', 'монет')}` }));
+    let placed = false;
+    for (const m of marks) {
+      if (!placed && e10 >= m.e) { ladder.append(me); placed = true; }
+      ladder.append(h('li', {}, h('span', { html: m.t }), h('span', { text: m.d })));
+    }
+    if (!placed) ladder.append(me);
+    cv.redraw();
+  }
+  const sl = range('ncoins-n', 'Число монет N', { min: 1, max: 300, value: N }, (v) => { N = v; show(); });
+  const stepN = (d) => { N = clamp(N + d, 1, 300); sl.set(N); show(); };
+  const pm = h('div', { class: 'seg', role: 'group', 'aria-label': 'Убрать или добавить одну монету' }, btn(MINUS + ' монета', () => stepN(-1)), btn('+ монета', () => stepN(1)));
+  stage.append(h('div', { class: 'controls' }, sl, pm), big, ladder);
+  show();
+};
+
+// ======== 30_planet.js ========
+/* Рис. 11. Одно положение, три скорости, три разных будущих: планета вокруг Солнца.
+   Единицы расчёта: астрономическая единица и год; тогда GM Солнца равно 4π². */
+W.planet = (stage) => {
+  const MU = 4 * Math.PI * Math.PI, KMS = 4.74047;         // 1 а. е./год = 4,74047 км/с
+  const P = [
+    { name: 'A', key: 's1', v: 29.78, ang: 90 },
+    { name: 'B', key: 's2', v: 21, ang: 112 },
+    { name: 'C', key: 's3', v: 34, ang: 78 },
+  ];
+  const XL = 3.3, XR = 2.0, YH = 2.1;
+  let t = 0, scale = 100, sx = 0, sy = 0, vs = 3, since = 0;
+  const X = (x) => sx + x * scale, Y = (y) => sy - y * scale;
+
+  function orbit(p) {                             // кривая будущего движения по начальному состоянию (1, 0, vx, vy)
+    const vx = p.v * Math.cos(p.ang * Math.PI / 180) / KMS, vy = p.v * Math.sin(p.ang * Math.PI / 180) / KMS;
+    p.st = { x: 1, y: 0, vx, vy, dead: false };
+    const hm = vy, ex = vy * hm / MU - 1, ey = -vx * hm / MU, e = Math.hypot(ex, ey), lat = hm * hm / MU, om = Math.atan2(ey, ex);
+    const E = (vx * vx + vy * vy) / 2 - MU;
+    p.segs = [];
+    let seg = [];
+    for (let i = 0; i <= 720; i++) {
+      const th = i / 720 * TAU, d = 1 + e * Math.cos(th - om), r = lat / d;
+      if (d > 0.015 && r < 14) seg.push([r * Math.cos(th), r * Math.sin(th)]);
+      else if (seg.length) { p.segs.push(seg); seg = []; }
+    }
+    if (seg.length) p.segs.push(seg);
+    if (E < 0) {
+      const a = -MU / (2 * E), T = Math.pow(a, 1.5), rp = a * (1 - e);
+      p.fate = rp < 0.0047 ? 'падает на Солнце' : `оборот за ${fmt(T, 2)} года`;
+    } else p.fate = 'улетает навсегда';
+  }
+  function advance(s, dt) {                       // закон: много мелких шагов «скорость меняет положение, притяжение меняет скорость»
+    let rem = dt, guard = 0;
+    while (rem > 1e-9 && !s.dead && guard++ < 20000) {
+      const r = Math.hypot(s.x, s.y);
+      if (r < 0.012) { s.dead = true; return; }
+      if (r > 60) return;
+      const hh = Math.min(rem, 0.0008 * Math.pow(r, 1.5));      // около семи часов на расстоянии 1 а. е.
+      let k = -MU / (r * r * r);
+      s.vx += k * s.x * hh / 2; s.vy += k * s.y * hh / 2;
+      s.x += s.vx * hh; s.y += s.vy * hh;
+      const r2 = Math.hypot(s.x, s.y); k = -MU / (r2 * r2 * r2);
+      s.vx += k * s.x * hh / 2; s.vy += k * s.y * hh / 2;
+      rem -= hh;
+    }
+  }
+  const V0 = [[29.78, 90], [21, 112], [34, 78]];   // исходные скорости планет: величина в км/с и направление в градусах
+  function reset() { t = 0; P.forEach(orbit); table(); cv.redraw(); syncButtons(); }
+  function syncButtons() {                        // кнопка возврата доступна, только когда есть что возвращать
+    if (!toStart) return;
+    toStart.disabled = t === 0;
+    toV0.disabled = P.every((p, i) => Math.abs(p.v - V0[i][0]) < 1e-9 && Math.abs(p.ang - V0[i][1]) < 1e-9);
+  }
+  let toStart = null, toV0 = null;
+
+  const cv = Canvas(stage, { ratio: 0.72, maxW: 720, minH: 290, maxH: 500, draw, resize: place, label: 'Солнце и три возможные орбиты планеты, начинающиеся в одной точке с разными скоростями' });
+  const handles = P.map((p, i) => Handle(cv, `Скорость планеты ${p.name}. Тяните или двигайте стрелками`, (hx, hy) => {
+    const vx = (hx - X(1)) / vs, vy = -(hy - Y(0)) / vs, v = clamp(Math.hypot(vx, vy), 4, 50);
+    p.v = v; p.ang = Math.atan2(vy, vx) * 180 / Math.PI;
+    reset(); place();
+  }, { start() { tick.stop(); pb.sync(); } }));
+  function place() {
+    scale = Math.min(cv.w / (XL + XR), cv.h / (2 * YH));
+    sx = (cv.w - (XL + XR) * scale) / 2 + XL * scale; sy = cv.h / 2; vs = scale * 0.028;
+    P.forEach((p, i) => { const a = p.ang * Math.PI / 180; handles[i].place(X(1) + p.v * Math.cos(a) * vs, Y(0) - p.v * Math.sin(a) * vs); });
+  }
+  function draw(ctx, w, hh) {
+    const c = Theme.c;
+    ctx.lineWidth = 1; ctx.strokeStyle = c.soft;
+    for (const R of [1, 2, 3]) { ctx.beginPath(); ctx.arc(X(0), Y(0), R * scale, 0, TAU); ctx.stroke(); }
+    for (const p of P) {                          // орбиты
+      ctx.strokeStyle = c[p.key]; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      for (const sg of p.segs) { ctx.beginPath(); sg.forEach((q, i) => (i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1])))); ctx.stroke(); }
+    }
+    for (const R of [1, 2, 3]) label(ctx, R + ' а. е.', X(-R) + 5, Y(0) - 5, { size: 11, color: c.muted, halo: c.paper });
+    dot(ctx, X(0), Y(0), 8, c.amber, c.paper);
+    label(ctx, 'Солнце', X(0), Y(0) - 14, { align: 'center', size: 11.5, color: c.ink, halo: c.paper });
+    for (const p of P) {                          // стрелки скоростей
+      const a = p.ang * Math.PI / 180, tx = X(1) + p.v * Math.cos(a) * vs, ty = Y(0) - p.v * Math.sin(a) * vs;
+      ctx.strokeStyle = ctx.fillStyle = c[p.key]; ctx.lineWidth = 2.5;
+      arrow(ctx, X(1), Y(0), tx - 7 * Math.cos(a), ty + 7 * Math.sin(a), 10);
+      ctx.beginPath(); ctx.arc(tx, ty, 7, 0, TAU); ctx.fillStyle = c.paper; ctx.fill(); ctx.lineWidth = 2; ctx.stroke();   // кружок-ручка: за него тянут
+      label(ctx, p.name, tx + 17 * Math.cos(a), ty - 17 * Math.sin(a) + 4, { align: 'center', size: 13, weight: 600, color: c.ink, halo: c.paper });
+    }
+    dot(ctx, X(1), Y(0), 3.5, c.ink, c.paper);
+    if (t > 0) for (const p of P) if (!p.st.dead) dot(ctx, X(p.st.x), Y(p.st.y), 5.5, c[p.key], c.paper);
+    label(ctx, `прошло ${fmt(t, 2)} года`, 10, 18, { size: 12.5, color: c.ink });
+  }
+  // таблица состояний
+  const tb = h('tbody');
+  stage.append(h('div', { class: 'tscroll', style: 'max-width:none;margin:12px 0 0' }, h('table', { class: 'tbl' },
+    h('thead', {}, h('tr', {}, ['', 'x, а. е.', 'y, а. е.', 'скорость вдоль x, км/с', 'скорость вдоль y, км/с', 'что будет'].map((s) => h('th', { text: s })))), tb)));
+  function table() {
+    tb.textContent = '';
+    for (const p of P) {
+      const s = p.st;
+      tb.append(h('tr', {}, h('td', {}, h('span', { class: 'legend', style: 'margin:0' }, h('span', {}, h('i', { style: `--c:var(--${p.key})` }), p.name))),
+        h('td', { text: fmt(s.x, 2) }), h('td', { text: fmt(s.y, 2) }), h('td', { text: fmt(s.vx * KMS, 1) }), h('td', { text: fmt(s.vy * KMS, 1) }), h('td', { text: s.dead ? 'упала на Солнце' : p.fate })));
+    }
+  }
+  const tick = Ticker(stage, (dt) => {
+    const dty = dt / 3;                           // год за три секунды
+    t += dty; since += dt;
+    if (toStart.disabled) toStart.disabled = false;
+    for (const p of P) advance(p.st, dty);
+    if (since > 0.12) { since = 0; table(); }
+    cv.redraw();
+  });
+  const pb = playBtn(tick);
+  toStart = btn('Вернуть на старт', () => { tick.stop(); pb.sync(); reset(); });
+  toStart.title = 'Планеты возвращаются в точку старта, отсчёт времени начинается заново. Скорости остаются такими, как их задали вы.';
+  toV0 = btn('Вернуть исходные скорости', () => { tick.stop(); pb.sync(); V0.forEach((q, i) => { P[i].v = q[0]; P[i].ang = q[1]; }); reset(); place(); });
+  toV0.title = 'Стрелки скоростей становятся такими, какими были вначале, и планеты возвращаются на старт.';
+  stage.append(h('div', { class: 'controls' }, pb, toStart, toV0));
+  reset();
+};
+
+// ======== 31_spring.js ========
+/* Грузик на пружине. Единицы: сантиметр и секунда; пружина и масса подобраны так, что k/m = 1 с⁻², период 2π ≈ 6,28 с. */
+
+/* Рис. 12. Закон как правило для малого шага: чем мельче шаг, тем ближе ломаная к настоящей траектории */
+W.euler = (stage) => {
+  const NS = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096], A = 10, LIM = 25;
+  let idx = 1;
+  const box = h('div', { style: 'flex:0 1 420px' }), side = h('div', { class: 'grow', style: 'display:grid;gap:12px;align-content:center' });
+  stage.append(h('div', { class: 'row', style: 'align-items:center' }, box, side));
+  const cv = Canvas(box, { ratio: 1, maxW: 420, draw, label: 'Плоскость состояний грузика: точная траектория — окружность, приближённая — ломаная из шагов' });
+  const note = h('p', { class: 'note', 'aria-live': 'polite' });
+  function steps(N) {
+    const dt = TAU / N, pts = [[A, 0]];
+    let x = A, v = 0;
+    for (let i = 0; i < N; i++) { const xn = x + v * dt, vn = v - x * dt; x = xn; v = vn; pts.push([x, v]); }
+    return { pts, dt };
+  }
+  function draw(ctx, w, hh) {
+    const c = Theme.c, k = w / (2 * LIM), X = (x) => w / 2 + x * k, Y = (v) => hh / 2 - v * k, N = NS[idx], { pts } = steps(N);
+    ctx.strokeStyle = c.soft; ctx.lineWidth = 1; ctx.beginPath();
+    for (let g = -20; g <= 20; g += 10) { if (!g) continue; ctx.moveTo(X(g) + 0.5, 0); ctx.lineTo(X(g) + 0.5, hh); ctx.moveTo(0, Y(g) + 0.5); ctx.lineTo(w, Y(g) + 0.5); }
+    ctx.stroke();
+    ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(0, Y(0) + 0.5); ctx.lineTo(w, Y(0) + 0.5); ctx.moveTo(X(0) + 0.5, 0); ctx.lineTo(X(0) + 0.5, hh); ctx.stroke();
+    for (const g of [-20, 20]) { label(ctx, fmt(g, 0), X(g), Y(0) + 15, { align: 'center', size: 11, halo: c.paper }); label(ctx, fmt(g, 0), X(0) - 7, Y(g) + 4, { align: 'right', size: 11, halo: c.paper }); }   // подписи только у ±20: на ±10 их пересекала бы окружность
+    label(ctx, 'по горизонтали: положение x, см', w - 6, hh - 8, { align: 'right', size: 11.5 });
+    label(ctx, 'по вертикали: скорость v, см/с', 6, 14, { size: 11.5 });
+    ctx.strokeStyle = c.muted; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(0), Y(0), A * k, 0, TAU); ctx.stroke();      // точная траектория
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, hh); ctx.clip();
+    ctx.strokeStyle = c.s1; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath();
+    pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
+    ctx.stroke();
+    if (N <= 64) for (const p of pts) dot(ctx, X(p[0]), Y(p[1]), 2.6, c.s1, c.paper);
+    const e = pts[N];
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(A), Y(0)); ctx.lineTo(X(e[0]), Y(e[1])); ctx.stroke();
+    ctx.restore();
+    dot(ctx, X(e[0]), Y(e[1]), 4.5, c.s1, c.paper);
+    ctx.beginPath(); ctx.arc(X(A), Y(0), 5, 0, TAU); ctx.fillStyle = c.paper; ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.stroke();
+    label(ctx, 'начало', X(A) + 8, Y(0) + 31, { size: 11.5, color: c.ink, halo: c.paper });
+  }
+  function show() {
+    const N = NS[idx], { pts, dt } = steps(N), e = pts[N], miss = Math.hypot(e[0] - A, e[1]);
+    note.innerHTML = `Один оборот разбит на <b>${group(N)}</b> шагов, шаг по времени <span class="num">Δt = ${fmt(dt, dt < 0.01 ? 4 : 3)} с</span>.<br>` +
+      `Вернувшись после оборота, точка должна попасть в начало. Промах: <b>${fmt(miss, miss < 1 ? 2 : 1)} см</b>.`;
+    cv.redraw();
+  }
+  side.append(note, h('div', { class: 'controls' }, range('euler-n', 'Шагов на оборот', { min: 0, max: NS.length - 1, value: idx }, (v) => { idx = v; show(); }, (v) => group(NS[v]))),
+    h('div', { class: 'legend' }, h('span', {}, h('i', { style: '--c:var(--muted)' }), 'точная траектория'), h('span', {}, h('i', { style: '--c:var(--s1)' }), 'шаг за шагом')));
+  show();
+};
+
+/* Рис. 13. Грузик на пружине и плоскость его состояний */
+W.spring = (stage) => {
+  const LIM = 14, TR = 86, BETA = 0.13;
+  let beta = 0, t = 0, c0 = { x: 8, v: 0 }, k = 10;
+  const rnd = mulberry(7), cloud = [];
+  while (cloud.length < 150) { const a = rnd() * 2 - 1, b = rnd() * 2 - 1; if (a * a + b * b <= 1) cloud.push([a * 1.3, b * 1.3]); }
+  function ev(x0, v0, tt) {                       // точное решение: без трения — поворот, с трением — затухающая спираль
+    if (!beta) { const cs = Math.cos(tt), sn = Math.sin(tt); return [x0 * cs + v0 * sn, -x0 * sn + v0 * cs]; }
+    const Om = Math.sqrt(1 - beta * beta), e = Math.exp(-beta * tt), S = (v0 + beta * x0) / Om, cs = Math.cos(Om * tt), sn = Math.sin(Om * tt);
+    return [e * (x0 * cs + S * sn), e * ((-beta * x0 + Om * S) * cs + (-beta * S - Om * x0) * sn)];
+  }
+  const cv = Canvas(stage, { ratio: 1.17, maxW: 500, draw, resize: place, label: 'Сверху грузик на пружине, снизу плоскость состояний: положение по горизонтали, скорость по вертикали' });
+  const X = (x) => cv.w / 2 + x * k, Y = (v) => TR + (cv.h - TR) / 2 - v * k;
+  const hd = Handle(cv, 'Состояние грузика: положение и скорость. Тяните или двигайте стрелками', (hx, hy) => {
+    const lim = LIM - 1.5, vl = (cv.h - TR) / 2 / k - 1.5;
+    c0 = { x: clamp((hx - cv.w / 2) / k, -lim, lim), v: clamp(-(hy - TR - (cv.h - TR) / 2) / k, -vl, vl) };
+    t = 0; place(); show();
+  }, { start() { tick.stop(); pb.sync(); } });
+  function place() { k = cv.w / (2 * LIM); const p = ev(c0.x, c0.v, t); hd.place(X(p[0]), Y(p[1])); }
+  function curve(ctx, x0, v0) {                    // траектория через точку (x0, v0): вперёд и назад во времени
+    ctx.beginPath();
+    if (!beta) { ctx.arc(X(0), Y(0), Math.hypot(x0, v0) * k, 0, TAU); ctx.stroke(); return; }
+    let first = true;
+    for (let tt = -14; tt <= 46; tt += 0.05) {
+      const p = ev(x0, v0, tt);
+      if (Math.abs(p[0]) > LIM * 1.6 || Math.abs(p[1]) > LIM * 1.6) { first = true; continue; }
+      if (first) { ctx.moveTo(X(p[0]), Y(p[1])); first = false; } else ctx.lineTo(X(p[0]), Y(p[1]));
+    }
+    ctx.stroke();
+  }
+  function draw(ctx, w, hh) {
+    const c = Theme.c, cur = ev(c0.x, c0.v, t), y0 = 44;
+    // грузик на пружине
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 + 16.5); ctx.lineTo(w, y0 + 16.5); ctx.stroke();
+    ctx.fillStyle = c.line; ctx.fillRect(0, y0 - 24, 6, 41);
+    for (const g of [-10, -5, 0, 5, 10]) { ctx.beginPath(); ctx.moveTo(X(g) + 0.5, y0 + 17); ctx.lineTo(X(g) + 0.5, y0 + 22); ctx.stroke(); label(ctx, fmt(g, 0), X(g), y0 + 34, { align: 'center', size: 11 }); }
+    const bx = X(cur[0]), bw = 40;
+    ctx.strokeStyle = c.muted; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.beginPath();           // пружина
+    const x1 = 6, x2 = bx - bw / 2, nz = 12; ctx.moveTo(x1, y0);
+    for (let i = 0; i <= nz; i++) ctx.lineTo(x1 + (x2 - x1) * (i + 0.5) / (nz + 1), y0 + (i % 2 ? 7 : -7));
+    ctx.lineTo(x2, y0); ctx.stroke();
+    ctx.fillStyle = c.ink; ctx.fillRect(bx - bw / 2, y0 - 15, bw, 31);
+    if (Math.abs(cur[1]) > 0.15) { ctx.strokeStyle = ctx.fillStyle = c.s1; ctx.lineWidth = 2.5; arrow(ctx, bx, y0 - 26, bx + cur[1] * k * 0.55, y0 - 26, 8); }
+    // плоскость состояний
+    ctx.save(); ctx.beginPath(); ctx.rect(0, TR, w, hh - TR); ctx.clip();
+    ctx.fillStyle = c.bg; ctx.fillRect(0, TR, w, hh - TR);
+    ctx.strokeStyle = c.soft; ctx.lineWidth = 1; ctx.beginPath();
+    for (let g = -10; g <= 10; g += 5) { if (!g) continue; ctx.moveTo(X(g) + 0.5, TR); ctx.lineTo(X(g) + 0.5, hh); ctx.moveTo(0, Y(g) + 0.5); ctx.lineTo(w, Y(g) + 0.5); }
+    ctx.stroke();
+    ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(0, Y(0) + 0.5); ctx.lineTo(w, Y(0) + 0.5); ctx.moveTo(X(0) + 0.5, TR); ctx.lineTo(X(0) + 0.5, hh); ctx.stroke();
+    label(ctx, 'по горизонтали: положение x, см', w - 8, hh - 9, { align: 'right', size: 11.5 });
+    label(ctx, 'по вертикали: скорость v, см/с', 8, TR + 16, { size: 11.5 });
+    for (const g of [-10, -5, 5, 10]) label(ctx, fmt(g, 0), X(0) - 6, Y(g) + 4, { align: 'right', size: 11 });
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1.2;
+    for (const r of beta ? [5.5, 12] : [2.5, 5, 7.5, 10, 12.5]) curve(ctx, r, 0);       // несколько траекторий для сравнения
+    ctx.strokeStyle = c.s1; ctx.lineWidth = 1.6; curve(ctx, c0.x, c0.v);
+    ctx.fillStyle = rgba(c.s1, 0.75);
+    for (const q of cloud) { const p = ev(c0.x + q[0], c0.v + q[1], t); ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 1.7, 0, TAU); ctx.fill(); }
+    ctx.restore();
+    ctx.strokeStyle = c.soft; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx + 0.5, y0 + 17); ctx.lineTo(bx + 0.5, Y(cur[1])); ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(cur[0]), Y(cur[1]), 6, 0, TAU); ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(0.75, TR + 0.75, w - 1.5, hh - TR - 1.5);
+  }
+  const note = h('p', { class: 'note', 'aria-live': 'off' });
+  function show() {
+    const p = ev(c0.x, c0.v, t), area = beta ? Math.exp(-2 * beta * t) * 100 : 100;
+    note.innerHTML = `<span class="num">t = ${fmt(t, 1)} с</span>${NBSP}${NBSP} состояние: <span class="num">x = ${fmt(p[0], 1)} см, v = ${fmt(p[1], 1)} см/с</span><br>` +
+      `Площадь облачка: <b>${fmt(area, area < 9.95 ? 1 : 0)} %</b> от начальной` + (beta && area < 1 ? '. Все состояния стали неразличимы.' : '');
+    place(); cv.redraw();
+  }
+  const tick = Ticker(stage, (dt) => { t += dt; show(); });
+  const pb = playBtn(tick);
+  stage.append(note, h('div', { class: 'controls' }, pb, btn('В начало', () => { tick.stop(); pb.sync(); t = 0; show(); }),
+    check('spring-fr', 'Трение', false, (on) => { beta = on ? BETA : 0; t = 0; show(); })));
+  show();
+};
+
+// ======== 40_toss.js ========
+/* Рис. 14. Бросок монеты: исход полностью определён начальной скоростью и вращением, но полосы исходов очень узкие.
+   Модель: монету бросают вертикально орлом вверх, она вращается вокруг горизонтальной оси и её ловят на той же высоте. */
+W.toss = (stage) => {
+  const G0 = 9.81, VMIN = 1, VMAX = 4, NMIN = 8, NMAX = 46, ML = 44, MB = 34, MT = 8, MR = 8, SP = [0.2, 0.5, 1, 2, 5, 10, 20], SLOW = 8;
+  let v0 = 2.5, nu0 = 38, sp = 4, throws = [], tally = null, tau = 0, flying = false, done = false, img = null, imgKey = '';
+  const turns = (v, nu) => nu * 2 * v / G0, heads = (v, nu) => Math.cos(TAU * turns(v, nu)) > 0;
+  const left = h('div', { class: 'grow', style: 'flex-basis:340px' }), right = h('div', { style: 'flex:0 1 220px;display:grid;gap:8px;align-content:start' });
+  stage.append(h('div', { class: 'row' }, left, right));
+  const cv = Canvas(left, { ratio: 0.82, maxW: 480, draw, resize: place, label: 'Диаграмма: по горизонтали начальная скорость монеты, по вертикали скорость вращения; чередующиеся полосы показывают, орлом или решкой она упадёт' });
+  const fl = Canvas(right, { ratio: 0.95, maxW: 220, draw: drawFlight, label: 'Полёт монеты, вид сбоку' });
+  const xv = (v) => ML + (v - VMIN) / (VMAX - VMIN) * (cv.w - ML - MR), yn = (n) => MT + (NMAX - n) / (NMAX - NMIN) * (cv.h - MT - MB);
+  const hd = Handle(cv, 'Бросок: скорость вверх и вращение. Тяните или двигайте стрелками', (hx, hy) => {
+    v0 = clamp(VMIN + (hx - ML) / (cv.w - ML - MR) * (VMAX - VMIN), VMIN + 0.05, VMAX - 0.05);
+    nu0 = clamp(NMAX - (hy - MT) / (cv.h - MT - MB) * (NMAX - NMIN), NMIN + 1, NMAX - 1);
+    changed();
+  });
+  function place() { hd.place(xv(v0), yn(nu0)); }
+  function stripes() {                             // картинка полос; пересчитывается при смене размера или темы
+    const c = Theme.c, pw = Math.round((cv.w - ML - MR) * cv.dpr), ph = Math.round((cv.h - MT - MB) * cv.dpr), key = [pw, ph, c.paper, c.line].join();
+    if (key === imgKey || pw < 4) return;
+    imgKey = key;
+    img = D.createElement('canvas'); img.width = pw; img.height = ph;
+    const ictx = img.getContext('2d'), id = ictx.createImageData(pw, ph), a = rgb(c.paper), b = rgb(c.line);
+    for (let j = 0; j < ph; j++) for (let i = 0; i < pw; i++) {
+      let s = 0;
+      for (let q = 0; q < 4; q++) {
+        const v = VMIN + (i + 0.25 + 0.5 * (q & 1)) / pw * (VMAX - VMIN), nu = NMAX - (j + 0.25 + 0.5 * (q >> 1)) / ph * (NMAX - NMIN);
+        if (heads(v, nu)) s++;
+      }
+      const f = s / 4, o = (j * pw + i) * 4;
+      id.data[o] = b[0] + (a[0] - b[0]) * f; id.data[o + 1] = b[1] + (a[1] - b[1]) * f; id.data[o + 2] = b[2] + (a[2] - b[2]) * f; id.data[o + 3] = 255;
+    }
+    ictx.putImageData(id, 0, 0);
+  }
+  function draw(ctx, w, hh) {
+    const c = Theme.c, pw = w - ML - MR, ph = hh - MT - MB, s = SP[sp] / 100;
+    stripes();
+    if (img) ctx.drawImage(img, ML, MT, pw, ph);
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(ML, MT, pw, ph);
+    for (let v = 1; v <= 4; v++) label(ctx, fmt(v, 0), xv(v), hh - MB + 15, { align: v === 1 ? 'left' : v === 4 ? 'right' : 'center', size: 11 });
+    for (const n of [10, 20, 30, 40]) label(ctx, String(n), ML - 6, yn(n) + 4, { align: 'right', size: 11 });
+    label(ctx, 'начальная скорость вверх, м/с', ML + pw / 2, hh - 4, { align: 'center', size: 11.5 });
+    ctx.save(); ctx.translate(11, MT + ph / 2); ctx.rotate(-Math.PI / 2); label(ctx, 'вращение, оборотов в секунду', 0, 0, { align: 'center', size: 11.5 }); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(ML, MT, pw, ph); ctx.clip();
+    const x1 = xv(v0 * (1 - s)), x2 = xv(v0 * (1 + s)), y1 = yn(nu0 * (1 + s)), y2 = yn(nu0 * (1 - s));
+    ctx.fillStyle = rgba(c.s1, 0.14); ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+    ctx.strokeStyle = c.s1; ctx.lineWidth = 1.5; ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+    for (const q of throws) dot(ctx, xv(q[0]), yn(q[1]), 1.8, c.ink);
+    ctx.restore();
+    dot(ctx, xv(v0), yn(nu0), 5, c.s1, c.paper);
+  }
+  function drawFlight(ctx, w, hh) {
+    const c = Theme.c, tf = 2 * v0 / G0, gy = hh - 30, sc = (gy - 40) / 0.84, y = v0 * tau - G0 * tau * tau / 2, ph = TAU * nu0 * tau, cx = w / 2, cy = gy - 9 - y * sc;
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(14, gy + 0.5); ctx.lineTo(w - 14, gy + 0.5); ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(done ? (heads(v0, nu0) ? 0 : Math.PI) : -ph);   // пойманная монета лежит плашмя
+    ctx.fillStyle = c.muted; ctx.fillRect(-24, 0, 48, 4.5);                 // решка: нижняя сторона в начале
+    ctx.fillStyle = c.s1; ctx.fillRect(-24, -4.5, 48, 4.5);                 // орёл: верхняя сторона в начале
+    ctx.restore();
+    label(ctx, flying ? `замедлено в ${SLOW} раз` : 'синяя сторона: орёл', cx, hh - 9, { align: 'center', size: 11.5 });
+    if (done) label(ctx, heads(v0, nu0) ? 'Орёл' : 'Решка', cx, 26, { align: 'center', size: 17, weight: 600, color: c.ink });
+    else if (!flying) label(ctx, `полёт ${fmt(tf, 2)} с`, cx, 24, { align: 'center', size: 12 });
+  }
+  const note = h('p', { class: 'note', 'aria-live': 'polite' });
+  function show() {
+    const tf = 2 * v0 / G0, n = turns(v0, nu0), s = SP[sp] / 100;
+    let hc = 0; const M = 70;
+    for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) if (heads(v0 * (1 - s + 2 * s * (i + 0.5) / M), nu0 * (1 - s + 2 * s * (j + 0.5) / M))) hc++;
+    const share = Math.round(hc / (M * M) * 100);
+    note.innerHTML = `Бросок: скорость вверх <b>${fmt(v0, 2)} м/с</b>, вращение <b>${fmt(nu0, 1)} об/с</b>. Полёт длится ${fmt(tf, 2)} с, монета успевает сделать ${fmt(n, 1)} оборота и падает <b>${heads(v0, nu0) ? 'орлом' : 'решкой'}</b> вверх.<br>` +
+      `Если рука повторяет бросок с точностью ±${fmt(SP[sp], SP[sp] < 1 ? 1 : 0)} %, в синей рамке орёл занимает <b>${share} %</b> площади.` +
+      (tally ? `<br>Сто бросков внутри рамки: орёл ${tally[0]}, решка ${tally[1]}.` : '');
+    place(); cv.redraw(); fl.redraw();
+  }
+  function changed() { throws = []; tally = null; flying = false; done = false; tau = 0; tick.stop(); show(); }
+  const tick = Ticker(stage, (dt) => {
+    const tf = 2 * v0 / G0;
+    tau += dt / SLOW;
+    if (tau >= tf) { tau = tf; flying = false; done = true; tick.stop(); }
+    fl.redraw();
+  });
+  right.append(h('div', { class: 'controls' }, btn('Бросить', () => { tau = 0; flying = true; done = false; tick.start(); }, 'pri')));
+  stage.append(note, h('div', { class: 'controls' },
+    range('toss-sp', 'Точность руки ±', { min: 0, max: SP.length - 1, value: sp }, (v) => { sp = v; throws = []; tally = null; show(); }, (v) => fmt(SP[v], SP[v] < 1 ? 1 : 0) + ' %'),
+    btn('Сто бросков', () => {
+      const s = SP[sp] / 100; throws = []; tally = [0, 0];
+      for (let i = 0; i < 100; i++) { const v = v0 * (1 - s + 2 * s * Math.random()), nu = nu0 * (1 - s + 2 * s * Math.random()); throws.push([v, nu]); tally[heads(v, nu) ? 0 : 1]++; }
+      show();
+    })),
+    h('div', { class: 'legend', style: 'margin:0' }, h('span', {}, h('i', { style: 'height:11px;width:16px;border:1px solid var(--ink);background:var(--paper)' }), 'упадёт орлом'), h('span', {}, h('i', { style: 'height:11px;width:16px;border:1px solid var(--ink);background:var(--line)' }), 'упадёт решкой')));
+  show();
+};
+
+// ======== 42_bil_engine.js ========
+/* Идеальный бильярд: точечный шарик, стол 2 × 1 м, упругие отражения; посреди стола может стоять круглая преграда. */
+const Bil = {
+  W: 2, H: 1, cx: 1, cy: 0.5, R: 0.3,
+  ball(x, y, ang) { return { x, y, vx: Math.cos(ang), vy: Math.sin(ang), hits: 0 }; },
+  // сдвинуть шарик на время dt (скорость 1 м/с, так что время в секундах равно пути в метрах)
+  advance(b, dt, obst) {
+    const { W, H, cx, cy, R } = Bil;
+    let rem = dt, guard = 0;
+    while (rem > 0 && guard++ < 2000) {
+      let tw = Infinity, wall = 0;
+      if (b.vx > 0) { tw = (W - b.x) / b.vx; wall = 1; } else if (b.vx < 0) { tw = -b.x / b.vx; wall = 1; }
+      if (b.vy > 0) { const t = (H - b.y) / b.vy; if (t < tw) { tw = t; wall = 2; } } else if (b.vy < 0) { const t = -b.y / b.vy; if (t < tw) { tw = t; wall = 2; } }
+      let tc = Infinity;
+      if (obst) {
+        const dx = b.x - cx, dy = b.y - cy, B = dx * b.vx + dy * b.vy;
+        if (B < 0) {
+          const A = b.vx * b.vx + b.vy * b.vy, C = dx * dx + dy * dy - R * R, disc = B * B - A * C;
+          if (disc > 0) { const t = (-B - Math.sqrt(disc)) / A; if (t >= 0) tc = t; else if (C < 0) tc = 0; }
+        }
+      }
+      const tm = Math.min(tw, tc);
+      if (tm > rem) { b.x += b.vx * rem; b.y += b.vy * rem; return; }
+      b.x += b.vx * tm; b.y += b.vy * tm; rem -= tm;
+      if (tc <= tw) {                            // отражение от круглой стенки: меняет знак составляющая скорости вдоль радиуса
+        const nx = (b.x - cx) / R, ny = (b.y - cy) / R, d = b.vx * nx + b.vy * ny;
+        b.vx -= 2 * d * nx; b.vy -= 2 * d * ny; b.hits++;
+      } else if (wall === 1) { b.vx = -b.vx; b.x = b.vx > 0 ? 0 : W; }   // борт: меняет знак одна составляющая скорости
+      else { b.vy = -b.vy; b.y = b.vy > 0 ? 0 : H; }
+    }
+  },
+  // расстояние между двумя шариками, пущенными из одной точки под углами ang и ang + delta, через каждые step секунд
+  curve(x, y, ang, delta, obst, T, step) {
+    const a = Bil.ball(x, y, ang), b = Bil.ball(x, y, ang + delta), out = [0];
+    for (let t = step; t <= T + 1e-9; t += step) { Bil.advance(a, step, obst); Bil.advance(b, step, obst); out.push(Math.hypot(a.x - b.x, a.y - b.y)); }
+    return out;
+  },
+};
+
+// ======== 43_billiard.js ========
+/* Рисунки с бильярдом: отражение от выпуклой стенки, рост ошибки, сохранение скорости. */
+
+/* Рис. 15. Выпуклая стенка разводит соседние траектории */
+W.mirror = (stage) => {
+  const box = h('div', { style: 'display:flex;justify-content:center' });
+  stage.append(box);
+  function build() {
+    const w = Math.min(box.clientWidth, 520);
+    if (w <= 0) return;
+    const s = w / 520, H = Math.round(262 * s), C = { x: 260 * s, y: 250 * s }, R = 118 * s, off = 30 * s, L = 150 * s;
+    box.textContent = '';
+    const svg = sv('svg', { class: 'gs', width: w, height: H, viewBox: `0 0 ${w} ${H}`, style: 'overflow:hidden', role: 'img', 'aria-label': 'Два соседних шарика летят параллельно, ударяются о круглую стенку и после отражения расходятся под углом' });
+    svg.append(sv('circle', { cx: C.x, cy: C.y, r: R, fill: 'var(--soft)', stroke: 'var(--ink)', 'stroke-width': 2 }));
+    const ang = Math.asin(off / R);                                        // наклон перпендикуляра в точке удара
+    const T = (x, y, t, anchor) => sv('text', { class: 'lab', x, y, style: `fill:var(--ink);text-anchor:${anchor || 'middle'}` }, t);
+    for (const sg of [-1, 1]) {
+      const hx = C.x + sg * off, hy = C.y - Math.sqrt(R * R - off * off), nx = sg * Math.sin(ang), ny = -Math.cos(ang);
+      const rx = sg * Math.sin(2 * ang), ry = -Math.cos(2 * ang);
+      svg.append(sv('line', { x1: C.x, y1: C.y, x2: hx + nx * 58 * s, y2: hy + ny * 58 * s, stroke: 'var(--muted)', 'stroke-width': 1 }));
+      const a = GEO.quad({ x: hx, y: 10 * s }, { x: hx, y: hy }, 0, 0, { x: hx, y: (10 * s + hy) / 2 });
+      const b = GEO.quad({ x: hx, y: hy }, { x: hx + rx * L, y: hy + ry * L }, 0, 0, { x: hx + rx * L / 2, y: hy + ry * L / 2 });
+      svg.append(sv('g', { class: 'ed' }, sv('path', { d: a.d }), sv('polygon', { points: a.tri })), sv('g', { class: 'ed' }, sv('path', { d: b.d }), sv('polygon', { points: b.tri })));
+    }
+    const r0 = 34 * s;
+    svg.append(sv('path', { d: `M${(C.x - r0 * Math.sin(ang)).toFixed(1)},${(C.y - r0 * Math.cos(ang)).toFixed(1)}A${r0},${r0} 0 0 1 ${(C.x + r0 * Math.sin(ang)).toFixed(1)},${(C.y - r0 * Math.cos(ang)).toFixed(1)}`, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1 }),
+      T(C.x, C.y - r0 - 6, 'α'), T(C.x, 24 * s + 4, 'd'),
+      sv('line', { x1: C.x - off + 4, x2: C.x + off - 4, y1: 30 * s + 4, y2: 30 * s + 4, stroke: 'var(--muted)', 'stroke-width': 1 }),
+      T(C.x - off - L * Math.sin(2 * ang) - 12, 30 * s + 10, 'до удара', 'end'), T(C.x - off - L * Math.sin(2 * ang) - 12, 30 * s + 25, 'летят рядом,', 'end'), T(C.x - off - L * Math.sin(2 * ang) - 12, 30 * s + 40, 'на расстоянии d', 'end'),
+      T(C.x + off + L * Math.sin(2 * ang) + 12, 30 * s + 10, 'после удара', 'start'), T(C.x + off + L * Math.sin(2 * ang) + 12, 30 * s + 25, 'расходятся', 'start'), T(C.x + off + L * Math.sin(2 * ang) + 12, 30 * s + 40, 'под углом 2α', 'start'),
+      T(C.x + 26 * s, C.y - 46 * s, 'перпендикуляры', 'start'), T(C.x + 26 * s, C.y - 46 * s + 15, 'к стенке', 'start'));
+    box.append(svg);
+  }
+  new ResizeObserver(build).observe(box);
+  build();
+};
+
+function drawTable(ctx, w, hh, obst, o) {         // стол 2 × 1 м с бортами и (возможно) преградой
+  const c = Theme.c, m = 4, k = Math.min((w - 2 * m) / Bil.W, (hh - 2 * m) / Bil.H), mx = (w - Bil.W * k) / 2, my = (hh - Bil.H * k) / 2;
+  const X = (x) => mx + x * k, Y = (y) => my + (Bil.H - y) * k;
+  ctx.fillStyle = c.bg; ctx.fillRect(mx, my, Bil.W * k, Bil.H * k);
+  if (obst) { ctx.beginPath(); ctx.arc(X(Bil.cx), Y(Bil.cy), Bil.R * k, 0, TAU); ctx.fillStyle = c.line; ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.stroke(); }
+  if (o.trails) for (const tr of o.trails) {
+    ctx.strokeStyle = tr.color; ctx.lineWidth = 1.2; ctx.lineJoin = 'round'; ctx.beginPath();
+    tr.pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
+    ctx.stroke();
+  }
+  ctx.fillStyle = rgba(o.color, 0.8);
+  for (const b of o.balls) { ctx.beginPath(); ctx.arc(X(b.x), Y(b.y), o.r || 2, 0, TAU); ctx.fill(); }
+  ctx.strokeStyle = c.ink; ctx.lineWidth = 2.5; ctx.strokeRect(mx, my, Bil.W * k, Bil.H * k);
+  return { X, Y, k };
+}
+
+/* Рис. 16. Бильярд: как растёт крошечное различие в начальном направлении */
+W.billiard = (stage) => {
+  const X0 = 0.25, Y0 = 0.3, A0 = 0.42, T = 30, STEP = 0.05, NB = 200, SPEED = 1.2;
+  let obst = true, dexp = 6, t = 0, dir = 1, balls = [], cur = { on: [], off: [] }, turned = 0, msg = '', trA = [], trB = [], hover = null;
+  const cv = Canvas(stage, { ratio: 0.5, maxW: 680, draw, label: 'Бильярдный стол с шариками, вид сверху' });
+  function init() {
+    const d = Math.pow(10, -dexp);
+    balls = Array.from({ length: NB }, (_, i) => Bil.ball(X0, Y0, A0 + d * i / (NB - 1)));
+    t = 0; dir = 1; turned = 0; msg = ''; trA = [[X0, Y0]]; trB = [[X0, Y0]];
+  }
+  function compute() { const d = Math.pow(10, -dexp); cur = { on: Bil.curve(X0, Y0, A0, d, true, T, STEP), off: Bil.curve(X0, Y0, A0, d, false, T, STEP) }; }
+  function draw(ctx, w, hh) {
+    const c = Theme.c, A = balls[0], B = balls[NB - 1];
+    const g = drawTable(ctx, w, hh, obst, { balls, color: obst ? c.s1 : c.s2, trails: [{ pts: trB, color: c.muted }, { pts: trA, color: c.ink }] });
+    ctx.beginPath(); ctx.arc(g.X(B.x), g.Y(B.y), 5, 0, TAU); ctx.fillStyle = c.paper; ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.stroke();
+    dot(ctx, g.X(A.x), g.Y(A.y), 4.5, c.ink, c.paper);
+    const far = Math.hypot(A.x - B.x, A.y - B.y) * g.k > 26;
+    label(ctx, far ? 'A' : 'A и B', g.X(A.x) + 9, g.Y(A.y) - 8, { size: 12.5, weight: 600, color: c.ink, halo: c.bg });
+    if (far) label(ctx, 'B', g.X(B.x) + 9, g.Y(B.y) - 8, { size: 12.5, weight: 600, color: c.ink, halo: c.bg });
+  }
+  const note = h('p', { class: 'note', 'aria-live': 'off' });
+  function show() {
+    const A = balls[0], B = balls[NB - 1], d = Math.hypot(A.x - B.x, A.y - B.y);
+    note.innerHTML = `<span class="num">t = ${fmt(t, 1)} с</span>${NBSP}${NBSP} между шариками A и B сейчас <b>${t === 0 ? '0' : fmtLen(d)}</b>` + (dir < 0 ? ' <span class="mu">(время идёт назад)</span>' : '') + (msg ? '<br>' + msg : '');
+    cv.redraw(); cursor();
+  }
+  const tick = Ticker(stage, (dtr) => {
+    let dts = dtr * SPEED, stop = false;
+    if (dir > 0 && t + dts >= T) { dts = T - t; stop = true; }
+    if (dir < 0 && t - dts <= 0) { dts = t; stop = true; }
+    for (const b of balls) Bil.advance(b, dts, obst);
+    t += dir * dts;
+    const A = balls[0], B = balls[NB - 1];
+    trA.push([A.x, A.y]); trB.push([B.x, B.y]);
+    if (trA.length > 70) { trA.shift(); trB.shift(); }
+    if (stop) {
+      tick.stop(); pb.sync();
+      if (dir < 0) {
+        t = 0;
+        const miss = Math.max(...balls.map((b) => Math.hypot(b.x - X0, b.y - Y0)));
+        msg = miss < 2e-3 ? `<b>Все ${NB} шариков вернулись в исходную точку.</b> Закон обратим: ничего не было забыто.`
+          : `Шарики не собрались: промах до ${fmtLen(miss)}. За ${fmt(turned, 0)} с успели вырасти ошибки округления самого компьютера, который хранит числа с 16 значащими цифрами.`;
+      } else msg = 'Дальше график не продолжается.';
+    }
+    show();
+  });
+  const pb = playBtn(tick);
+  function restart() { tick.stop(); pb.sync(); init(); compute(); chart(); show(); }
+  // ---- график ----
+  const SER = [{ key: 'on', name: 'стол с круглой преградой', col: 's1' }, { key: 'off', name: 'пустой стол', col: 's2' }];
+  const cbox = h('div', { class: 'chart' }), tip = h('div', { class: 'tip', hidden: true }), tv = h('details', { class: 'tv' });
+  const LO = -10, HI = 1.4, ML = 50, MR = 14, MT = 22, MB = 32, CH = 250;
+  let cw = 0, gcur = null, gdots = [], gcross = null, svgEl = null;
+  const xs = (tt) => ML + tt / T * (cw - ML - MR), ys = (d) => MT + (HI - clamp(Math.log10(Math.max(d, 1e-12)), LO, HI)) / (HI - LO) * (CH - MT - MB);
+  function chart() {
+    cw = cbox.clientWidth;
+    if (cw <= 0) return;
+    cbox.textContent = '';
+    const svg = sv('svg', { width: cw, height: CH, viewBox: `0 0 ${cw} ${CH}`, role: 'img', tabindex: 0, 'aria-label': 'График: расстояние между шариками A и B в зависимости от времени; на вертикальной шкале равные отрезки означают увеличение в одно и то же число раз. Значения приведены в таблице под графиком.' });
+    svgEl = svg;
+    for (let e = -9; e <= 0; e++) svg.append(sv('line', { class: 'grid', x1: ML, x2: cw - MR, y1: ys(Math.pow(10, e)) + 0.5, y2: ys(Math.pow(10, e)) + 0.5 }));
+    [[-9, '1 нм'], [-6, '1 мкм'], [-3, '1 мм'], [0, '1 м']].forEach(([e, s]) => svg.append(sv('text', { x: ML - 7, y: ys(Math.pow(10, e)) + 4, 'text-anchor': 'end' }, s)));
+    for (let tt = 0; tt <= T; tt += 5) svg.append(sv('text', { x: xs(tt), y: CH - MB + 16, 'text-anchor': 'middle' }, String(tt)));
+    svg.append(sv('line', { class: 'axis', x1: ML, x2: cw - MR, y1: CH - MB + 0.5, y2: CH - MB + 0.5 }),
+      sv('text', { x: cw - MR, y: CH - 3, 'text-anchor': 'end' }, 'время, с'), sv('text', { class: 't', x: ML, y: 12 }, 'Расстояние между шариками A и B'));
+    for (const S of SER) {
+      const a = cur[S.key];
+      let d = '';
+      for (let i = 1; i < a.length; i++) d += (i === 1 ? 'M' : 'L') + xs(i * STEP).toFixed(1) + ',' + ys(a[i]).toFixed(1);
+      svg.append(sv('path', { class: 'ln', d, stroke: `var(--${S.col})` }));
+      const ye = ys(a[a.length - 1]);
+      svg.append(sv('text', { class: 't', x: cw - MR - 4, y: S.key === 'on' ? ys(9) : ye - 8, 'text-anchor': 'end' }, S.key === 'on' ? 'с преградой' : 'пустой стол'));
+    }
+    gcross = sv('line', { class: 'cross', y1: MT, y2: CH - MB, visibility: 'hidden' });
+    gcur = sv('line', { class: 'cur', y1: MT, y2: CH - MB });
+    gdots = SER.map((S) => sv('circle', { class: 'dot', r: 4.5, fill: `var(--${S.col})` }));
+    svg.append(gcross, gcur, ...gdots);
+    cbox.append(svg, tip);
+    const at = (e) => { const r = svg.getBoundingClientRect(); return clamp((e.clientX - r.left - ML) / (cw - ML - MR) * T, 0, T); };
+    svg.addEventListener('pointermove', (e) => setHover(at(e)));
+    svg.addEventListener('pointerleave', () => setHover(null));
+    svg.addEventListener('blur', () => setHover(null));
+    svg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHover(clamp((hover == null ? t : hover) + (e.key === 'ArrowRight' ? 0.5 : -0.5), 0, T)); } });
+    // таблица значений
+    tv.textContent = '';
+    const rows = [];
+    for (let tt = 0; tt <= T; tt += 3) { const i = Math.round(tt / STEP); rows.push(h('tr', {}, h('td', { text: String(tt) }), h('td', { text: tt ? fmtLen(cur.on[i]) : '0' }), h('td', { text: tt ? fmtLen(cur.off[i]) : '0' }))); }
+    tv.append(h('summary', { text: 'Те же значения таблицей' }), h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, ['время, с', 'с преградой', 'пустой стол'].map((s) => h('th', { text: s })))), h('tbody', {}, rows)));
+    cursor();
+  }
+  function cursor() {
+    if (!gcur) return;
+    const i = clamp(Math.round(t / STEP), 0, cur.on.length - 1), x = xs(t);
+    gcur.setAttribute('x1', x); gcur.setAttribute('x2', x);
+    SER.forEach((S, q) => { gdots[q].setAttribute('cx', x); gdots[q].setAttribute('cy', ys(cur[S.key][Math.max(i, 1)])); gdots[q].setAttribute('visibility', i < 1 ? 'hidden' : 'visible'); });
+  }
+  function setHover(tt) {
+    hover = tt;
+    if (tt == null || !gcross) { tip.hidden = true; if (gcross) gcross.setAttribute('visibility', 'hidden'); return; }
+    const i = clamp(Math.round(tt / STEP), 1, cur.on.length - 1), x = xs(i * STEP);
+    gcross.setAttribute('x1', x); gcross.setAttribute('x2', x); gcross.setAttribute('visibility', 'visible');
+    tip.textContent = '';
+    tip.append(h('div', { text: `t = ${fmt(i * STEP, 1)} с` }), ...SER.map((S) => h('div', {}, h('i', { style: `--c:var(--${S.col})` }), h('b', { text: fmtLen(cur[S.key][i]) }), ' ' + S.name)));
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    let L = x + 12;
+    if (L + tw > cw) L = x - 12 - tw;
+    tip.style.left = Math.max(0, L) + 'px';
+    tip.style.top = MT + 26 + 'px';
+  }
+  new ResizeObserver(() => { if (cbox.clientWidth !== cw) chart(); }).observe(cbox);
+  stage.append(note, h('div', { class: 'controls' },
+    seg('Стол', [{ value: 1, label: 'С преградой' }, { value: 0, label: 'Пустой стол' }], 1, (v) => { obst = !!v; restart(); }),
+    pb, btn('Обратить скорости', () => { if (t <= 0) return; for (const b of balls) { b.vx = -b.vx; b.vy = -b.vy; } if (dir > 0) turned = t; dir = -dir; msg = ''; trA = trA.slice(-1); trB = trB.slice(-1); show(); }),
+    btn('В начало', restart),
+    range('bil-d', 'Различие направлений', { min: 3, max: 9, value: dexp }, (v) => { dexp = v; restart(); }, (v) => `10${sup(-v)} рад`)),
+    h('div', { class: 'legend', style: 'margin-top:16px' }, SER.map((S) => h('span', {}, h('i', { style: `--c:var(--${S.col})` }), S.name))), cbox, tv);
+  init(); compute(); chart(); show();
+};
+
+/* Рис. 17. Что остаётся известным: скорости всех шариков лежат на одной окружности */
+W.billvel = (stage) => {
+  const X0 = 0.25, Y0 = 0.3, A0 = 0.42, NB = 300, D0 = 0.02;
+  let obst = true, t = 0, balls = [];
+  const left = h('div', { class: 'grow', style: 'flex-basis:360px' }), right = h('div', { style: 'flex:0 1 230px' });
+  stage.append(h('div', { class: 'row', style: 'align-items:center' }, left, right));
+  const init = () => { balls = Array.from({ length: NB }, (_, i) => Bil.ball(X0, Y0, A0 + D0 * (i / (NB - 1) - 0.5))); t = 0; };
+  const cv = Canvas(left, { ratio: 0.5, maxW: 560, draw: (ctx, w, hh) => { drawTable(ctx, w, hh, obst, { balls, color: obst ? Theme.c.s1 : Theme.c.s2, r: 2.2 }); }, label: 'Бильярдный стол с тремя сотнями шариков' });
+  const vv = Canvas(right, { ratio: 1, maxW: 230, draw: drawV, label: 'Плоскость скоростей: каждая точка — скорость одного шарика; все точки лежат на окружности радиуса 1 метр в секунду' });
+  function drawV(ctx, w, hh) {
+    const c = Theme.c, R = w / 2 - 30, cx = w / 2, cy = hh / 2;
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(8, cy + 0.5); ctx.lineTo(w - 8, cy + 0.5); ctx.moveTo(cx + 0.5, 8); ctx.lineTo(cx + 0.5, hh - 8); ctx.stroke();
+    ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+    ctx.fillStyle = rgba(obst ? c.s1 : c.s2, 0.75);
+    for (const b of balls) { ctx.beginPath(); ctx.arc(cx + b.vx * R, cy - b.vy * R, 2.3, 0, TAU); ctx.fill(); }
+    label(ctx, 'vₓ', w - 9, cy - 6, { align: 'right', size: 12, color: c.ink });
+    label(ctx, 'vᵧ', cx + 6, 17, { size: 12, color: c.ink });
+    label(ctx, '1 м/с', cx + R * 0.72 + 4, cy + R * 0.72 + 12, { size: 11 });
+  }
+  const note = h('p', { class: 'note', 'aria-live': 'off' });
+  function show() {
+    let dev = 0; for (const b of balls) dev = Math.max(dev, Math.abs(Math.hypot(b.vx, b.vy) - 1));
+    note.innerHTML = `<span class="num">t = ${fmt(t, 1)} с</span>${NBSP}${NBSP} Скорость каждого из ${NB} шариков: <b>1,000000 м/с</b> <span class="mu">(наибольшее отклонение ${dev < 1e-9 ? 'меньше одной миллиардной' : fmt(dev, 9)})</span>`;
+    cv.redraw(); vv.redraw();
+  }
+  const tick = Ticker(stage, (dt) => { const d = dt * 1.2; for (const b of balls) Bil.advance(b, d, obst); t += d; show(); });
+  const pb = playBtn(tick);
+  const restart = () => { tick.stop(); pb.sync(); init(); show(); };
+  stage.append(note, h('div', { class: 'controls' }, seg('Стол', [{ value: 1, label: 'С преградой' }, { value: 0, label: 'Пустой стол' }], 1, (v) => { obst = !!v; restart(); }), pb, btn('В начало', restart)));
+  init(); show();
+};
+
+// ======== 90_main.js ========
+/* Запуск: формулы, меню разделов, полоса прочитанного, рисунки. */
+window.bookMath = function () {
+  if (!window.katex) return;
+  D.querySelectorAll('.m:not(.done), .eq:not(.done)').forEach((el) => {
+    const tex = el.textContent;
+    try {
+      window.katex.render(tex, el, { displayMode: el.classList.contains('eq'), throwOnError: false, strict: 'ignore' });
+      el.classList.add('done');
+    } catch (e) { console.error('Формула не набрана:', tex, e); }
+  });
+  D.documentElement.classList.remove('math-wait');
+  fitMath();
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitMath);
+};
+/* Узкий экран: формула, которая не помещается по ширине, набирается чуть мельче (не мельче 80 %); если и так не помещается, её можно прокрутить вбок. */
+function fitEqs() {
+  for (const eq of D.querySelectorAll('.eq.done, .eqs')) {
+    eq.style.fontSize = '';
+    const over = eq.scrollWidth / Math.max(1, eq.clientWidth);
+    if (over > 1.004) eq.style.fontSize = Math.round(Math.max(0.8, 1 / over - 0.012) * 1000) / 10 + '%';
+  }
+}
+function fitMath() { fitEqs(); fitTags(); }
+/* Номер формулы стоит у правого края. Если формула подошла к нему вплотную (узкий экран), номер уходит на строку ниже. */
+function fitTags() {
+  for (const eq of D.querySelectorAll('.eq.done')) {
+    const tag = eq.querySelector('.katex-html > .katex-tag');
+    if (!tag) continue;
+    eq.classList.remove('tagbelow');
+    const left = tag.getBoundingClientRect().left;
+    let right = 0;
+    for (const b of eq.querySelectorAll('.katex-html > .katex-base')) right = Math.max(right, b.getBoundingClientRect().right);
+    if (right > left - 14) eq.classList.add('tagbelow');
+  }
+}
+(function () {
+  let queued = false;
+  window.addEventListener('resize', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fitMath(); }); } });
+})();
+window.bookMathFallback = function () {          // запасной адрес библиотеки формул
+  const s = D.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js';
+  s.onload = window.bookMath;
+  s.onerror = () => D.documentElement.classList.remove('math-wait');
+  D.head.append(s);
+};
+
+(function nav() {
+  const nav = D.querySelector('.nav'), bar = D.querySelector('.prog i');
+  if (nav) {
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) nav.open = false; });
+    D.addEventListener('click', (e) => { if (nav.open && !nav.contains(e.target)) nav.open = false; });
+    D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.open) { nav.open = false; nav.querySelector('summary').focus(); } });
+  }
+  if (bar) {
+    let queued = false;
+    const upd = () => {
+      queued = false;
+      const max = D.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max, 0, 1) : 0})`;
+    };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+})();
+
+(function figures() {
+  const queue = [...D.querySelectorAll('[data-w]')];
+  const next = () => {
+    const el = queue.shift();
+    if (!el) return;
+    const f = W[el.dataset.w];
+    try { if (f) f(el); else throw new Error('нет рисунка ' + el.dataset.w); }
+    catch (e) { console.error(e); el.append(h('p', { class: 'note warn', text: 'Этот рисунок не удалось построить. Остальная глава читается без него.' })); }
+    setTimeout(next, 0);
+  };
+  next();
+})();
+
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" onload="bookMath()" onerror="bookMathFallback()"></script>
+</body>
+</html>
