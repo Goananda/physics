@@ -49,7 +49,9 @@ a function on the state space that stays constant along every trajectory.
 
 - Conserved quantities are the part of the future that chaos cannot take from us: even when the state itself cannot be predicted, they are known exactly forever.
 
-## Hamiltonian mechanics: postulates
+## Hamiltonian and phase flow
+
+One function on the state space, the Hamiltonian, fixes the whole law. The law moves all states at once, as a flow. This section follows the flow itself, before any other quantity is tracked along it.
 
 ### Phase space
 - id: hp.phase
@@ -69,7 +71,237 @@ in mechanics the state is a point (q, p). Here q stands for any coordinates (pos
 - tag: postulate
 - rests on: hp.phase
 
-a function on phase space, H(q, p). It is the energy of the system.
+a function on phase space, H(q, p). It is the energy of the system. It does not depend on the time: the law is the same at all times. A Hamiltonian that changes with time describes only a part of a system, driven by the rest, whose state is left out.
+
+### Law of motion
+- id: hc.eqs
+- kind: postulate
+- tag: postulate, Hamilton's equations
+- graph label: Law of motion: Hamilton's equations
+- rests on: hp.H, sl.law
+
+the Hamiltonian fixes the velocity of the state. Each coordinate changes as fast as H grows with its momentum, and each momentum as fast as H falls with its coordinate.
+
+```math
+\dot q_i = \frac{\partial H}{\partial p_i}, \qquad \dot p_i = -\frac{\partial H}{\partial q_i}
+```
+
+The equations are of first order: the state now fixes its own rate of change.
+
+### Phase flow
+- id: hp.flow
+- kind: definition
+- tag: definition
+- rests on: hc.eqs
+
+the law moves all states at once. At every point of phase space it fixes a velocity, and every state follows the velocity at the point where it is. So phase space flows like a liquid, and a region of states is carried along and changes its shape. The flow over a time t takes each state to the state it becomes.
+
+- H is smooth and does not depend on the time, so the velocity field is smooth and steady. Then exactly one trajectory passes through every state: the state has one future and one past, and the trajectories are fixed curves that never cross or merge. Run backwards, the flow is the flow of −H.
+- This much is true of any smooth flow, and it is not yet conservation of information. A smooth flow can still draw all states ever closer together, as friction does, until nothing can tell them apart. What forbids this is the special form of this velocity field (see Conservation of information below).
+
+### The flow goes along the level lines of H
+- id: hp.lines
+- kind: consequence
+- tag: ← Law of motion, read as a picture
+- rests on: hp.flow
+
+for one coordinate, draw q to the right and p upward, and picture H(q, p) as a landscape over this plane. The velocity of the flow is the gradient of H turned a quarter turn clockwise.
+
+```math
+(\dot q,\ \dot p) = \Big(\frac{\partial H}{\partial p},\ -\frac{\partial H}{\partial q}\Big), \qquad \nabla H = \Big(\frac{\partial H}{\partial q},\ \frac{\partial H}{\partial p}\Big), \qquad (\dot q,\ \dot p)\cdot\nabla H = 0
+```
+
+- The flow neither climbs nor descends: at every point it goes along the level line of H, the contour line of the landscape.
+- Downhill is always on its right. So it goes clockwise around a minimum of H and anticlockwise around a maximum.
+- The steeper the slope, the faster the flow. Where the landscape is level, the state is at rest: an equilibrium. Around a minimum or a maximum the neighbouring states circle; past a saddle they come and go.
+- With several coordinates the same holds in every plane (qᵢ, pᵢ), for H as a function of that pair alone. The landscape of one plane then changes as the other coordinates move: a part of a system sees a landscape that changes with time, though the law of the whole does not.
+
+### Conservation of energy
+- id: hp.energy
+- kind: consequence
+- tag: ← the above
+- rests on: hp.lines, sl.conserved
+
+motion along the level lines does not change H.
+
+```math
+\frac{dH}{dt} = \sum_i\Big(\frac{\partial H}{\partial q_i}\,\dot q_i + \frac{\partial H}{\partial p_i}\,\dot p_i\Big) = \sum_i\Big(\frac{\partial H}{\partial q_i}\frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i}\frac{\partial H}{\partial q_i}\Big) = 0
+```
+
+The energy is a conserved quantity, and the state stays for ever on one level surface H = E. With one coordinate this surface is a level line, and the trajectory is known without solving the equations.
+
+- The energy is conserved because the law is the same at all times. If H changed with time, the same calculation would leave dH/dt = ∂H/∂t.
+
+### Conservation of information
+- id: hc.liouville
+- kind: consequence
+- tag: ← Law of motion: the velocity field has no divergence
+- graph label: Liouville's theorem: information is conserved
+- rests on: hp.flow, sl.info
+
+the flow through phase space neither compresses nor expands volume (Liouville's theorem). A region of states can change its shape but never shrinks, so trajectories cannot converge: this is the continuous form of "one arrow in, one arrow out" from State and law.
+
+```math
+\sum_i\left(\frac{\partial \dot q_i}{\partial q_i} + \frac{\partial \dot p_i}{\partial p_i}\right) = \sum_i\left(\frac{\partial^2 H}{\partial q_i\,\partial p_i} - \frac{\partial^2 H}{\partial p_i\,\partial q_i}\right) = 0
+```
+
+- So the flow has no attractors: no region of states is drawn into a point or onto one orbit. Friction, which brings many states to the same rest, is not a law of this kind; it describes a system whose surroundings are left out of the state.
+
+### Recurrence
+- id: hp.recur
+- kind: consequence
+- tag: ← Liouville's theorem; the motion is confined to a finite volume
+- rests on: hc.liouville, hp.energy
+
+almost every state returns as close as one likes to where it started, and does so again and again (Poincaré's recurrence theorem). Follow a small region of states at equal intervals of time. Its images all have its volume, so in a finite volume they cannot all be separate. Two of them overlap, and, running the flow backwards, the region itself overlaps one of its later images.
+
+- The time of return grows steeply with the number of particles. For a macroscopic body it is far longer than the age of the universe, so the return is never seen.
+
+### The flow is fast where the level lines are close
+- id: hp.flux
+- kind: consequence
+- tag: ⇔ Liouville's theorem, for one coordinate
+- rests on: hc.liouville, hp.energy
+
+the level lines H = E and H = E + dE bound a strip, and the states between them stay between them. The width of the strip is dE/|∇H|: narrow on a steep slope, wide on a gentle one. The flow moves along it with the speed |∇H|, so the product does not depend on the place:
+
+```math
+\text{speed}\times\text{width} = |\nabla H|\cdot\frac{dE}{|\nabla H|} = dE
+```
+
+The same area of the phase plane, dE per unit time, crosses every section of the strip. The states flow like an incompressible liquid in a channel: fast through the narrows, slowly through the wide places, and nowhere do they pile up or thin out. H is the stream function of this flow.
+
+- The scales chosen for q and p cancel in the product: an area of the phase plane has the units of action, and action per unit time is energy.
+- Conversely, a flow that keeps to the level lines of a function and conserves area is the flow of that function, or of a function of it, taken as H. With one coordinate, conservation of energy and conservation of information together fix the form of the law.
+
+### Period of a closed orbit
+- id: hp.period
+- kind: consequence
+- tag: ← the above
+- rests on: hp.flux
+
+a closed level line H = E is an orbit, and it encloses the area A(E). The strip between the orbits E and E + dE has the area dA. In one turn the whole strip passes through any of its sections, and the area dE passes per unit time, so the turn takes
+
+```math
+T(E) = \frac{dA}{dE}, \qquad A(E) = \oint p\,dq
+```
+
+- For a harmonic oscillator of frequency ω the level lines are ellipses of area A = 2πE/ω, so the period 2π/ω is the same at every energy (see Small oscillations).
+- On a level line through a saddle of H, such as that of a pendulum which just reaches the top, the period is infinite: near the saddle the slope vanishes, the strip widens, and the flow almost stops.
+- If the period depends on the energy, neighbouring orbits turn at different rates, and a patch of states is drawn out into an ever thinner spiral of the same area.
+
+### Action in phase space
+- id: hp.action
+- kind: consequence
+- tag: ⇔ the law
+- rests on: hc.eqs
+
+every path q(t), p(t) through phase space, followed by the system or not, is given a number, its action:
+
+```math
+S = \int_{t_0}^{t_1} \Big(\sum_i p_i\,\dot q_i - H(q, p)\Big)\,dt = \int \Big(\sum_i p_i\,dq_i - H\,dt\Big)
+```
+
+Change the path a little, q and p independently:
+
+```math
+\delta S = \Big[\sum_i p_i\,\delta q_i\Big]_{t_0}^{t_1} + \int_{t_0}^{t_1} \sum_i\Big[\delta p_i\Big(\dot q_i - \frac{\partial H}{\partial p_i}\Big) - \delta q_i\Big(\dot p_i + \frac{\partial H}{\partial q_i}\Big)\Big]\,dt
+```
+
+With q fixed at the endpoints the first term vanishes, and the action is stationary, δS = 0, exactly on the paths that obey Hamilton's equations: the lines of the flow.
+
+### Stationary action as a picture
+- id: hp.balance
+- kind: consequence
+- tag: ← the above, for one coordinate
+- graph label: Stationary action as a picture: δA = δH dt
+- rests on: hp.action, hp.flux, hp.period
+
+shift a short piece of a path, the piece passed in a time dt. The first term of the action, ∫ p dq, changes by the area δA between the shifted piece and the original one, because the two pieces together make a closed loop. The second term changes by δH dt, where δH is how much higher in H the shifted piece runs. Both are positive for a shift to the left of the motion, which is uphill. The action is stationary when the two balance for every shift:
+
+```math
+\delta S = \delta A - \delta H\,dt = 0
+```
+
+- A shift along the path sweeps no area, so H cannot change along the path: the path keeps to a level line.
+- A shift across the path by a width w sweeps the area speed × w × dt and raises H by |∇H| w. So the speed is the slope, and speed × width = dE again (← The flow is fast where the level lines are close).
+- Shift a whole closed orbit to the next level, E + dE. The area inside grows by dA, and H is higher by dE for the whole period T. The balance dA = T dE is the period again (← Period of a closed orbit).
+
+The principle of stationary action and the flow between the level lines are one statement, written in two ways.
+
+### The flow conserves ∮ p dq
+- id: hp.loop
+- kind: consequence
+- tag: ← the endpoint term of δS
+- rests on: hp.action, hp.flow, hc.liouville
+
+take a closed loop of states and let the flow carry it from t₀ to t₁. From one state of the loop to the next, the action of the trajectory changes by the endpoint term alone, because the trajectories obey the law. Around the whole loop the action returns to its value, so the endpoint terms cancel:
+
+```math
+\oint \sum_i p_i\,dq_i\,\Big|_{t_1} = \oint \sum_i p_i\,dq_i\,\Big|_{t_0}
+```
+
+- With one coordinate ∮ p dq is the area inside the loop: Liouville's theorem again, now from the action.
+- With several coordinates it is the sum of the areas of the shadows of the loop on the planes (qᵢ, pᵢ). Its conservation says more than Liouville's theorem, and the conservation of volume follows from it.
+- Conversely, a smooth flow that conserves ∮ p dq around every loop obeys, near every point, Hamilton's equations with some H. In this strong form the conservation of information fixes the form of the law.
+
+### Action as a function of the endpoint
+- id: hj.S
+- kind: definition
+- tag: definition, Hamilton's principal function
+- rests on: hp.action
+
+S(q, t) is the action along the actual path from a fixed (q₀, t₀) to (q, t).
+
+### Its derivatives
+- id: hj.der
+- kind: consequence
+- tag: ← move the endpoint of the actual path: the integral in δS vanishes along it, so δS = Σ pᵢδqᵢ at the end; and along the path dS/dt = Σ pᵢq̇ᵢ − H
+- graph label: Derivatives of the action: p and −H
+- rests on: hj.S
+
+```math
+dS = \sum_i p_i\,dq_i - H\,dt: \qquad \frac{\partial S}{\partial q_i} = p_i, \qquad \frac{\partial S}{\partial t} = -H
+```
+
+- The energy stands to the time as the momentum stands to the coordinate. The pair returns as the 4-momentum in relativity and as the phase of a wave in quantum mechanics.
+- Moving the starting point instead gives the opposite signs: ∂S/∂q₀ᵢ = −p₀ᵢ and ∂S/∂t₀ = H₀.
+
+### Hamilton–Jacobi equation
+- id: hj.eq
+- kind: consequence
+- tag: ← the above: put p = ∂S/∂q into ∂S/∂t = −H
+- rests on: hj.der
+
+one first-order partial differential equation for one function S(q, t) instead of 2dn equations of motion.
+
+```math
+\frac{\partial S}{\partial t} + H\Big(q, \frac{\partial S}{\partial q}\Big) = 0
+```
+
+- One solution describes a whole family of motions: at every point it gives the momentum p = ∂S/∂q of the trajectory that passes there.
+
+### Conserved energy
+- id: hj.energy
+- kind: consequence
+- tag: ← Conservation of energy
+- graph label: Hamilton–Jacobi with conserved energy
+- rests on: hj.eq, hp.energy, hp.period
+
+the energy E is constant along the path, and the action splits into a part that depends on the path in space and a part that depends on the time. W is the action without its time part, a function of the endpoint and of the energy.
+
+```math
+S = W - E\,(t - t_0), \qquad W = \int \sum_i p_i\,dq_i, \qquad H\Big(q, \frac{\partial W}{\partial q}\Big) = E
+```
+
+```math
+dW = \sum_i p_i\,dq_i + (t - t_0)\,dE: \qquad \frac{\partial W}{\partial E} = t - t_0
+```
+
+- Time is the derivative of the action with respect to the energy, as the energy is minus its derivative with respect to the time.
+- In one turn of a closed orbit W grows by ∮ p dq = A(E) and the time by the period: T = dA/dE, the period of a closed orbit again, now from the action.
+
+## Hamiltonian mechanics: consequences
 
 ### Poisson bracket
 - id: hp.bracket
@@ -82,34 +314,6 @@ for any two functions on phase space
 ```math
 \{F, G\} = \sum_i \left(\frac{\partial F}{\partial q_i}\frac{\partial G}{\partial p_i} - \frac{\partial F}{\partial p_i}\frac{\partial G}{\partial q_i}\right)
 ```
-
-### Law of motion
-- id: hp.motion
-- kind: postulate
-- tag: postulate
-- rests on: hp.H, hp.bracket, sl.law
-
-for any function F(q, p)
-
-```math
-\dot F = \{F, H\}
-```
-
-### Action in phase space
-- id: hp.action
-- kind: consequence
-- tag: ⇔ the law
-- rests on: hp.motion
-
-treat q(t) and p(t) as independent paths; the actual motion makes the action stationary.
-
-```math
-S = \int_{t_0}^{t_1} \Big(\sum_i p_i\,\dot q_i - H(q, p)\Big)\,dt, \qquad \delta S = 0
-```
-
-q is fixed at the endpoints.
-
-## Hamiltonian mechanics: consequences
 
 ### Properties of the bracket
 - id: hc.props
@@ -127,27 +331,16 @@ q is fixed at the endpoints.
 \{q_i, q_j\} = 0, \qquad \{p_i, p_j\} = 0, \qquad \{q_i, p_j\} = \delta_{ij}
 ```
 
-### Hamilton's equations
-- id: hc.eqs
+### The law for any function
+- id: hp.motion
 - kind: consequence
-- tag: ← the law applied to qᵢ and pᵢ
-- rests on: hp.motion, hc.props
+- tag: ← Law of motion + chain rule
+- rests on: hc.eqs, hc.props
+
+for any function F(q, p), the rate of change along the motion is its bracket with H. For F = qᵢ and F = pᵢ this gives Hamilton's equations back.
 
 ```math
-\dot q_i = \{q_i, H\} = \frac{\partial H}{\partial p_i}, \qquad \dot p_i = \{p_i, H\} = -\frac{\partial H}{\partial q_i}
-```
-
-### Conservation of information
-- id: hc.liouville
-- kind: consequence
-- tag: ← Hamilton's equations
-- graph label: Liouville's theorem: information is conserved
-- rests on: hc.eqs, sl.info
-
-the flow through phase space neither compresses nor expands volume (Liouville's theorem). A region of states can change its shape but never shrinks, so trajectories cannot converge: this is the continuous form of "one arrow in, one arrow out" from State and law.
-
-```math
-\sum_i\left(\frac{\partial \dot q_i}{\partial q_i} + \frac{\partial \dot p_i}{\partial p_i}\right) = \sum_i\left(\frac{\partial^2 H}{\partial q_i\,\partial p_i} - \frac{\partial^2 H}{\partial p_i\,\partial q_i}\right) = 0
+\dot F = \sum_i\Big(\frac{\partial F}{\partial q_i}\,\dot q_i + \frac{\partial F}{\partial p_i}\,\dot p_i\Big) = \{F, H\}
 ```
 
 ### Functions that depend on time explicitly
@@ -527,52 +720,10 @@ H \approx \sum_i \frac{p_i^2}{2m} + \frac12\sum_{i,j} V_{ij}\,q_i q_j = \sum_k \
 
 Example: a chain of N masses on springs. Its normal modes are standing waves, and as N → ∞ the chain becomes a field obeying the wave equation. A field is a system of infinitely many oscillators.
 
-## Hamilton–Jacobi: action as a function of the endpoint
-
-### Action as a function of the endpoint
-- id: hj.S
-- kind: definition
-- tag: definition, Hamilton's principal function
-- rests on: lg.action
-
-S(q, t) is the action ∫L dt along the actual path from a fixed (q₀, t₀) to (q, t).
-
-### Its derivatives
-- id: hj.der
-- kind: consequence
-- tag: ← move the endpoint of the actual path: since Euler–Lagrange holds along it, only the endpoint contributes, δS = Σ pᵢδqᵢ; and dS/dt = L = Σ pᵢq̇ᵢ − H
-- graph label: Derivatives of the action: p and −H
-- rests on: hj.S, lg.el, lg.pf, lg.L
-
-```math
-\frac{\partial S}{\partial q_i} = p_i, \qquad \frac{\partial S}{\partial t} = -H
-```
-
-### Hamilton–Jacobi equation
-- id: hj.eq
-- kind: consequence
-- tag: ← the above
-- rests on: hj.der
-
-one first-order partial differential equation for one function S(q, t) instead of 2dn equations of motion.
-
-```math
-\frac{\partial S}{\partial t} + H\Big(q, \frac{\partial S}{\partial q}, t\Big) = 0
-```
-
-### Conserved energy
-- id: hj.energy
-- kind: consequence
-- tag: ← H does not depend on t
-- graph label: Hamilton–Jacobi with conserved energy
-- rests on: hj.eq
-
-S = W(q) − Et with H(q, ∂W/∂q) = E.
-
 ### Free particle
 - id: hj.free
 - kind: consequence
-- tag: ← the above, V = 0, one coordinate
+- tag: ← Conserved energy, V = 0, one coordinate
 - graph label: Free particle: S = px − Et
 - rests on: hj.energy
 

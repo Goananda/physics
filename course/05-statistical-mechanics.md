@@ -91,9 +91,9 @@ the macrostate with the largest entropy that the conserved quantities allow. It 
 - id: en.equal
 - kind: postulate
 - tag: postulate
-- rests on: en.equil, hc.liouville
+- rests on: en.equil, hc.liouville, hp.flux
 
-in equilibrium an isolated system is found with equal probability in each of its accessible microstates. A uniform distribution over the states of one energy is not changed by the motion (← Liouville's theorem), and chaos leads to it.
+in equilibrium an isolated system is found with equal probability in each of its accessible microstates. A uniform distribution over the states of one energy is not changed by the motion (← Liouville's theorem), and chaos leads to it. For one coordinate these states are the strip between two level lines of H, and equal areas of it are crossed in equal times (← The flow is fast where the level lines are close): the probability of a piece of the orbit is the fraction of the period spent on it.
 
 ## Temperature and the Boltzmann distribution
 
