@@ -1,0 +1,25 @@
+{
+  "areas": [
+    {"id": "M", "name": "Classical mechanics", "short": "Mechanics", "prefixes": ["sl", "hp", "hc", "lg", "gi", "tv", "hj"]},
+    {"id": "T", "name": "Relativity", "short": "Relativity", "prefixes": ["sr"]},
+    {"id": "S", "name": "Fields and electromagnetism", "short": "Fields, electromagnetism", "prefixes": ["cf", "eg", "ec"]},
+    {"id": "G", "name": "Gravity", "short": "Gravity", "prefixes": ["gg", "ge"]},
+    {"id": "Q", "name": "Quantum mechanics", "short": "Quantum mechanics", "prefixes": ["qp", "qm", "qd", "qc", "sp", "ts", "pl", "ho", "ch"]},
+    {"id": "I", "name": "Statistical physics", "short": "Statistical physics", "prefixes": ["en", "te", "qg"]},
+    {"id": "L", "name": "Quantum fields and particles", "short": "Fields and particles", "prefixes": ["qf", "in", "gt", "sm"]},
+    {"id": "C", "name": "Cosmology", "short": "Cosmology", "prefixes": ["ex", "he", "if"]},
+    {"id": "H", "name": "Quantum gravity", "short": "Quantum gravity", "prefixes": ["gq", "bh", "ip", "hl", "cc"]},
+    {"id": "U", "name": "The quantum universe", "short": "Quantum universe", "prefixes": ["ev", "hs", "wd"]}
+  ],
+  "kinds": [
+    {"id": "post", "name": "postulate", "plural": "Postulates", "what": "assumed; justified only by agreement with experiment"},
+    {"id": "def", "name": "definition", "plural": "Definitions", "what": "introduces a concept or a notation"},
+    {"id": "req", "name": "requirement", "plural": "Requirements", "what": "a condition that any acceptable law must satisfy"},
+    {"id": "exp", "name": "experiment", "plural": "Experiment", "what": "an observed fact that the theory has to reproduce"},
+    {"id": "thm", "name": "consequence", "plural": "Consequences", "what": "follows from the ideas above it"},
+    {"id": "ex", "name": "special case", "plural": "Special cases", "what": "an example or the simplest instance of a general idea"},
+    {"id": "hyp", "name": "hypothesis", "plural": "Hypotheses, open questions", "what": "not established: a hypothesis, an interpretation or an open question"},
+    {"id": "spec", "name": "speculation", "plural": "Speculation", "what": "a bold proposal that goes well beyond what calculation or experiment supports"},
+    {"id": "syn", "name": "summary", "plural": "Summaries", "what": "brings several lines together"}
+  ]
+}
