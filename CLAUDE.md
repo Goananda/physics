@@ -1,8 +1,136 @@
-# For agents
+# Instructions for agents
 
-Read `README.md` first. It describes the sources, the build, the checks and publishing, and it is the instruction for every change in this repository.
+This file is the instruction for every change in this repository. The repository is the source of one page, the course “Physics: the full course”, shown as notes and as a graph of ideas. To change the course, change the files here, build, check and publish. Never edit `build/` or a published page by hand: the next build replaces it.
 
-- Change `course/` for the text and the structure, `page/` for the look and behaviour of the page. Never edit `build/` or the published page by hand.
+`README.md` is for readers of the repository: a short public description of the course and the link to the page. It holds no instructions; keep it that way.
+
+- Change `course/` for the text and the structure, `page/` for the look and behaviour of the page.
 - After a change run `python3 tools/build.py`. Run `python3 tools/test_page.py` as well when the structure or anything in `page/` changed.
-- Do not keep a description of changes: no changelog, no version notes, no mention of earlier versions in any file. A commit message and the text of a pull request are one short line.
-- Publishing replaces the live page. Publish only a build that passed, from committed sources, to the existing artifact described in `README.md`. GitHub Pages is published by the workflow on every push to `main`.
+- Publishing replaces the live page. Publish only a build that passed, from committed sources.
+
+## What is where
+
+| Path | What it holds |
+| --- | --- |
+| `course/` | The text of the course. `00-intro.md`: title, subtitle, introduction. One file per part. `settings.json`: the areas and the kinds of ideas. |
+| `page/` | The page. `page.html`: the template. `style.css`. `viewer.js`: notes, graph, panel, search. `router.js`: addresses, the two views, the theme. |
+| `vendor/katex/` | KaTeX 0.19.1, which typesets the formulas: files of its npm package, unchanged. |
+| `tools/` | `build.py`, `check_formulas.js`, `test_page.py`. |
+| `build/` | What a build writes. Not committed. |
+| `README.md` | The public description of the course. |
+| `CLAUDE.md` | This instruction. |
+| `.github/workflows/pages.yml` | Builds the page on every push to `main` and publishes it on GitHub Pages. |
+
+## The steps of every change
+
+1. Edit `course/` to change the text or the structure, `page/` to change how the page looks or behaves.
+2. Build: `python3 tools/build.py`. It checks the sources and writes `build/index.html` and `build/course.json`. If something is wrong it lists every problem with file and line and writes nothing. It needs Python 3.8 or later and no packages. If Node.js is installed, it also compiles every formula with KaTeX; do not publish a build that printed `NOT CHECKED`.
+3. Test: `python3 tools/test_page.py`. It opens the page in a browser and checks the notes, the graph and the addresses. It needs `pip install playwright` and Chrome or Chromium. Run it after any change of structure and any change in `page/`; for a change of wording the build is enough.
+4. Open `build/index.html` in a browser and read what you changed.
+5. Commit, then publish (see the end of this file).
+
+## Only the present state
+
+The files say what the course and the page are now. Do not keep a description of changes anywhere: no changelog, no version notes, no mention of earlier versions, no comment on what something used to be or why it was changed. Keep a commit message and the text of a pull request to one short line.
+
+## How the course is written
+
+A part is one file. Its name starts with the number of the part, and that number is also in its heading.
+
+````markdown
+# Part III. Quantum mechanics: principles
+
+One paragraph that says what the part covers.
+
+## Title of a section
+
+Optional lead: text that opens the section.
+
+### Name of the idea, as the notes print it
+- id: qp.example
+- kind: consequence
+- tag: ← state vector
+- graph label: A shorter name for the node
+- rests on: qp.state, qm.born
+
+the text of the idea. The first paragraph continues the sentence “Name (tag): …”, so it starts with a small letter.
+
+```math
+\langle A\rangle = \langle\psi|\hat A|\psi\rangle
+```
+
+- A list item.
+- Another one.
+````
+
+The lines `- key: value` follow the heading directly; an empty line separates them from the text.
+
+| Key | Meaning |
+| --- | --- |
+| `id` | Required. Two small letters, a full stop, then letters and digits. It must be unique. The two letters are the prefix of a topic; `course/settings.json` assigns each prefix to an area, which gives the colour. The id is also the address of the idea (`#i-qp-example`, `#g-qp-example`), so do not change the id of an existing idea without need. |
+| `kind` | Required. `postulate`, `definition`, `requirement`, `experiment`: these stand by themselves and count as established. `hypothesis`: a conjecture, an interpretation or an open question. `speculation`: a bold proposal well beyond what calculation or experiment supports. `consequence`, `special case`, `summary`: as firm as the weakest idea they rest on. |
+| `tag` | The note in parentheses after the name: where the idea comes from. Usually the kind (`postulate`), `← X` (follows from X) or `⇔ X` (equivalent to X). `the above` means the idea directly above in the same section; the build checks that the idea rests on it. |
+| `graph label` | The label of the node, when the name is too long for it. Keep labels under about 55 characters. |
+| `rests on` | The ids of the ideas this one uses directly, separated by commas. Each must stand above it in the notes. List what the text really uses. The build drops a link that another one already implies, so the graph shows only direct prerequisites; `id!` keeps a link on the graph even when it is implied. |
+| `also from` | A second, independent route to the idea. It is drawn as a link, but the build does not count it when it decides which links are implied. |
+| `stated` | Rare. `in the lead`: the idea is the lead of its section; it is the first idea there and the section has no other lead. `inside <id>`: the idea is stated inside the text of the idea directly above it and appears on its own only on the graph. Such an idea has neither `tag` nor `graph label`. |
+| `status` | Rare. `established` marks an idea as established although it rests on a hypothesis. |
+
+The text:
+
+- One paragraph is one line, with no line breaks inside and no spaces at its start. An empty line separates blocks.
+- A list is consecutive lines `- item`; a numbered list is `1. item`. Lists do not nest.
+- A table is rows `| a | b |`. The first row is the head; the row `| --- | --- |` follows it. Inside a cell a bar is written `\|`.
+- A displayed formula is TeX between the lines ` ```math ` and ` ``` `, one formula per block. `\qquad` between the parts of a formula marks where a narrow screen may break it.
+- Inside a line: `**bold**`, `[text](https://…)`, and small formulas as plain text with Unicode symbols: `E_n`, `x^2`, `e^(iφ)`, `T_{μν}`. An index is the run of letters and digits after `_` or `^`; use braces for anything longer.
+- To start a paragraph with `- `, `1. ` or `#`, put a backslash before it.
+- A mention of another idea (`← Name`) or of a part (`Part IV`) is plain text. After renaming an idea or renumbering parts, search `course/` for the old words.
+
+`00-intro.md` holds the title (`# …`), the subtitle (one paragraph) and the introduction. The line `{{map of parts}}` is where the page draws the map of parts.
+
+## What the build works out
+
+Do not write these by hand; the build derives them and the page shows them.
+
+- The numbers of parts and sections, and all counts.
+- The links of the graph: only direct prerequisites stay.
+- The status of every idea. A hypothesis or a speculation marks everything built on it: in the notes by the mark beside the statement, on the graph by the outline of the node.
+- The checks: every `rests on` points up, ids are unique, tags with `the above` still point at the right idea, every `Part N` in the text exists, every formula compiles.
+
+## Common changes
+
+- **Change wording or a formula.** Edit the text and build.
+- **Add an idea.** Put a new `###` block where it belongs in the reasoning: below everything it rests on, above everything that will rest on it. Take the prefix of its topic and a new id. Add the id to `rests on` of the ideas that use it.
+- **Remove an idea.** Delete its block. The build lists the ideas that rested on it; decide for each what it rests on now.
+- **Move an idea or a section.** Move the block and build. An order that breaks “only after everything it rests on” is reported.
+- **Rename an idea.** Change the heading, keep the id, and search `course/` for mentions of the old name.
+- **Add a part.** Add a file `NN-name.md`, renumber the files and headings after it, and correct every `Part N` in the texts, the introduction included.
+- **Add an area.** Add it to `course/settings.json` with its prefixes, and give it a colour `--t<id>` in `page/style.css`: once for the light theme and in both dark blocks. The kinds of ideas are fixed by the page, which draws a shape for each; `settings.json` only names and describes them.
+
+## The page
+
+- It stays one self-contained file. Scripts and styles are inside it; only the text fonts come from Google Fonts.
+- It is shown in a sandboxed frame. `alert`, `confirm`, `prompt`, printing and downloads do not work there. Browser storage may be missing: every use of it is inside `try`/`catch`, and the page works without it.
+- An address is a name of letters, digits and hyphens in `location.hash`: `#i-qp-state` (an idea in the notes), `#g-qp-state` (its node), `#s12` (a section), `#p3` (a part), `#g` (the graph). Keep to that form: the frame passes nothing else.
+- `page.html` has placeholders `{{…}}` that `tools/build.py` fills. Add or rename one in both places.
+- After any change here run `tools/test_page.py`.
+
+## Publishing
+
+The page has two published copies, and both are built from the same sources.
+
+**GitHub Pages.** Every push to `main` runs `.github/workflows/pages.yml`: it builds the page and publishes `build/` at https://goananda.github.io/physics/. A build that fails or prints `NOT CHECKED` publishes nothing. Nothing has to be done by hand.
+
+**The Claude artifact.** The owner of this repository also keeps the page as a Claude artifact titled “Physics: the full course”; only a Claude session of the owner can update it. Find it among the owner's artifacts (`list_artifacts`).
+
+Publish `build/index.html` as the file `index.html` of that same artifact, as a new version. Do not create a new artifact. With Claude's artifact tools: read the current version of the artifact (`get_artifact`), then `publish_files` with its `slug`, that version as `base_version`, and the file. Leave the title as it is.
+
+Publish only what was built from committed sources and passed the build and the tests, so that the repository and the published page always agree.
+
+## Writing rules
+
+- English. Short, exact sentences. One idea is one statement with a name.
+- State an idea only after everything it rests on. If something is missing, add it above first.
+- Say how firm an idea is. Use `hypothesis` and `speculation` where they apply; the build then marks everything built on them.
+- A claim that depends on recent results carries a link to its source in the text: `[source](https://arxiv.org/abs/…)`. Check such a claim before stating it.
+- Units and conventions are listed at the end of `00-intro.md`. Follow them.

@@ -11,7 +11,7 @@ Writes  build/course.json   the course as data, exactly what the page shows
 
 The sources are checked first. If anything is wrong, the problems are listed with file and line, and nothing is written.
 Python 3.8 or later is enough; no packages are needed. If Node.js is installed, every formula is also compiled with
-KaTeX and the scripts of the page are checked for syntax. README.md describes the format of the sources.
+KaTeX and the scripts of the page are checked for syntax. CLAUDE.md describes the format of the sources.
 """
 import base64
 import json
