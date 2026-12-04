@@ -4,9 +4,9 @@ The most fundamental theories of physics as one chain of reasoning. Every idea i
 
 Published page: https://claude.ai/artifact/AisNsy9XQiq8xJF7vTzUyB
 
-This repository is the source of that page. To change the course, change the files here, build, check and publish. Never edit the built page or the published page by hand: the next build replaces it.
+On GitHub Pages: https://goananda.github.io/physics/
 
-The repository also holds the textbook that is written from the course. It has its own sources, build, checks and published pages, and its own instruction: `textbook/README.md`.
+This repository is the source of that page. To change the course, change the files here, build, check and publish. Never edit the built page or the published page by hand: the next build replaces it.
 
 ## What is where
 
@@ -17,7 +17,7 @@ The repository also holds the textbook that is written from the course. It has i
 | `vendor/katex/` | KaTeX 0.19.1, which typesets the formulas: files of its npm package, unchanged. |
 | `tools/` | `build.py`, `check_formulas.js`, `test_page.py`. |
 | `build/` | What a build writes. Not committed. |
-| `textbook/` | The textbook written from the course, in Russian: its principles, its chapters with their sources and checks, and its build. |
+| `.github/workflows/pages.yml` | Builds the page on every push to `main` and publishes it on GitHub Pages. |
 
 ## The steps of every change
 
@@ -115,7 +115,11 @@ Do not write these by hand; the build derives them and the page shows them.
 
 ## Publishing
 
-The published page is a Claude artifact that belongs to the owner of this repository; only a Claude session of the owner can update it.
+The page has two published copies, and both are built from the same sources.
+
+**GitHub Pages.** Every push to `main` runs `.github/workflows/pages.yml`: it builds the page and publishes `build/` at https://goananda.github.io/physics/. A build that fails or prints `NOT CHECKED` publishes nothing. Nothing has to be done by hand.
+
+**The Claude artifact.** The published page is a Claude artifact that belongs to the owner of this repository; only a Claude session of the owner can update it.
 
 Publish `build/index.html` as the file `index.html` of that same artifact, as a new version. Do not create a new artifact. With Claude's artifact tools: read the current version of the artifact (`get_artifact`), then `publish_files` with its `slug`, that version as `base_version`, and the file. Leave the title as it is.
 
