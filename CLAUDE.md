@@ -117,15 +117,9 @@ Do not write these by hand; the build derives them and the page shows them.
 
 ## Publishing
 
-The page has two published copies, and both are built from the same sources.
+The page is published on GitHub Pages. Every push to `main` runs `.github/workflows/pages.yml`: it builds the page and publishes `build/` at https://goananda.github.io/physics/. A build that fails or prints `NOT CHECKED` publishes nothing. Nothing has to be done by hand.
 
-**GitHub Pages.** Every push to `main` runs `.github/workflows/pages.yml`: it builds the page and publishes `build/` at https://goananda.github.io/physics/. A build that fails or prints `NOT CHECKED` publishes nothing. Nothing has to be done by hand.
-
-**The Claude artifact.** The owner of this repository also keeps the page as a Claude artifact titled “Physics: the full course”; only a Claude session of the owner can update it. Find it among the owner's artifacts (`list_artifacts`).
-
-Publish `build/index.html` as the file `index.html` of that same artifact, as a new version. Do not create a new artifact. With Claude's artifact tools: read the current version of the artifact (`get_artifact`), then `publish_files` with its `slug`, that version as `base_version`, and the file. Leave the title as it is.
-
-Publish only what was built from committed sources and passed the build and the tests, so that the repository and the published page always agree.
+This works only while the repository's Pages source is “GitHub Actions” (Settings → Pages → Build and deployment → Source). If it is “Deploy from a branch”, GitHub renders `README.md` with Jekyll and publishes that instead of the page.
 
 ## Writing rules
 
