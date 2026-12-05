@@ -51,7 +51,7 @@ a function on the state space that stays constant along every trajectory.
 
 ## Hamiltonian and phase flow
 
-One function on the state space, the Hamiltonian, fixes the whole law. The law moves all states at once, as a flow. This section follows the flow itself, before any other quantity is tracked along it.
+One function on the state space, the Hamiltonian, fixes the whole law. The law is read here in three ways: as a flow of all the states at once, as the choice of a path by its action, and as a moving front of the action. Each reading holds the whole law, with its own form of the conservation of energy and of information.
 
 ### Phase space
 - id: hp.phase
@@ -59,7 +59,7 @@ One function on the state space, the Hamiltonian, fixes the whole law. The law m
 - tag: postulate
 - rests on: sl.state
 
-in mechanics the state is a point (q, p). Here q stands for any coordinates (positions, angles, and so on) and p for their momenta; with d spatial dimensions and n free particles there are d·n of each (constraints reduce the count: a pendulum has one angle).
+in mechanics the state is a point (q, p). Here q stands for any coordinates (positions, angles, and so on) and p for their momenta, one for each coordinate; with n particles in d spatial dimensions there are d·n of each.
 
 ```math
 \dim(\text{phase space}) = 2\,d\,n
@@ -71,7 +71,7 @@ in mechanics the state is a point (q, p). Here q stands for any coordinates (pos
 - tag: postulate
 - rests on: hp.phase
 
-a function on phase space, H(q, p). It is the energy of the system. It does not depend on the time: the law is the same at all times. A Hamiltonian that changes with time describes only a part of a system, driven by the rest, whose state is left out.
+a function on phase space, H(q, p). It is the energy of the system. It does not depend on the time: the law is the same at all times.
 
 ### Law of motion
 - id: hc.eqs
@@ -97,7 +97,7 @@ The equations are of first order: the state now fixes its own rate of change.
 the law moves all states at once. At every point of phase space it fixes a velocity, and every state follows the velocity at the point where it is. So phase space flows like a liquid, and a region of states is carried along and changes its shape. The flow over a time t takes each state to the state it becomes.
 
 - H is smooth and does not depend on the time, so the velocity field is smooth and steady. Then exactly one trajectory passes through every state: the state has one future and one past, and the trajectories are fixed curves that never cross or merge. Run backwards, the flow is the flow of −H.
-- This much is true of any smooth flow, and it is not yet conservation of information. A smooth flow can still draw all states ever closer together, as friction does, until nothing can tell them apart. What forbids this is the special form of this velocity field (see Conservation of information below).
+- This much is true of any smooth steady flow, and it is not yet conservation of information: such a flow can still draw the states ever closer together. What forbids this is the special form of this velocity field (see Conservation of information below).
 
 ### The flow goes along the level lines of H
 - id: hp.lines
@@ -114,12 +114,12 @@ for one coordinate, draw q to the right and p upward, and picture H(q, p) as a l
 - The flow neither climbs nor descends: at every point it goes along the level line of H, the contour line of the landscape.
 - Downhill is always on its right. So it goes clockwise around a minimum of H and anticlockwise around a maximum.
 - The steeper the slope, the faster the flow. Where the landscape is level, the state is at rest: an equilibrium. Around a minimum or a maximum the neighbouring states circle; past a saddle they come and go.
-- With several coordinates the same holds in every plane (qᵢ, pᵢ), for H as a function of that pair alone. The landscape of one plane then changes as the other coordinates move: a part of a system sees a landscape that changes with time, though the law of the whole does not.
+- With several coordinates the same holds in every plane (qᵢ, pᵢ), for H as a function of that pair alone.
 
 ### Conservation of energy
 - id: hp.energy
 - kind: consequence
-- tag: ← the above
+- tag: ← the above: the velocity is perpendicular to the gradient
 - rests on: hp.lines, sl.conserved
 
 motion along the level lines does not change H.
@@ -128,9 +128,9 @@ motion along the level lines does not change H.
 \frac{dH}{dt} = \sum_i\Big(\frac{\partial H}{\partial q_i}\,\dot q_i + \frac{\partial H}{\partial p_i}\,\dot p_i\Big) = \sum_i\Big(\frac{\partial H}{\partial q_i}\frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i}\frac{\partial H}{\partial q_i}\Big) = 0
 ```
 
-The energy is a conserved quantity, and the state stays for ever on one level surface H = E. With one coordinate this surface is a level line, and the trajectory is known without solving the equations.
+The energy is a conserved quantity, and the state stays for ever on one level surface H = E. With one coordinate this surface is a level line.
 
-- The energy is conserved because the law is the same at all times. If H changed with time, the same calculation would leave dH/dt = ∂H/∂t.
+- The energy is conserved because the law is the same at all times: the calculation uses that H does not contain the time.
 
 ### Conservation of information
 - id: hc.liouville
@@ -145,17 +145,7 @@ the flow through phase space neither compresses nor expands volume (Liouville's 
 \sum_i\left(\frac{\partial \dot q_i}{\partial q_i} + \frac{\partial \dot p_i}{\partial p_i}\right) = \sum_i\left(\frac{\partial^2 H}{\partial q_i\,\partial p_i} - \frac{\partial^2 H}{\partial p_i\,\partial q_i}\right) = 0
 ```
 
-- So the flow has no attractors: no region of states is drawn into a point or onto one orbit. Friction, which brings many states to the same rest, is not a law of this kind; it describes a system whose surroundings are left out of the state.
-
-### Recurrence
-- id: hp.recur
-- kind: consequence
-- tag: ← Liouville's theorem; the motion is confined to a finite volume
-- rests on: hc.liouville, hp.energy
-
-almost every state returns as close as one likes to where it started, and does so again and again (Poincaré's recurrence theorem). Follow a small region of states at equal intervals of time. Its images all have its volume, so in a finite volume they cannot all be separate. Two of them overlap, and, running the flow backwards, the region itself overlaps one of its later images.
-
-- The time of return grows steeply with the number of particles. For a macroscopic body it is far longer than the age of the universe, so the return is never seen.
+- So the flow has no attractors: no region of states is drawn into a point or onto one orbit.
 
 ### The flow is fast where the level lines are close
 - id: hp.flux
@@ -169,7 +159,7 @@ the level lines H = E and H = E + dE bound a strip, and the states between them 
 \text{speed}\times\text{width} = |\nabla H|\cdot\frac{dE}{|\nabla H|} = dE
 ```
 
-The same area of the phase plane, dE per unit time, crosses every section of the strip. The states flow like an incompressible liquid in a channel: fast through the narrows, slowly through the wide places, and nowhere do they pile up or thin out. H is the stream function of this flow.
+The same area of the phase plane, dE per unit time, crosses every section of the strip. The states flow like an incompressible liquid in a channel: fast through the narrows, slowly through the wide places, and nowhere do they pile up or thin out. H is the stream function of this flow: the area that crosses any line between two states, per unit time, is the difference of H between them.
 
 - The scales chosen for q and p cancel in the product: an area of the phase plane has the units of action, and action per unit time is energy.
 - Conversely, a flow that keeps to the level lines of a function and conserves area is the flow of that function, or of a function of it, taken as H. With one coordinate, conservation of energy and conservation of information together fix the form of the law.
@@ -186,9 +176,18 @@ a closed level line H = E is an orbit, and it encloses the area A(E). The strip 
 T(E) = \frac{dA}{dE}, \qquad A(E) = \oint p\,dq
 ```
 
-- For a harmonic oscillator of frequency ω the level lines are ellipses of area A = 2πE/ω, so the period 2π/ω is the same at every energy (see Small oscillations).
-- On a level line through a saddle of H, such as that of a pendulum which just reaches the top, the period is infinite: near the saddle the slope vanishes, the strip widens, and the flow almost stops.
+- On a level line through a saddle of H the period is infinite: near the saddle the slope vanishes, the strip widens, and the flow almost stops.
 - If the period depends on the energy, neighbouring orbits turn at different rates, and a patch of states is drawn out into an ever thinner spiral of the same area.
+
+### Recurrence
+- id: hp.recur
+- kind: consequence
+- tag: ← Liouville's theorem
+- rests on: hc.liouville, hp.energy
+
+if the motion is confined to a finite volume of phase space, almost every state returns as close as one likes to where it started, and does so again and again, even if its orbit never closes (Poincaré's recurrence theorem). Follow a small region of states at equal intervals of time. Its images all have its volume, so in a finite volume they cannot all be separate. Two of them overlap, and, running the flow backwards, the region itself overlaps one of its later images. In an infinite volume the images can all be separate, and a state need not return.
+
+- The time of return grows steeply with the number of particles. For a macroscopic body it is far longer than the age of the universe, so the return is never seen.
 
 ### Action in phase space
 - id: hp.action
@@ -215,7 +214,7 @@ With q fixed at the endpoints the first term vanishes, and the action is station
 - kind: consequence
 - tag: ← the above, for one coordinate
 - graph label: Stationary action as a picture: δA = δH dt
-- rests on: hp.action, hp.flux, hp.period
+- rests on: hp.action, hp.energy, hp.flux, hp.period
 
 shift a short piece of a path, the piece passed in a time dt. The first term of the action, ∫ p dq, changes by the area δA between the shifted piece and the original one, because the two pieces together make a closed loop. The second term changes by δH dt, where δH is how much higher in H the shifted piece runs. Both are positive for a shift to the left of the motion, which is uphill. The action is stationary when the two balance for every shift:
 
@@ -223,7 +222,7 @@ shift a short piece of a path, the piece passed in a time dt. The first term of 
 \delta S = \delta A - \delta H\,dt = 0
 ```
 
-- A shift along the path sweeps no area, so H cannot change along the path: the path keeps to a level line.
+- A shift along the path sweeps no area, so H cannot change along the path: the path keeps to a level line (← Conservation of energy).
 - A shift across the path by a width w sweeps the area speed × w × dt and raises H by |∇H| w. So the speed is the slope, and speed × width = dE again (← The flow is fast where the level lines are close).
 - Shift a whole closed orbit to the next level, E + dE. The area inside grows by dA, and H is higher by dE for the whole period T. The balance dA = T dE is the period again (← Period of a closed orbit).
 
@@ -265,7 +264,7 @@ dS = \sum_i p_i\,dq_i - H\,dt: \qquad \frac{\partial S}{\partial q_i} = p_i, \qq
 ```
 
 - The energy stands to the time as the momentum stands to the coordinate. The pair returns as the 4-momentum in relativity and as the phase of a wave in quantum mechanics.
-- Moving the starting point instead gives the opposite signs: ∂S/∂q₀ᵢ = −p₀ᵢ and ∂S/∂t₀ = H₀.
+- Moving the starting point instead gives the opposite signs: ∂S/∂q₀ᵢ = −p₀ᵢ and ∂S/∂t₀ = H₀. So the action between two points holds the whole motion between them: its derivatives at the two ends are the two momenta.
 
 ### Hamilton–Jacobi equation
 - id: hj.eq
@@ -281,12 +280,50 @@ one first-order partial differential equation for one function S(q, t) instead o
 
 - One solution describes a whole family of motions: at every point it gives the momentum p = ∂S/∂q of the trajectory that passes there.
 
+### The fronts move at E/p
+- id: hj.fronts
+- kind: consequence
+- tag: ← Its derivatives: follow a surface S = const
+- rests on: hj.der, hc.eqs
+
+the surfaces S = const in the space of coordinates are the fronts of the action. The momentum says how closely they are packed, and the energy how fast they pass a fixed point. A point that keeps to one front moves so that
+
+```math
+\sum_i p_i\,dq_i = H\,dt, \qquad \text{with one coordinate:}\quad u = \frac{E}{p}
+```
+
+- The state moves with q̇ = ∂H/∂p, which is a different velocity. It does not ride on a front: it crosses the fronts at the rate Σ pᵢq̇ᵢ − H, which vanishes only if H is proportional to the momentum, as it is for light.
+- A constant added to H changes the speed of the fronts and not the motion. In quantum mechanics they are the fronts of a wave: E/p is its phase velocity and ∂E/∂p its group velocity (see Dispersion).
+
+### Trajectories are the rays of the fronts
+- id: hj.rays
+- kind: consequence
+- tag: ⇔ the law; ← the Hamilton–Jacobi equation, differentiated with respect to α_k and to qᵢ
+- rests on: hj.eq, hj.fronts, hc.eqs, hp.loop
+
+the Hamilton–Jacobi equation speaks of fronts, not of trajectories. They return as the places where neighbouring solutions keep in step. Let the solutions S(q, t; α) differ in constants α_k, one for each coordinate. Neighbours are in step where ∂S/∂α_k has a given value, and a moving point keeps this value if
+
+```math
+\frac{d}{dt}\,\frac{\partial S}{\partial\alpha_k} = \sum_j \frac{\partial p_j}{\partial\alpha_k}\Big(\dot q_j - \frac{\partial H}{\partial p_j}\Big) = 0 \quad\Longrightarrow\quad \dot q_j = \frac{\partial H}{\partial p_j}
+```
+
+Its momentum is that of the family where it stands, p = ∂S/∂q, and changes as it moves:
+
+```math
+\dot p_i = \frac{\partial p_i}{\partial t} + \sum_j \dot q_j\,\frac{\partial p_i}{\partial q_j} = -\frac{\partial H}{\partial q_i}
+```
+
+These are Hamilton's equations: the trajectories are to the fronts what rays are to a wave.
+
+- One solution with as many constants as coordinates thus gives every motion without integrating the equations of motion (Jacobi's theorem).
+- The last step uses ∂p_j/∂qᵢ = ∂pᵢ/∂q_j: the momenta of a family are a gradient, with ∮ Σ pᵢdqᵢ = 0 around every loop of its states. The flow keeps them so (← The flow conserves ∮ p dq).
+
 ### Conserved energy
 - id: hj.energy
 - kind: consequence
 - tag: ← Conservation of energy
 - graph label: Hamilton–Jacobi with conserved energy
-- rests on: hj.eq, hp.energy, hp.period
+- rests on: hj.eq, hj.rays, hp.energy, hp.period
 
 the energy E is constant along the path, and the action splits into a part that depends on the path in space and a part that depends on the time. W is the action without its time part, a function of the endpoint and of the energy.
 
@@ -299,7 +336,26 @@ dW = \sum_i p_i\,dq_i + (t - t_0)\,dE: \qquad \frac{\partial W}{\partial E} = t 
 ```
 
 - Time is the derivative of the action with respect to the energy, as the energy is minus its derivative with respect to the time.
-- In one turn of a closed orbit W grows by ∮ p dq = A(E) and the time by the period: T = dA/dE, the period of a closed orbit again, now from the action.
+- ∂W/∂E = t − t₀ keeps ∂S/∂E constant along the motion: the state is where the fronts of neighbouring energies keep in step (← Trajectories are the rays of the fronts).
+- In one turn of a closed orbit W grows by ∮ p dq = A(E) and the time by the period: T = dA/dE, the period of a closed orbit again, now from the fronts.
+- Among the paths of one energy from q₀ to q, taken in whatever time, the actual one makes W stationary (Maupertuis' principle; for light, Fermat's).
+
+### One law, three readings
+- id: hp.three
+- kind: summary
+- tag: ← all of the above
+- rests on: hp.lines, hp.energy, hc.liouville, hp.period, hp.action, hp.balance, hp.loop, hj.eq, hj.rays, hj.energy
+
+any of the three columns can be taken as the postulate: each holds the whole law.
+
+|  | A flow of states | The action of a path | Fronts of the action |
+| --- | --- | --- | --- |
+| The law | the velocity is ∇H turned a quarter turn | δS = 0: the area swept is δH dt | ∂S/∂t + H(q, ∂S/∂q) = 0; the trajectories are its rays |
+| Energy | the velocity is perpendicular to ∇H | a shift along the path sweeps no area | the time splits off: S = W − E(t − t₀) |
+| Information | the velocity has no divergence | ∮ p dq around a loop of states is kept | the momenta of a family stay a gradient |
+| Period T = dA/dE | the strip of area dA is crossed at the rate dE | the orbit shifted one level up: dA = T dE | W grows by A(E) in a turn; ∂W/∂E is the time |
+
+Each returns in quantum mechanics: as the unitary evolution of the state, as the phase carried by a path, and as the fronts of a wave.
 
 ## Hamiltonian mechanics: consequences
 
