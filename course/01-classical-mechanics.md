@@ -207,7 +207,11 @@ Change the path a little, q and p independently:
 \delta S = \Big[\sum_i p_i\,\delta q_i\Big]_{t_0}^{t_1} + \int_{t_0}^{t_1} \sum_i\Big[\delta p_i\Big(\dot q_i - \frac{\partial H}{\partial p_i}\Big) - \delta q_i\Big(\dot p_i + \frac{\partial H}{\partial q_i}\Big)\Big]\,dt
 ```
 
-With q fixed at the endpoints the first term vanishes, and the action is stationary, δS = 0, exactly on the paths that obey Hamilton's equations: the lines of the flow.
+With q fixed at the endpoints the first term vanishes. In between, δq_i and δp_i are arbitrary, so the integral vanishes for every change only if both brackets vanish at every moment. The action is stationary exactly on the paths that obey Hamilton's equations, the lines of the flow:
+
+```math
+\delta S = 0 \quad\Longleftrightarrow\quad \dot q_i = \frac{\partial H}{\partial p_i}, \qquad \dot p_i = -\frac{\partial H}{\partial q_i}
+```
 
 ### Stationary action as a picture
 - id: hp.balance
