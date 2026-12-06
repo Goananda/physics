@@ -68,7 +68,7 @@ the law moves the occupied region of phase space without changing its volume, an
 - id: en.second
 - kind: consequence
 - tag: ← the above + chaos + limited resolution
-- rests on: en.exact, sl.chaos, qc.S, qc.decoh
+- rests on: en.exact, sl.chaos, qc.S, qc.decoh, tv.rev
 
 the occupied region keeps its volume, but chaos stretches it into thin filaments that reach everywhere in the allowed part of phase space. An observer who tracks only macroscopic quantities cannot follow the filaments and has to count all the microstates compatible with what he sees. This coarse-grained entropy grows. In quantum terms, a subsystem becomes entangled with the rest, and its own density matrix becomes more mixed (← Entanglement entropy; Decoherence). Information is not destroyed: it moves into correlations too fine to follow.
 
@@ -77,7 +77,7 @@ the occupied region keeps its volume, but chaos stretches it into thin filaments
 ```
 
 - The law is statistical. A fluctuation that lowers the entropy by ΔS has a probability of order e^(−ΔS): negligible for a macroscopic body, whose entropy is of order 10²³.
-- The laws of motion do not distinguish the past from the future. The direction of time comes from the initial condition: the universe began in a state of very low entropy (Part VIII).
+- The laws of motion do not distinguish the past from the future (← Reversal of motion). The direction of time comes from the initial condition: the universe began in a state of very low entropy (Part VIII).
 
 ### Equilibrium
 - id: en.equil
