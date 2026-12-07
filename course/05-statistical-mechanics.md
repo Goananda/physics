@@ -85,15 +85,15 @@ the occupied region keeps its volume, but chaos stretches it into thin filaments
 - tag: definition; ← the second law
 - rests on: en.second, sl.conserved
 
-the macrostate with the largest entropy that the conserved quantities allow. It contains almost all the microstates, so the system reaches it and stays there, apart from small fluctuations. Of the initial conditions only the conserved quantities remain visible (← Conserved quantity: the part of the future that chaos cannot take away).
+the macrostate with the largest entropy that the conserved quantities allow. It contains almost all the microstates, so the system reaches it and stays there, apart from small fluctuations. Of the initial conditions only the conserved quantities remain visible (← Chaos: conserved quantities are the part of the future that it cannot take).
 
 ### Equal probabilities
 - id: en.equal
 - kind: postulate
 - tag: postulate
-- rests on: en.equil, hc.liouville, hp.flux
+- rests on: en.equil, hc.liouville
 
-in equilibrium an isolated system is found with equal probability in each of its accessible microstates. A uniform distribution over the states of one energy is not changed by the motion (← Liouville's theorem), and chaos leads to it. For one coordinate these states are the strip between two level lines of H, and equal areas of it are crossed in equal times (← The flow is fast where the level lines are close): the probability of a piece of the orbit is the fraction of the period spent on it.
+in equilibrium an isolated system is found with equal probability in each of its accessible microstates. A uniform distribution over the states of one energy is not changed by the motion (← Liouville's theorem), and chaos leads to it. For one coordinate these states are the strip between two level lines of H. The motion carries the strip along itself and keeps its areas, so equal areas of it are crossed in equal times: the probability of a piece of the orbit is the fraction of the period spent on it.
 
 ## Temperature and the Boltzmann distribution
 
