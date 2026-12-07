@@ -1,6 +1,6 @@
-# Part V. Statistical mechanics
+# Part III. Statistical mechanics
 
-Entropy as missing information, temperature, the Boltzmann distribution, quantum gases and radiation.
+Entropy as missing information, the second law, temperature and the Boltzmann distribution.
 
 ## Entropy and information
 
@@ -27,9 +27,9 @@ incomplete knowledge is a probability pᵢ for each microstate i. In the classic
 - id: en.S
 - kind: definition
 - tag: definition
-- rests on: en.prob, qc.S
+- rests on: en.prob, qc.S, pl.count
 
-the same expression as the entanglement entropy. For W equally likely microstates S = ln W. Entropy is the missing information: S/ln 2 is the number of yes-or-no questions needed to find the microstate. For independent systems W multiplies, so S adds.
+the same expression as the entanglement entropy. For W equally likely microstates S = ln W, and W is a definite number: one state for every 2πħ of phase-space area of each coordinate (← Counting states). Entropy is the missing information: S/ln 2 is the number of yes-or-no questions needed to find the microstate. For independent systems W multiplies, so S adds.
 
 ```math
 S = -\sum_i p_i \ln p_i = -\mathrm{Tr}\,\rho\ln\rho, \qquad p_i = \frac{1}{W}: \quad S = \ln W
@@ -43,18 +43,6 @@ S = -\sum_i p_i \ln p_i = -\mathrm{Tr}\,\rho\ln\rho, \qquad p_i = \frac{1}{W}: \
 - rests on: en.S
 
 S is a pure number, and temperature is measured in units of energy. The conventional entropy is k_B S and the conventional temperature is T/k_B, where k_B = 1.38 × 10⁻²³ J/K only converts kelvins to joules.
-
-### Counting microstates
-- id: en.count
-- kind: consequence
-- tag: ← Counting states; identical particles
-- rests on: en.S, pl.count, qp.ident
-
-quantum mechanics makes W finite and definite: one state per 2πħ of phase-space area for each coordinate. For N identical particles, states that differ only by a permutation are one state, so the count is divided by N!.
-
-```math
-W = \frac{1}{N!}\,\frac{\text{phase-space volume}}{(2\pi\hbar)^{3N}}
-```
 
 ### Exact evolution conserves entropy
 - id: en.exact
@@ -77,7 +65,7 @@ the occupied region keeps its volume, but chaos stretches it into thin filaments
 ```
 
 - The law is statistical. A fluctuation that lowers the entropy by ΔS has a probability of order e^(−ΔS): negligible for a macroscopic body, whose entropy is of order 10²³.
-- The laws of motion do not distinguish the past from the future (← Reversal of motion). The direction of time comes from the initial condition: the universe began in a state of very low entropy (Part VIII).
+- The laws of motion do not distinguish the past from the future (← Reversal of motion). The growth has a direction because the initial state had low entropy.
 
 ### Equilibrium
 - id: en.equil
@@ -151,7 +139,7 @@ all thermodynamic quantities follow from Z as a function of β = 1/T. F is the f
 - tag: ← Boltzmann distribution in the basis of energy eigenstates
 - rests on: te.boltz, qc.mixed, qd.U
 
-the density matrix is e^(−H/T)/Z. It is the evolution operator e^(−iHt/ħ) taken at the imaginary time t = −iħ/T: a thermal state is periodic in imaginary time with the period ħ/T. This link returns in the temperature of a black hole (Part IX).
+the density matrix is e^(−H/T)/Z. It is the evolution operator e^(−iHt/ħ) taken at the imaginary time t = −iħ/T: a thermal state is periodic in imaginary time with the period ħ/T.
 
 ```math
 \rho = \frac{e^{-H/T}}{Z}, \qquad Z = \mathrm{Tr}\,e^{-H/T}
@@ -169,50 +157,6 @@ the energy changes in two ways. Heat changes the probabilities at fixed levels a
 dE = T\,dS - P\,dV + \mu\,dN
 ```
 
-### Equipartition and its failure
-- id: te.equi
-- kind: consequence
-- tag: ← Boltzmann distribution, classical, H quadratic
-- rests on: te.Z, ho.levels
-
-every quadratic term in H has the average energy T/2. An ideal gas of N atoms has E = (3/2)NT and PV = NT. For a quantum oscillator this holds only when T ≫ ħω. When T ≪ ħω the oscillator stays in its ground state and takes no part in the heat: it is frozen.
-
-```math
-\langle E\rangle_{\text{osc}} = \frac{\hbar\omega}{2} + \frac{\hbar\omega}{e^{\hbar\omega/T} - 1} \;\longrightarrow\; \begin{cases} T, & T \gg \hbar\omega \\ \hbar\omega/2, & T \ll \hbar\omega \end{cases}
-```
-
-### Erasing information costs energy
-- id: te.landauer
-- kind: consequence
-- tag: ← the second law; Landauer's principle
-- rests on: en.second, te.T, sl.info!
-
-to erase one bit, the two possible states of a memory must be merged into one. The exact law cannot merge states, so the entropy ln 2 has to go to the environment, as heat of at least T ln 2. Information is physical: a demon that sorts fast and slow molecules gains nothing, because his record of them has to be erased.
-
-```math
-Q \ge T\ln 2 \quad \text{per erased bit}
-```
-
-### Order and symmetry breaking
-- id: te.order
-- kind: consequence
-- tag: ← F = E − TS
-- rests on: te.Z, cf.ssb
-
-equilibrium at a fixed temperature minimizes F. At high T entropy wins, and the state is disordered and symmetric. At low T energy wins, and the system can settle in one of several ordered states, as a magnet chooses a direction (← Spontaneous symmetry breaking). The change between the two is a phase transition.
-
-## Quantum gases and radiation
-
-For identical particles the states to count are occupation numbers, and the count is different for bosons and fermions. Applied to the electromagnetic field, it gives the spectrum of thermal radiation.
-
-### Occupation numbers
-- id: qg.occ
-- kind: consequence
-- tag: ← identical particles; Many oscillators
-- rests on: qp.ident, ho.many
-
-a state of a gas of identical particles is the list of the numbers n_k of particles in each one-particle state k. For bosons n_k = 0, 1, 2, …; for fermions n_k = 0 or 1.
-
 ### Exchange of particles
 - id: qg.mu
 - kind: consequence
@@ -221,62 +165,17 @@ a state of a gas of identical particles is the list of the numbers n_k of partic
 
 a state with N particles and energy E has a probability proportional to e^(−(E − μN)/T).
 
-### Bose–Einstein and Fermi–Dirac distributions
-- id: qg.dist
+### Oscillator at a temperature
+- id: te.equi
 - kind: consequence
-- tag: ← the above, applied to one state with energy ε
-- rests on: qg.occ, qg.mu
+- tag: ← Partition function for the levels ħω(n + ½)
+- rests on: te.Z, ho.levels
 
-the average occupation. The upper sign is for bosons, the lower for fermions.
+the sum over the levels is a geometric series. It gives the average number of quanta and the average energy.
 
 ```math
-\langle n\rangle = \frac{1}{e^{(\varepsilon - \mu)/T} \mp 1}
+Z = \frac{e^{-\hbar\omega/2T}}{1 - e^{-\hbar\omega/T}}, \qquad \langle n\rangle = \frac{1}{e^{\hbar\omega/T} - 1}, \qquad \langle E\rangle = \hbar\omega\,\Big(\langle n\rangle + \frac12\Big) \;\longrightarrow\; \begin{cases} T, & T \gg \hbar\omega \\ \hbar\omega/2, & T \ll \hbar\omega \end{cases}
 ```
 
-- When ⟨n⟩ ≪ 1 both become the Boltzmann factor e^(−(ε − μ)/T): a classical gas. This holds when the thermal wavelength 2πħ/√(2πmT) is small compared with the distance between particles.
-- Fermions at T → 0 fill all states up to the Fermi energy, one per state. Such a gas has pressure even at zero temperature; it holds up white dwarfs and neutron stars against gravity.
-- Bosons can gather in one state in any number: laser light, and condensation at low temperature.
-
-### Thermal radiation
-- id: qg.planck
-- kind: consequence
-- tag: ← Bose–Einstein distribution for photons; Counting states
-- rests on: qg.dist, pl.count, ho.many
-
-photons are freely created and absorbed, so μ = 0. A volume V has V d³k/(2π)³ modes for each of the two polarizations, with ε = ħω = ħc|k|. The energy per unit volume and unit frequency is the Planck spectrum; its maximum is at ħω ≈ 2.8 T.
-
-```math
-u(\omega)\,d\omega = \frac{\hbar\,\omega^3}{\pi^2c^3}\,\frac{d\omega}{e^{\hbar\omega/T} - 1}
-```
-
-### Totals for radiation
-- id: qg.totals
-- kind: consequence
-- tag: ← integrating the Planck spectrum
-- rests on: qg.planck
-
-the energy density u, the pressure P, the entropy density s and the number density n of photons depend only on the temperature. A black surface emits the energy flux uc/4.
-
-```math
-u = \frac{\pi^2}{15}\,\frac{T^4}{(\hbar c)^3}, \qquad P = \frac{u}{3}, \qquad s = \frac{4u}{3T}, \qquad n = \frac{2\,\zeta(3)}{\pi^2}\,\frac{T^3}{(\hbar c)^3} \approx 0.24\,\frac{T^3}{(\hbar c)^3}
-```
-
-### Why ħ had to appear
-- id: qg.hbar
-- kind: consequence
-- tag: ← equipartition and its failure
-- rests on: qg.planck, te.equi
-
-classically every mode would have the energy T, and the infinitely many modes of the field would hold an infinite energy. Quantization freezes the modes with ħω ≫ T. Planck's constant entered physics through this formula.
-
-### Any relativistic gas
-- id: qg.rel
-- kind: consequence
-- tag: ← the same counting for particles with T ≫ mc²
-- rests on: qg.totals, sr.p4
-
-each bosonic state has half the energy density of photons, which have two polarizations, and each fermionic state has 7/8 of that. With g = (number of boson states) + 7/8 (number of fermion states):
-
-```math
-u = g\,\frac{\pi^2}{30}\,\frac{T^4}{(\hbar c)^3}
-```
+- When T ≫ ħω the oscillator holds the energy T, as in classical mechanics, where every quadratic term of H has the average energy T/2.
+- When T ≪ ħω it stays in its ground state and takes no part in the heat: it is frozen.

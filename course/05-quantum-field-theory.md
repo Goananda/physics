@@ -1,16 +1,45 @@
-# Part VI. Quantum field theory
+# Part V. Quantum field theory
 
-Particles as quanta of fields, interactions and renormalization, gauge theories, the Standard Model.
+Particles as quanta of fields, causality and spin, interactions and renormalization, gauge theories, the Standard Model.
 
 ## Quantum fields and particles
 
-Quantum mechanics, special relativity and locality fit together in one known way: the basic objects are quantum fields, and particles are their quanta. From here on ħ = c = 1, so energy, momentum, mass, inverse length and inverse time are all measured in one unit, the GeV; 1 GeV⁻¹ ≈ 0.2 × 10⁻¹⁵ m.
+Quantum mechanics, special relativity and locality fit together in one known way: the basic objects are quantum fields, and particles are their quanta.
+
+### De Broglie relation
+- id: qd.broglie
+- kind: consequence
+- tag: ← 4-momentum + the phases of the states of definite energy and momentum
+- graph label: De Broglie relation: the phase is invariant
+- rests on: qd.sol, pl.pstates, sr.p4, sr.simul, gi.ten
+
+a state of definite energy and momentum is a plane wave (← General solution; Momentum eigenstates). Between two events separated by a in space and by t in time its phase differs by (p·a − Et)/ħ = k·a − ωt. Since (E/c, p) is a 4-vector, as (ct, a) is, this is a product of two 4-vectors, and all observers agree on it: E = ħω and p = ħk are the time part and the space part of one relation.
+
+```math
+\frac{\vec p\cdot\vec a - E\,t}{\hbar} = \frac{p_\mu a^\mu}{\hbar} = k_\mu a^\mu, \qquad p^\mu = \hbar\,k^\mu, \qquad k^\mu = \Big(\frac{\omega}{c},\ \vec k\Big)
+```
+
+A particle at rest has p = 0, and its phase is that of a clock: −mc²t₀/ħ. For an observer who sees it move with velocity v, t₀ = γ(t − v·a/c²) (← Lorentz transformation), so the clock becomes a wave with k = γmv/ħ. A moving particle has a wavelength, 2πħ/p, because simultaneity is relative.
+
+```math
+-\frac{mc^2}{\hbar}\,t_0 = -\frac{mc^2}{\hbar}\,\gamma\Big(t - \frac{\vec v\cdot\vec a}{c^2}\Big) = \frac{\vec p\cdot\vec a - E\,t}{\hbar}, \qquad \vec p = \gamma m\vec v, \quad E = \gamma mc^2
+```
+
+For slow particles the rest energy mc² is a constant in H and changes only the overall phase (← General solution). What it leaves behind is the phase that a boost gives to a state, proportional to the mass (← Ten symmetries, ten conserved quantities: the mass in the bracket of a boost with a shift).
+
+### Natural units
+- id: qf.units
+- kind: definition
+- tag: convention
+- rests on: qd.broglie
+
+in this part ħ = c = 1. Then energy is frequency, momentum is wave number and time is length (← De Broglie relation), so energy, momentum, mass, inverse length and inverse time are all measured in one unit, the GeV; 1 GeV⁻¹ ≈ 0.2 × 10⁻¹⁵ m.
 
 ### Why one relativistic particle is not enough
 - id: qf.why
 - kind: consequence
 - tag: ← mass is rest energy + Heisenberg uncertainty
-- rests on: sr.pE, pl.heis
+- rests on: sr.pE, pl.heis, qf.units
 
 confining a particle of mass m within less than 1/m, its Compton wavelength, gives it momenta above m: energy enough to create new particles. The number of particles is not fixed, so the state space must hold any number of them.
 
@@ -41,11 +70,23 @@ every plane wave is an oscillator with its own ladder operators, [a_k, a†_k′
 ### Particles
 - id: qf.particles
 - kind: consequence
-- tag: ← Many oscillators
+- tag: ← Quanta + De Broglie relation
 - graph label: Particles as quanta
-- rests on: qf.free, ho.many, sr.p4
+- rests on: qf.free, ho.quanta, qd.broglie, ec.dof
 
-the state a†_k|0⟩ has the momentum k and the energy √(k² + m²): it is one particle of mass m. States with n quanta are n identical bosons, since the a† commute. All particles of one kind are exactly identical because they are excitations of one field. The coefficient of the quadratic term of ℒ is the mass.
+a state of the field is a list of numbers: how many quanta each mode holds (← Quanta). The state a†_k|0⟩ has the momentum k and the energy √(k² + m²): it is one particle of mass m. The coefficient of the quadratic term of ℒ is the mass. The same holds for the electromagnetic field: its quanta are photons, massless and with two polarizations (← Two degrees of freedom of light).
+
+### Identical particles
+- id: qp.ident
+- kind: consequence
+- tag: ← Particles: the operators a† commute
+- rests on: qf.particles, pl.many
+
+all particles of one kind are exactly identical, because they are quanta of one field: a state says how many of them each mode holds, and not which is which. So the wave function of several of them does not change when two are swapped. Such particles are called bosons.
+
+```math
+a^{\dagger}_{\vec k}\,a^{\dagger}_{\vec k'}\,|0\rangle = a^{\dagger}_{\vec k'}\,a^{\dagger}_{\vec k}\,|0\rangle \quad\Longrightarrow\quad \psi(\dots, \vec k_i, \dots, \vec k_j, \dots) = \psi(\dots, \vec k_j, \dots, \vec k_i, \dots)
+```
 
 ### Vacuum
 - id: qf.vacuum
@@ -53,7 +94,11 @@ the state a†_k|0⟩ has the momentum k and the energy √(k² + m²): it is on
 - tag: ← the ground state of every oscillator
 - rests on: qf.free, ho.ground, qc.ent
 
-the state without particles is not empty. Every mode has its zero-point motion, and the field values at neighbouring points are entangled. The constant in H, the sum of all ½ω_k, is infinite. Only differences of energy matter here, and it is dropped. Gravity responds to energy itself, and there this constant becomes an unsolved problem (Part IX, Vacuum energy).
+the state without particles is not empty. Every mode has its zero-point motion, and the field values at neighbouring points are entangled. The constant in H, the sum of all ½ω_k, is infinite. Only differences of energy matter here, and it is dropped.
+
+## Causality, antiparticles and spin
+
+No signal is faster than light. For a quantum field this is a condition on its commutators, and it has consequences that no single particle shows: antiparticles, the tie between spin and statistics, and the CPT symmetry.
 
 ### Causality
 - id: qf.causal
@@ -85,7 +130,7 @@ the field must contain an operator that destroys a particle together with one th
 - tag: ← symmetries and generators, for the symmetries of spacetime
 - rests on: qf.particles, qd.sym, sr.poincare, pl.Lq, ec.dof
 
-a one-particle state is labelled by what the Poincaré group provides: momentum, mass and spin. A massive particle of spin s has 2s + 1 spin states. A massless particle with spin has only two, with the spin along or against its motion: the two polarizations of light. The fields come accordingly: scalar (spin 0), spinor (spin ½), vector (spin 1), tensor (spin 2, gravity).
+a one-particle state is labelled by what the Poincaré group provides: momentum, mass and spin. A massive particle of spin s has 2s + 1 spin states. A massless particle with spin has only two, with the spin along or against its motion: the two polarizations of light. The fields come accordingly: scalar (spin 0), spinor (spin ½), vector (spin 1), tensor (spin 2).
 
 ### Spin ½: the Dirac field
 - id: qf.dirac
@@ -105,7 +150,7 @@ this needs four anticommuting matrices γ^μ, so ψ has four components: particl
 - tag: ← the Dirac field
 - rests on: qf.dirac
 
-ψ splits into a left-handed part ψ_L and a right-handed part ψ_R, which transform separately under rotations and boosts. For a massless particle they are the states with the spin against and along the motion, and they are independent fields. Only the mass term connects them. So L and R may carry different charges; the weak interaction uses this.
+ψ splits into a left-handed part ψ_L and a right-handed part ψ_R, which transform separately under rotations and boosts. For a massless particle they are the states with the spin against and along the motion, and they are independent fields. Only the mass term connects them. So L and R may carry different charges.
 
 ```math
 \bar\psi\,i\gamma^\mu\partial_\mu\psi = \bar\psi_L\,i\gamma^\mu\partial_\mu\psi_L + \bar\psi_R\,i\gamma^\mu\partial_\mu\psi_R, \qquad m\,\bar\psi\psi = m\,(\bar\psi_L\psi_R + \bar\psi_R\psi_L)
@@ -115,12 +160,24 @@ this needs four anticommuting matrices γ^μ, so ψ has four components: particl
 - id: qf.stat
 - kind: consequence
 - tag: ← causality + energy bounded below
-- rests on: qf.causal, qf.dirac, qp.ident, qc.pauli
+- rests on: qf.causal, qf.dirac, qp.ident
 
-fields of integer spin must be quantized with commutators, and their quanta are bosons. Fields of half-integer spin must be quantized with anticommutators, and their quanta are fermions. The postulate of identical particles of Part IV becomes a theorem, and Pauli exclusion follows from (b†)² = 0.
+fields of integer spin must be quantized with commutators, and their quanta are bosons (← Identical particles). Fields of half-integer spin must be quantized with anticommutators. Their quanta are fermions: the wave function changes its sign when two of them are swapped.
 
 ```math
 \{b_{\vec k}, b^{\dagger}_{\vec k'}\} = (2\pi)^3\,\delta^3(\vec k - \vec k'), \qquad \{b^{\dagger}_{\vec k}, b^{\dagger}_{\vec k'}\} = 0
+```
+
+### Pauli exclusion
+- id: qc.pauli
+- kind: consequence
+- tag: ← Spin and statistics: the operators b† anticommute
+- rests on: qf.stat
+
+two fermions cannot be in the same state: a mode of a fermion field holds no quantum or one.
+
+```math
+\big(b^{\dagger}_{\vec k}\big)^2 = 0
 ```
 
 ### C, P, T
@@ -129,7 +186,7 @@ fields of integer spin must be quantized with commutators, and their quanta are 
 - tag: ← Lorentz invariance + locality
 - rests on: qf.anti, cf.lorentz, cf.local
 
-the combined reflection of charge (C), space (P) and time (T) is a symmetry of every local Lorentz-invariant field theory. This is why a particle and its antiparticle have exactly equal masses and lifetimes. C, P and CP separately need not be symmetries, and the weak interaction violates them.
+the combined reflection of charge (C), space (P) and time (T) is a symmetry of every local Lorentz-invariant field theory. This is why a particle and its antiparticle have exactly equal masses and lifetimes. C, P and CP separately need not be symmetries.
 
 ## Interactions
 
@@ -194,11 +251,37 @@ the probabilities of transitions between states of free particles long before an
 - tag: ← the diagram with one quantum exchanged between two slow sources
 - rests on: in.feynman, ec.coulomb
 
-the potential is the Fourier transform of the propagator. A mediator of mass m gives a force of range 1/m, its Compton wavelength; a massless one gives 1/r, Coulomb's law. The exchange of spin 1 makes like charges repel; the exchange of spin 0 or 2 makes them attract, as gravity does.
+the potential is the Fourier transform of the propagator. A mediator of mass m gives a force of range 1/m, its Compton wavelength; a massless one gives 1/r, Coulomb's law. The exchange of spin 1 makes like charges repel; the exchange of spin 0 or 2 makes them attract.
 
 ```math
 V(r) = -g^2\int\frac{d^3k}{(2\pi)^3}\,\frac{e^{i\vec k\cdot\vec r}}{\vec k^{\,2} + m^2} = -\frac{g^2}{4\pi}\,\frac{e^{-mr}}{r}
 ```
+
+### Fine-structure constant
+- id: ch.alpha
+- kind: definition
+- tag: definition
+- rests on: in.exchange, ec.coulomb
+
+the dimensionless strength of the electromagnetic interaction: two elementary charges at the distance r have the energy α/r (← Coulomb's law). In the units of this part charge is measured so that ε₀ = 1 as well, and α = e²/4π.
+
+```math
+\alpha = \frac{e^2}{4\pi\varepsilon_0\,\hbar c} \approx \frac{1}{137}
+```
+
+### Why atoms are stable
+- id: ch.atom
+- kind: consequence
+- tag: ← Heisenberg uncertainty + the energy −α/r of an electron near a proton
+- rests on: pl.heis, ch.alpha, pl.V
+
+an electron confined within r of a proton has a momentum of order 1/r. Its kinetic energy grows faster than its Coulomb energy falls, so the total has a minimum: the electron cannot fall into the nucleus. The minimum gives the size and the binding energy of the hydrogen atom; m is the mass of the electron.
+
+```math
+E(r) \approx \frac{1}{2mr^2} - \frac{\alpha}{r} \quad\Longrightarrow\quad r = a_0 = \frac{1}{\alpha\,m} \approx 0.53\times10^{-10}\ \text{m}, \qquad E_1 = -\frac{\alpha^2 m}{2} \approx -13.6\ \text{eV}
+```
+
+The speed of the electron is of order α. Atoms are non-relativistic, and much larger than the Compton wavelength 1/m of the electron, because α is small.
 
 ### Loops
 - id: in.loops
@@ -243,6 +326,30 @@ with ħ = c = 1 the action is a pure number, so ℒ has dimension 4 in units of 
 
 All the forces of particle physics follow from one requirement: symmetry under transformations of the fields that are chosen independently at every point of spacetime.
 
+### A gauge transformation is a local change of phase
+- id: ch.phase
+- kind: consequence
+- tag: ← Gauge symmetry + Sum over paths: every path has the phase of its action
+- rests on: eg.gauge, pl.paths
+
+a gauge transformation adds e[χ(end) − χ(start)] to the action of every path between two events (← Gauge symmetry). All paths get the same factor, so the amplitude is multiplied by a phase at each of its ends, and the wave function changes by a phase that depends on the point. |ψ|² does not change.
+
+```math
+A_\mu \to A_\mu + \partial_\mu\chi: \qquad \int\mathcal{D}x\;e^{\,iS} \;\to\; e^{\,ie\chi(\text{end})}\,\Big(\int\mathcal{D}x\;e^{\,iS}\Big)\,e^{-ie\chi(\text{start})}, \qquad \psi(x) \to e^{\,ie\chi(x)}\,\psi(x)
+```
+
+### Aharonov–Bohm effect
+- id: ch.ab
+- kind: consequence
+- tag: ← Sum over paths: the action contains e∫A·dx
+- rests on: pl.paths, ch.phase, eg.F
+
+each path gets the phase e∫A·dx from the potential. Two paths that pass on opposite sides of a region with the magnetic flux Φ differ in phase by eΦ, even when B = 0 everywhere on the paths. The interference pattern shifts, and this is observed. So the gauge-invariant content of the potential is more than the local field: it includes the phases around closed loops.
+
+```math
+\Delta\theta = e\oint\vec A\cdot d\vec x = e\,\Phi
+```
+
 ### Global symmetry
 - id: gt.global
 - kind: consequence
@@ -255,10 +362,10 @@ the Dirac Lagrangian does not change under ψ → e^(iqα)ψ with a constant α.
 ### Local symmetry requires a gauge field
 - id: gt.local
 - kind: requirement
-- tag: requirement: the gauge principle of Part IV
-- rests on: gt.global, ch.principle, eg.gauge
+- tag: requirement: the gauge principle
+- rests on: gt.global, ch.phase
 
-when α depends on x, the derivative ∂_μψ picks up the term ∂_μα. A field A_μ that transforms by a gradient compensates it. The derivative is replaced by the covariant derivative D_μ, and this fixes how A_μ acts on matter: it couples to the conserved current.
+in electromagnetism a change of the phase that depends on the point goes together with a change of the potential (← A gauge transformation is a local change of phase). Read this backwards, as a requirement: the phase of ψ may be chosen independently at every point. When α depends on x, the derivative ∂_μψ picks up the term ∂_μα. A field A_μ that transforms by a gradient compensates it. The derivative is replaced by the covariant derivative D_μ, and this fixes how A_μ acts on matter: it couples to the conserved current.
 
 ```math
 \psi \to e^{iq\alpha(x)}\,\psi, \qquad A_\mu \to A_\mu + \partial_\mu\alpha, \qquad D_\mu = \partial_\mu - iqA_\mu: \qquad D_\mu\psi \to e^{iq\alpha(x)}\,D_\mu\psi
@@ -282,7 +389,7 @@ electrons, positrons and photons. The only interaction is e ψ̄γ^μψ A_μ: an
 - tag: ← the same requirement for a symmetry that mixes several fields
 - rests on: gt.local, sp.algebra
 
-ψ has N components, rotated into each other by matrices U(x) = exp(iα^a(x)T^a) of the group SU(N). There is one gauge field for each of the N² − 1 generators T^a. Because the generators do not commute, the field strength contains a term quadratic in A: the gauge fields carry the charge themselves and interact with each other, unlike photons. In gravity curvature will stand to the covariant derivative as F stands to D here (Part VII).
+ψ has N components, rotated into each other by matrices U(x) = exp(iα^a(x)T^a) of the group SU(N). There is one gauge field for each of the N² − 1 generators T^a. Because the generators do not commute, the field strength contains a term quadratic in A: the gauge fields carry the charge themselves and interact with each other, unlike photons.
 
 ```math
 [T^a, T^b] = i f^{abc}\,T^c, \qquad D_\mu = \partial_\mu - ig\,A^a_\mu T^a, \qquad F^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g\,f^{abc}A^b_\mu A^c_\nu, \qquad \mathcal{L} = -\tfrac14\,F^a_{\mu\nu}F^{a\,\mu\nu}
@@ -459,8 +566,8 @@ a symmetry of ℒ can fail in loops (an anomaly), and for a gauge symmetry this 
 - rests on: sm.mixing, sm.nu, sm.forces, in.eft
 
 - It has 19 parameters that are measured, not explained: 3 gauge couplings, 2 of the Higgs potential, 9 fermion masses, 4 mixing parameters and one angle of the strong interaction. Why there are three generations is unknown.
-- Gravity is not included (Parts VII and IX).
-- It has no particle that could be the dark matter, and its CP violation is too weak to explain why the universe contains matter and almost no antimatter (Part VIII).
+- Gravity is not included.
+- It has no particle that could be the dark matter, and its CP violation is too weak to explain why the universe contains matter and almost no antimatter.
 - The mass of a scalar is sensitive to physics at high scales. Why the Higgs mass is 10¹⁷ times below the Planck mass is unexplained (the hierarchy problem).
 - The strong interaction could violate CP and does not, to within 10⁻¹⁰.
 - Extrapolated to high energies, the three gauge couplings come close to each other near 10¹⁵–10¹⁶ GeV, which suggests a single larger gauge group.

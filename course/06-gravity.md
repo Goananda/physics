@@ -1,4 +1,4 @@
-# Part VII. Gravity
+# Part VI. Gravity
 
 Gravity as the geometry of spacetime: the equivalence principle, Einstein's equations, black holes, gravitational waves.
 
@@ -107,7 +107,7 @@ g_{00} = -\Big(1 + \frac{2\Phi}{c^2}\Big): \qquad L = -mc^2\,\frac{d\tau}{dt} \a
 - tag: definition
 - rests on: gg.geodesic, gg.cov
 
-the derivative of a vector that is again a tensor. It compares vectors at neighbouring points by parallel transport. Replacing ∂_μ by ∇_μ and η by g in a special-relativistic law couples it to gravity, as p → p − eA couples a charge to the electromagnetic field. Γ plays the role of the potential A.
+the derivative of a vector that is again a tensor. It compares vectors at neighbouring points by parallel transport. Replacing ∂_μ by ∇_μ and η by g in a special-relativistic law couples it to gravity. Γ plays the role of the potential A.
 
 ```math
 \nabla_\mu V^\nu = \partial_\mu V^\nu + \Gamma^\nu_{\mu\lambda}\,V^\lambda
@@ -193,7 +193,7 @@ with g₀₀ = −(1 + 2Φ/c²) the 00 equation becomes ∇²Φ = 4πGρ. This f
 - tag: ← the constant term in the action
 - rests on: ge.eq, ge.action
 
-moved to the right side, Λ is the energy–momentum of empty space: a uniform energy density with negative pressure, the same for every observer. It is far too small to matter in the solar system and decisive for the universe as a whole (Part VIII).
+moved to the right side, Λ is the energy–momentum of empty space: a uniform energy density with negative pressure, the same for every observer. It is far too small to matter in the solar system.
 
 ```math
 T^{\text{vac}}_{\mu\nu} = -\rho_\Lambda c^2\,g_{\mu\nu}, \qquad \rho_\Lambda c^2 = \frac{\Lambda c^4}{8\pi G}, \qquad p_\Lambda = -\rho_\Lambda c^2
@@ -228,7 +228,7 @@ at r = r_s the coordinates fail, not the geometry. A falling observer crosses it
 - tag: ← Einstein's equations
 - rests on: ge.horizon
 
-a black hole that has settled down is fully described by its mass, angular momentum and charge. Everything else about the matter that formed it is hidden behind the horizon (see Part IX).
+a black hole that has settled down is fully described by its mass, angular momentum and charge. Everything else about the matter that formed it is hidden behind the horizon.
 
 ### Gravitational waves
 - id: ge.waves

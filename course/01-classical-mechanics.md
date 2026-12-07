@@ -51,7 +51,7 @@ an observable that stays constant along every trajectory.
 
 ## Phase space: observables generate flows
 
-What a state of a mechanical system is, before any law is chosen. Phase space has a structure of its own: every observable is at the same time the generator of a transformation of the states. The law of motion and every symmetry will be transformations of this kind.
+What a state of a mechanical system is, before any law is chosen. Phase space has a structure of its own: every observable is at the same time the generator of a transformation of the states.
 
 ### Phase space
 - id: hp.phase
@@ -311,7 +311,7 @@ p_i = \frac{\partial L}{\partial \dot q_i}, \qquad F_i = \frac{\partial L}{\part
 
 ## The action as a function
 
-Follow the actual paths from a fixed start, and take the action as a function of where and when they end. Its slopes are the momentum and the energy, one equation for it holds the whole law, and its level surfaces move through the space of the coordinates as fronts.
+Follow the actual paths from a fixed start, and take the action as a function of where and when they end. Its slopes are the momentum and the energy, and one equation for it holds the whole law.
 
 ### Action as a function of the endpoint
 - id: hj.der
@@ -341,21 +341,6 @@ one partial differential equation of first order, for one function S(q, t), hold
 
 - One solution describes a whole family of motions: at every point it gives the momentum p = ∂S/∂q of the trajectory that passes there.
 
-### The fronts move at E/p
-- id: hj.fronts
-- kind: consequence
-- tag: ← dS = Σ p_i dq_i − H dt: follow a surface S = const
-- rests on: hj.der
-
-the surfaces S = const in the space of the coordinates are the fronts of the action. The momentum says how closely they are packed, and the energy how fast they pass a fixed point. A point that keeps to one front moves so that
-
-```math
-\sum_i p_i\,dq_i = H\,dt, \qquad \text{with one coordinate:}\quad u = \frac{E}{p}
-```
-
-- The state moves with q̇ = ∂H/∂p, which is a different velocity. It does not ride on a front: it crosses the fronts, at the rate Σ p_i q̇_i − H = L.
-- A constant added to H changes the speed of the fronts and not the motion.
-
 ### Conserved energy
 - id: hj.energy
 - kind: consequence
@@ -375,20 +360,6 @@ dW = \sum_i p_i\,dq_i + (t - t_0)\,dE: \qquad \frac{\partial W}{\partial E} = t 
 
 - The time is the derivative of the action with respect to the energy, as the energy is minus its derivative with respect to the time.
 - Among the paths of one energy from q₀ to q, taken in whatever time, the actual one makes W stationary (Maupertuis' principle).
-
-### Period of a closed orbit
-- id: hp.period
-- kind: consequence
-- tag: ← Conserved energy: ∂W/∂E = t − t₀, taken over one turn
-- rests on: hj.energy
-
-with one pair, a bounded motion of energy E runs round a closed level line H = E, which encloses the area A(E) of the phase plane. In one turn W grows by ∮ p dq = A(E) and the time by the period T, so
-
-```math
-T(E) = \frac{dA}{dE}, \qquad A(E) = \oint p\,dq
-```
-
-- An area of the phase plane is an action (← Poisson bracket), and action per energy is time.
 
 ## Freedom of description
 
@@ -700,21 +671,6 @@ H = \frac{\vec p^{\,2}}{2m}, \qquad \dot{\vec x} = \frac{\vec p}{m}, \qquad \dot
 - For particles that do not act on one another, H is the sum of such terms.
 - A boost is a symmetry although L is not the same after it: L changes by a total derivative, δL = m ẋ·ε = d(ε·m x)/dt, and the conserved charge is ε·K (← Noether's theorem, Lagrangian form).
 
-### Free particle: S = p·x − Et
-- id: hj.free
-- kind: consequence
-- tag: ← Hamilton–Jacobi equation with H = p²/2m
-- rests on: gi.free, hj.eq, hj.fronts
-
-for the motions with one given momentum p the Hamilton–Jacobi equation is solved by
-
-```math
-S = \vec p\cdot\vec x - E\,t, \qquad E = \frac{\vec p^{\,2}}{2m}
-```
-
-- The fronts are planes at right angles to p, and the particle crosses them at right angles. They move at the speed E/|p| = |p|/2m, half the speed of the particle, |∂E/∂p| = |p|/m (← The fronts move at E/p).
-- The particle is where the fronts of neighbouring momenta keep in step: ∂S/∂p = x − (p/m) t stays constant along the motion.
-
 ### Ten symmetries, ten conserved quantities
 - id: gi.ten
 - kind: summary
@@ -837,7 +793,7 @@ L = \tfrac12\,m\,g_{ij}(q)\,\dot q^i\dot q^j \;\Longrightarrow\; \ddot q^i + \Ga
 - id: tv.osc
 - kind: consequence
 - tag: ← Taylor expansion of V near a minimum; masses scaled to equal m
-- rests on: tv.H, hp.period
+- rests on: tv.H
 
 near a minimum of V the potential is quadratic in the displacements q_i, and the law is linear. A rotation of the coordinates to the eigenvectors of V_ij = ∂²V/∂q_i∂q_j (the normal modes) splits the motion into independent harmonic oscillators; ω_k² are the eigenvalues of V_ij/m.
 
@@ -845,5 +801,5 @@ near a minimum of V the potential is quadratic in the displacements q_i, and the
 H \approx \sum_i \frac{p_i^2}{2m} + \frac12\sum_{i,j} V_{ij}\,q_i q_j = \sum_k \Big(\frac{P_k^2}{2m} + \frac{m\,\omega_k^2 Q_k^2}{2}\Big), \qquad Q_k(t) = A_k\cos(\omega_k t + \phi_k)
 ```
 
-- Each mode turns in its own phase plane (Q_k, P_k) at the angular rate ω_k, whatever its energy. Its orbit of energy E encloses the area 2πE/ω_k, so the period dA/dE = 2π/ω_k is the same for all its orbits (← Period of a closed orbit), and the energy of a mode is its frequency times the area of its orbit, divided by 2π.
+- Each mode turns in its own phase plane (Q_k, P_k) at the angular rate ω_k, whatever its energy.
 - Whatever the system, its small motions about a stable equilibrium are of this one kind. All that tells one system from another is the list of its frequencies.

@@ -1,4 +1,4 @@
-# Part IX. Quantum gravity
+# Part VIII. Quantum gravity
 
 Where gravity meets quantum mechanics: what experiment shows, the Planck scale, black hole thermodynamics, the fate of information, holography, and the candidates for a complete theory.
 
@@ -251,9 +251,9 @@ the entropy inside a surface of area A cannot exceed A/4l_P². If it did, adding
 - id: bh.every
 - kind: consequence
 - tag: ← Age and horizons
-- rests on: bh.S, ex.age, bh.unruh
+- rests on: bh.S, ex.age, bh.unruh, if.arrow
 
-the event horizon of an accelerating universe has a temperature and an entropy A/4l_P² as well, about 10¹²² for ours.
+the event horizon of an accelerating universe has a temperature and an entropy A/4l_P² as well, about 10¹²² for ours. The black holes of the observable universe hold about 10¹⁰⁴ and its radiation about 10⁹⁰ (← Entropy and the arrow of time): the universe is still far from the largest entropy it can have.
 
 ### Einstein's equations as an equation of state
 - id: bh.state

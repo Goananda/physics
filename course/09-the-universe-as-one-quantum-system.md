@@ -1,10 +1,10 @@
-# Part X. The universe as one quantum system
+# Part IX. The universe as one quantum system
 
 Quantum mechanics applied to everything there is, with nothing outside: no collapse, no given parts, no external time. Interpretation, hypothesis and speculation; the status of each idea is marked.
 
 ## No collapse: the Everett reading
 
-From Part III on, a measurement has been made by an apparatus outside the system. The universe has no outside. This section drops the measurement postulate; the next two drop the given division into parts and the external time. At each step less is assumed and more has to be explained.
+From Part II on, a measurement has been made by an apparatus outside the system. The universe has no outside. This section drops the measurement postulate; the next two drop the given division into parts and the external time. At each step less is assumed and more has to be explained.
 
 ### The measurement problem
 - id: ev.problem
@@ -73,7 +73,7 @@ If branches are patterns in the state and not parts of the theory, the same may 
 - tag: speculation (Carroll and Singh, 2018): ‘Mad-dog Everettianism’, or Hilbert-space fundamentalism
 - rests on: ev.branch, ip.suggest
 
-Everett's reading takes the observer out of the postulates. Holography suggests that space is not fundamental either (← Spacetime from entanglement?). The thesis goes to the end of this road: the world is a vector in a Hilbert space that evolves by the Schrödinger equation, and nothing else ([source](https://arxiv.org/abs/1801.08132)). Not a wave function on space, not a set of fields or particles, not even a division into subsystems. All of these are to be derived as approximate descriptions, as branches are (← Branches). Of the postulates of Part III two remain, the state and its evolution. Observables, the Born rule, collapse and the rule for composite systems become things to explain.
+Everett's reading takes the observer out of the postulates. Holography suggests that space is not fundamental either (← Spacetime from entanglement?). The thesis goes to the end of this road: the world is a vector in a Hilbert space that evolves by the Schrödinger equation, and nothing else ([source](https://arxiv.org/abs/1801.08132)). Not a wave function on space, not a set of fields or particles, not even a division into subsystems. All of these are to be derived as approximate descriptions, as branches are (← Branches). Of the postulates of Part II two remain, the state and its evolution. Observables, the Born rule, collapse and the rule for composite systems become things to explain.
 
 ### What is left
 - id: hs.data
@@ -147,13 +147,13 @@ H = N\,C, \qquad C = -\frac{2\pi G}{3c^2}\,\frac{p_a^2}{a} - \frac{3kc^4}{8\pi G
 
 N has no momentum, so its equation of motion is C = 0. This is the first of the Friedmann equations (← Friedmann equations): the energy of the expansion is negative and cancels the energy of matter exactly.
 
-The reason is the same as for charge. The charge inside a surface is the flux of the electric field through it (← Coulomb's law), and the energy inside a surface is read in the same way from the gravitational field on it. A closed universe has no surface around it, so its total charge and its total energy are zero. For an isolated body the energy is not zero, but it is measured at infinity, and this is why the observables of quantum gravity live there (Part IX, Why this is harder than for the other forces). In the full theory there is one such condition for every point of space.
+The reason is the same as for charge. The charge inside a surface is the flux of the electric field through it (← Coulomb's law), and the energy inside a surface is read in the same way from the gravitational field on it. A closed universe has no surface around it, so its total charge and its total energy are zero. For an isolated body the energy is not zero, but it is measured at infinity, and this is why the observables of quantum gravity live there (Part VIII, Why this is harder than for the other forces). In the full theory there is one such condition for every point of space.
 
 ### Wheeler–DeWitt equation
 - id: wd.eq
 - kind: hypothesis
 - tag: hypothesis: general relativity quantized by the standard rules (DeWitt, 1967)
-- rests on: wd.zero, ev.everett
+- rests on: wd.zero, ev.everett, pl.P
 
 quantize in the usual way. The state is a wave function of the configuration, here Ψ(a, φ) for the size of the universe and a matter field φ with the potential V, and momenta become derivatives (← Momentum operator). A quantity that vanishes on every classical solution becomes a condition on the state:
 
