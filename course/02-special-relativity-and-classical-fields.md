@@ -106,7 +106,7 @@ d\tau = \frac{1}{c}\sqrt{-ds^2} = dt\,\sqrt{1 - \frac{v^2}{c^2}}
 - tag: definition
 - rests on: sr.lorentz
 
-a 4-vector transforms like the coordinates x^μ = (ct, x, y, z). The metric η lowers an index, and the product a_μ b^μ is the same in every frame. The derivative ∂_μ = ∂/∂x^μ carries a lower index. An equation between tensors of the same type that holds in one frame holds in all: this notation has the principle of relativity built in.
+a 4-vector transforms like the coordinates x^μ = (ct, x, y, z). The metric η lowers an index. An index that appears twice, once up and once down, is summed over, and the product a_μ b^μ is the same in every frame. The derivative ∂_μ = ∂/∂x^μ carries a lower index. An equation between tensors of the same type that holds in one frame holds in all: this notation has the principle of relativity built in.
 
 ```math
 \eta_{\mu\nu} = \mathrm{diag}(-1, 1, 1, 1), \qquad a_\mu = \eta_{\mu\nu}\,a^\nu, \qquad a_\mu b^\mu = -a^0 b^0 + \vec a\cdot\vec b, \qquad \Delta s^2 = \eta_{\mu\nu}\,\Delta x^\mu\,\Delta x^\nu
