@@ -8,8 +8,8 @@ Gravity is not a force acting in spacetime. It is the geometry of spacetime, in 
 
 ### Newtonian gravity
 - id: gg.newton
-- kind: special case
-- tag: starting point, ← H = T + V
+- kind: experiment
+- tag: experiment: the law of gravity for slow bodies; ← H = T + V
 - rests on: tv.H, tv.newton
 
 written as a field theory, a mass m has the potential energy mΦ in the gravitational potential Φ, and the density of mass ρ is the source of Φ. For a point mass M, Φ = −GM/r.
@@ -198,6 +198,10 @@ moved to the right side, Λ is the energy–momentum of empty space: a uniform e
 ```math
 T^{\text{vac}}_{\mu\nu} = -\rho_\Lambda c^2\,g_{\mu\nu}, \qquad \rho_\Lambda c^2 = \frac{\Lambda c^4}{8\pi G}, \qquad p_\Lambda = -\rho_\Lambda c^2
 ```
+
+## Black holes and gravitational waves
+
+In empty space the equations still have solutions. Around a mass the geometry is fixed by the mass alone and, when the body is small enough, closes behind a horizon; far from any mass it carries waves.
 
 ### Schwarzschild solution
 - id: ge.schw

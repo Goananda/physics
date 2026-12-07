@@ -1,6 +1,6 @@
 # Part II. Quantum mechanics
 
-States as vectors and measurement, unitary evolution and symmetries, spin, entanglement, position and momentum, the sum over paths and the classical limit, the oscillator.
+States as vectors and measurement, unitary evolution, composite systems and entanglement, symmetry and the correspondence with classical mechanics, spin, position and momentum, the sum over paths and the classical limit, the oscillator.
 
 ## States and measurement: postulates
 
@@ -200,8 +200,8 @@ between measurements, an isolated system evolves by a linear operator U(t). U(t)
 
 ### Conservation of information
 - id: qp.info
-- kind: postulate
-- tag: postulate, the "minus first law"
+- kind: requirement
+- tag: requirement on any law, the "minus first law"
 - graph label: Conservation of information (quantum)
 - rests on: qp.evol, sl.info, qm.orth
 
@@ -254,11 +254,20 @@ it updates the state deterministically, but the results of measurements stay pro
 - tag: definition, the time-independent Schrödinger equation
 - rests on: qd.H, qm.eigen
 
-the possible energies and the states in which the energy is definite. For a stable system H is bounded below (requirement): there is a lowest energy, the ground state.
+the possible energies and the states in which the energy is definite.
 
 ```math
 H|E_j\rangle = E_j|E_j\rangle
 ```
+
+### Stability
+- id: qd.stable
+- kind: requirement
+- tag: requirement
+- graph label: Stability: the energy is bounded below
+- rests on: qd.eig
+
+the energy of a system is bounded below: there is a lowest energy, and the state that has it is the ground state. With no lowest energy a system could give up energy to others without end.
 
 ### General solution
 - id: qd.sol
@@ -295,141 +304,6 @@ the change of an average is set by the commutator with H. In the Heisenberg pict
 
 ```math
 \frac{d\langle L\rangle}{dt} = -\frac{i}{\hbar}\,\langle[L, H]\rangle, \qquad L(t) = U^{\dagger}(t)\,L\,U(t), \qquad \frac{dL(t)}{dt} = -\frac{i}{\hbar}\,[L(t), H]
-```
-
-### Symmetries and generators
-- id: qd.sym
-- kind: consequence
-- tag: ← unitarity, as for H
-- rests on: qd.H, qd.heis, hc.noether, gi.ten
-
-a continuous symmetry acts on states by a unitary U(ε), and by the same argument as for H its generator G is Hermitian, an observable. G is conserved exactly when it commutes with H, that is, exactly when the symmetry leaves H unchanged: Noether's theorem in quantum form. For G = H this gives the conservation of energy. The generators of the symmetries of space and time carry the names of the classical quantities that generate the same transformations (← Ten symmetries, ten conserved quantities).
-
-```math
-U(\varepsilon) = e^{-i\varepsilon G/\hbar}, \quad G = G^{\dagger}, \qquad \frac{d\langle G\rangle}{dt} = 0 \;\Longleftrightarrow\; [G, H] = 0 \;\Longleftrightarrow\; U^{\dagger}HU = H
-```
-
-| Symmetry | Unitary | Generator |
-| --- | --- | --- |
-| Shift in time by t | e^(−iHt/ħ) | Energy H |
-| Shift in space by a | e^(−iaP/ħ) | Momentum P |
-| Rotation by α about n̂ | e^(−iα n̂·J/ħ) | Angular momentum J |
-
-### Properties of the commutator
-- id: qd.comm
-- kind: definition
-- tag: ← definition [F, G] = FG − GF
-- rests on: hc.props, qm.compat
-
-the same as those of the Poisson bracket, except that the order of factors matters.
-
-| Property | Poisson bracket | Commutator |
-| --- | --- | --- |
-| Antisymmetry | {F, G} = −{G, F}, so {F, F} = 0 | [F, G] = −[G, F], so [F, F] = 0 |
-| Linearity | {F, G + K} = {F, G} + {F, K} | [F, G + K] = [F, G] + [F, K] |
-| Product rule | {F, GK} = {F, G} K + G {F, K} | [F, GK] = [F, G] K + G [F, K] |
-| Jacobi identity | {F, {G, K}} + {G, {K, F}} + {K, {F, G}} = 0 | [F, [G, K]] + [G, [K, F]] + [K, [F, G]] = 0 |
-| Reality | {F, G} is real for real F, G | [F, G]† = −[F, G] for Hermitian F, G, so −i[F, G] is Hermitian |
-
-### Correspondence with classical mechanics
-- id: qd.corr
-- kind: requirement
-- tag: requirement: averages of heavy systems follow the classical law Ḟ = {F, H}
-- rests on: qd.heis, qd.comm, hp.motion, qd.sym
-
-The same algebra makes the commutator the natural counterpart of the bracket. The factor i makes it Hermitian, and ħ fixes the dimensions.
-
-```math
-\text{classical:}\quad \frac{dL}{dt} = \{L, H\} \qquad\qquad \text{quantum:}\quad \frac{d\langle L\rangle}{dt} = -\frac{i}{\hbar}\,\langle[L, H]\rangle
-```
-
-```math
-[L, H] \;\longleftrightarrow\; i\hbar\,\{L, H\}
-```
-
-Any observable G can stand in the place of H. The transformation that G generates changes an average at the rate −(i/ħ)⟨[L, G]⟩ (← Symmetries and generators), and the classical flow of G changes L at the rate {L, G}. So the correspondence holds for every pair of observables with one constant, the ħ of the Schrödinger equation, and the generator of a symmetry is the classical quantity that generates the same transformation. Linearity and the product rule extend the correspondence from a few basic observables to all functions of them, up to corrections of order ħ² that come from the order of factors.
-
-## Rotations and spin
-
-Rotations about different axes do not commute, and neither do their generators, the components of the angular momentum. Their algebra alone fixes the values that angular momentum can take and the smallest system that carries it: a spin, with two states.
-
-### Angular momentum
-- id: sp.rot
-- kind: consequence
-- tag: ← Symmetries and generators + correspondence, for rotations
-- graph label: Angular momentum: the generators of rotations
-- rests on: qd.sym, qd.corr, hc.angular
-
-the generators J_x, J_y, J_z of the rotations about the three axes. Their commutators say how rotations combine, so they are the same for every system: the algebra of the classical angular momentum, {L_x, L_y} = L_z, with iħ in front.
-
-```math
-[J_x, J_y] = i\hbar\,J_z, \qquad [J_y, J_z] = i\hbar\,J_x, \qquad [J_z, J_x] = i\hbar\,J_y, \qquad [\vec J^{\,2}, J_x] = [\vec J^{\,2}, J_y] = [\vec J^{\,2}, J_z] = 0
-```
-
-No two components can be measured together, but each of them can be measured together with J² = J_x² + J_y² + J_z².
-
-### Angular momentum is quantized
-- id: pl.Lq
-- kind: consequence
-- tag: ← the algebra, by the ladder operators J_± = J_x ± iJ_y
-- rests on: sp.rot
-
-J_± raises or lowers the value of J_z by ħ and leaves J² unchanged. The ladder has to end at both sides, because J_z² cannot exceed J². So j is an integer or a half-integer, and a system with a given j has 2j + 1 states.
-
-```math
-\vec J^{\,2}\,|j\,m\rangle = \hbar^2\,j(j+1)\,|j\,m\rangle, \qquad J_z\,|j\,m\rangle = \hbar m\,|j\,m\rangle, \qquad m = -j, \dots, j, \qquad j = 0,\ \tfrac12,\ 1,\ \tfrac32,\ \dots
-```
-
-A rotation by α about z multiplies |j m⟩ by e^(−iαm). For a half-integer j a full turn changes the sign of the state.
-
-### Spin ½: two states
-- id: sp.two
-- kind: consequence
-- tag: ← Angular momentum is quantized, j = ½
-- rests on: pl.Lq
-
-the smallest state space that a rotation changes: j = ½, with m = +½ and m = −½, the states up and down. Its angular momentum is called spin and written S = (ħ/2)σ, so the component of σ along any axis has the eigenvalues +1 and −1.
-
-```math
-|A\rangle = \alpha_u|u\rangle + \alpha_d|d\rangle, \qquad \sigma_z|u\rangle = |u\rangle, \qquad \sigma_z|d\rangle = -|d\rangle
-```
-
-### Pauli matrices
-- id: sp.pauli
-- kind: consequence
-- tag: ← the ladder operators in the basis |u⟩, |d⟩
-- rests on: sp.two
-
-S_{+} = S_x + iS_y turns |d⟩ into ħ|u⟩ and gives zero on |u⟩. With the phase of |d⟩ chosen so, this fixes σ_x and σ_y.
-
-```math
-\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}
-```
-
-### Pauli algebra
-- id: sp.algebra
-- kind: consequence
-- tag: ← matrix multiplication
-- rests on: sp.pauli
-
-each sigma squares to I, and the product of two different ones is ±i times the third. So different sigmas anticommute, and their commutators are the angular momentum algebra for S = (ħ/2)σ.
-
-```math
-\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I, \qquad \sigma_x\sigma_y = -\sigma_y\sigma_x = i\,\sigma_z, \quad \sigma_y\sigma_z = -\sigma_z\sigma_y = i\,\sigma_x, \quad \sigma_z\sigma_x = -\sigma_x\sigma_z = i\,\sigma_y
-```
-
-Together with I they form a basis of all 2 × 2 matrices: every observable of a spin is a real combination of I, σ_x, σ_y and σ_z.
-
-### A spin always points somewhere
-- id: sp.exp
-- kind: consequence
-- tag: ← Pauli algebra: (σ·n̂)² = I, and σ·m̂ σ·n̂ + σ·n̂ σ·m̂ = 2 m̂·n̂
-- rests on: sp.algebra, qm.avg, qm.phase
-
-the component of σ along a unit vector n̂ is σ·n̂ = n_xσ_x + n_yσ_y + n_zσ_z, and it has the eigenvalues ±1 for every n̂. A state of a spin has two real parameters, four real numbers less the normalization and the overall phase, as many as a direction in space: every state is the state |n̂⟩ in which the spin points along some n̂. Measured along another direction m̂, it gives +1 or −1 with the average n̂·m̂.
-
-```math
-(\vec\sigma\cdot\hat n)^2 = I, \qquad \vec\sigma\cdot\hat n\,|\hat n\rangle = |\hat n\rangle, \qquad \langle\hat n|\,\vec\sigma\cdot\hat m\,|\hat n\rangle = \hat n\cdot\hat m
 ```
 
 ## Composite systems
@@ -588,6 +462,145 @@ once the apparatus or the environment records the result, the system's density m
 \rho_{ij} = \alpha_i\,\alpha_j^{*} \;\to\; \alpha_i\,\alpha_j^{*}\,\langle j|i\rangle = |\alpha_i|^2\,\delta_{ij}
 ```
 
+## Symmetry and correspondence
+
+A symmetry acts on the states as the evolution does, by unitary operators with a Hermitian generator. The generators obey the algebra of the classical brackets, and this ties every quantum observable to the classical one.
+
+### Symmetries and generators
+- id: qd.sym
+- kind: consequence
+- tag: ← unitarity, as for H
+- rests on: qd.H, qd.heis, hc.noether, gi.ten
+
+a continuous symmetry acts on states by a unitary U(ε), and by the same argument as for H its generator G is Hermitian, an observable. G is conserved exactly when it commutes with H, that is, exactly when the symmetry leaves H unchanged: Noether's theorem in quantum form. For G = H this gives the conservation of energy. The generators of the symmetries of space and time carry the names of the classical quantities that generate the same transformations (← Ten symmetries, ten conserved quantities).
+
+```math
+U(\varepsilon) = e^{-i\varepsilon G/\hbar}, \quad G = G^{\dagger}, \qquad \frac{d\langle G\rangle}{dt} = 0 \;\Longleftrightarrow\; [G, H] = 0 \;\Longleftrightarrow\; U^{\dagger}HU = H
+```
+
+| Symmetry | Unitary | Generator |
+| --- | --- | --- |
+| Shift in time by t | e^(−iHt/ħ) | Energy H |
+| Shift in space by a | e^(−iaP/ħ) | Momentum P |
+| Rotation by α about n̂ | e^(−iα n̂·J/ħ) | Angular momentum J |
+
+### Properties of the commutator
+- id: qd.comm
+- kind: definition
+- tag: ← definition [F, G] = FG − GF
+- rests on: hc.props, qm.compat
+
+the same as those of the Poisson bracket, except that the order of factors matters.
+
+| Property | Poisson bracket | Commutator |
+| --- | --- | --- |
+| Antisymmetry | {F, G} = −{G, F}, so {F, F} = 0 | [F, G] = −[G, F], so [F, F] = 0 |
+| Linearity | {F, G + K} = {F, G} + {F, K} | [F, G + K] = [F, G] + [F, K] |
+| Product rule | {F, GK} = {F, G} K + G {F, K} | [F, GK] = [F, G] K + G [F, K] |
+| Jacobi identity | {F, {G, K}} + {G, {K, F}} + {K, {F, G}} = 0 | [F, [G, K]] + [G, [K, F]] + [K, [F, G]] = 0 |
+| Reality | {F, G} is real for real F, G | [F, G]† = −[F, G] for Hermitian F, G, so −i[F, G] is Hermitian |
+
+### Correspondence with classical mechanics
+- id: qd.corr
+- kind: requirement
+- tag: requirement: averages of heavy systems follow the classical law Ḟ = {F, H}
+- rests on: qd.heis, qd.comm, hp.motion, qd.sym
+
+the same algebra makes the commutator the natural counterpart of the bracket. The factor i makes it Hermitian, and ħ fixes the dimensions.
+
+```math
+\text{classical:}\quad \frac{dL}{dt} = \{L, H\} \qquad\qquad \text{quantum:}\quad \frac{d\langle L\rangle}{dt} = -\frac{i}{\hbar}\,\langle[L, H]\rangle
+```
+
+```math
+[L, H] \;\longleftrightarrow\; i\hbar\,\{L, H\}
+```
+
+Any observable G can stand in the place of H. The transformation that G generates changes an average at the rate −(i/ħ)⟨[L, G]⟩ (← Symmetries and generators), and the classical flow of G changes L at the rate {L, G}. So the correspondence holds for every pair of observables with one constant, the ħ of the Schrödinger equation, and the generator of a symmetry is the classical quantity that generates the same transformation. Linearity and the product rule extend the correspondence from a few basic observables to all functions of them, up to corrections of order ħ² that come from the order of factors.
+
+## Rotations and spin
+
+Rotations about different axes do not commute, and neither do their generators, the components of the angular momentum. Their algebra alone fixes the values that angular momentum can take and the smallest system that carries it: a spin, with two states.
+
+### Angular momentum
+- id: sp.rot
+- kind: consequence
+- tag: ← Symmetries and generators + correspondence, for rotations
+- graph label: Angular momentum: the generators of rotations
+- rests on: qd.sym, qd.corr, hc.angular
+
+the generators J_x, J_y, J_z of the rotations about the three axes. Their commutators say how rotations combine, so they are the same for every system: the algebra of the classical angular momentum, {L_x, L_y} = L_z, with iħ in front.
+
+```math
+[J_x, J_y] = i\hbar\,J_z, \qquad [J_y, J_z] = i\hbar\,J_x, \qquad [J_z, J_x] = i\hbar\,J_y, \qquad [\vec J^{\,2}, J_x] = [\vec J^{\,2}, J_y] = [\vec J^{\,2}, J_z] = 0
+```
+
+No two components can be measured together, but each of them can be measured together with J² = J_x² + J_y² + J_z².
+
+### Angular momentum is quantized
+- id: pl.Lq
+- kind: consequence
+- tag: ← the algebra, by the ladder operators J_± = J_x ± iJ_y
+- rests on: sp.rot
+
+J_± raises or lowers the value of J_z by ħ and leaves J² unchanged. The ladder has to end at both sides, because J_z² cannot exceed J². So j is an integer or a half-integer, and a system with a given j has 2j + 1 states.
+
+```math
+\vec J^{\,2}\,|j\,m\rangle = \hbar^2\,j(j+1)\,|j\,m\rangle, \qquad J_z\,|j\,m\rangle = \hbar m\,|j\,m\rangle, \qquad m = -j, \dots, j, \qquad j = 0,\ \tfrac12,\ 1,\ \tfrac32,\ \dots
+```
+
+A rotation by α about z multiplies |j m⟩ by e^(−iαm). For a half-integer j a full turn changes the sign of the state.
+
+### Spin ½: two states
+- id: sp.two
+- kind: consequence
+- tag: ← Angular momentum is quantized, j = ½
+- rests on: pl.Lq
+
+the smallest state space that a rotation changes: j = ½, with m = +½ and m = −½, the states up and down. Its angular momentum is called spin and written S = (ħ/2)σ, so the component of σ along any axis has the eigenvalues +1 and −1.
+
+```math
+|A\rangle = \alpha_u|u\rangle + \alpha_d|d\rangle, \qquad \sigma_z|u\rangle = |u\rangle, \qquad \sigma_z|d\rangle = -|d\rangle
+```
+
+### Pauli matrices
+- id: sp.pauli
+- kind: consequence
+- tag: ← the ladder operators in the basis |u⟩, |d⟩
+- rests on: sp.two
+
+S_{+} = S_x + iS_y turns |d⟩ into ħ|u⟩ and gives zero on |u⟩. With the phase of |d⟩ chosen so, this fixes σ_x and σ_y.
+
+```math
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}
+```
+
+### Pauli algebra
+- id: sp.algebra
+- kind: consequence
+- tag: ← matrix multiplication
+- rests on: sp.pauli
+
+each sigma squares to I, and the product of two different ones is ±i times the third. So different sigmas anticommute, and their commutators are the angular momentum algebra for S = (ħ/2)σ.
+
+```math
+\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I, \qquad \sigma_x\sigma_y = -\sigma_y\sigma_x = i\,\sigma_z, \quad \sigma_y\sigma_z = -\sigma_z\sigma_y = i\,\sigma_x, \quad \sigma_z\sigma_x = -\sigma_x\sigma_z = i\,\sigma_y
+```
+
+Together with I they form a basis of all 2 × 2 matrices: every observable of a spin is a real combination of I, σ_x, σ_y and σ_z.
+
+### A spin always points somewhere
+- id: sp.exp
+- kind: consequence
+- tag: ← Pauli algebra: (σ·n̂)² = I, and σ·m̂ σ·n̂ + σ·n̂ σ·m̂ = 2 m̂·n̂
+- rests on: sp.algebra, qm.avg, qm.phase
+
+the component of σ along a unit vector n̂ is σ·n̂ = n_xσ_x + n_yσ_y + n_zσ_z, and it has the eigenvalues ±1 for every n̂. A state of a spin has two real parameters, four real numbers less the normalization and the overall phase, as many as a direction in space: every state is the state |n̂⟩ in which the spin points along some n̂. Measured along another direction m̂, it gives +1 or −1 with the average n̂·m̂.
+
+```math
+(\vec\sigma\cdot\hat n)^2 = I, \qquad \vec\sigma\cdot\hat n\,|\hat n\rangle = |\hat n\rangle, \qquad \langle\hat n|\,\vec\sigma\cdot\hat m\,|\hat n\rangle = \hat n\cdot\hat m
+```
+
 ## Two spins
 
 ### Basis
@@ -679,18 +692,6 @@ the states |x⟩ with a definite position form a continuous basis. Sums become i
 \langle x|x'\rangle = \delta(x - x'), \qquad \int dx'\,\delta(x - x')\,f(x') = f(x)
 ```
 
-### Several coordinates and particles
-- id: pl.many
-- kind: postulate
-- tag: postulate, empirical
-- rests on: pl.x, qm.compat, qp.comp
-
-different coordinates commute, so they are measured together, and the wave function depends on all coordinates of all particles at once. It lives on configuration space, not in 3D space.
-
-```math
-[X_i, X_j] = 0, \qquad \psi = \psi(\vec x_1, \dots, \vec x_N)
-```
-
 ### Wave function
 - id: pl.wave
 - kind: consequence
@@ -728,6 +729,18 @@ P is Hermitian because d/dx is anti-Hermitian, by integration by parts.
 
 ```math
 \psi(x - a) = e^{-a\,d/dx}\,\psi(x) = e^{-iaP/\hbar}\,\psi(x) \;\Longrightarrow\; P = -i\hbar\,\frac{d}{dx}, \qquad \int \phi^{*}\,\frac{d\psi}{dx}\,dx = -\int \frac{d\phi^{*}}{dx}\,\psi\,dx
+```
+
+### Several coordinates and particles
+- id: pl.many
+- kind: postulate
+- tag: postulate, empirical
+- rests on: pl.x, qm.compat, qp.comp
+
+different coordinates commute, so they are measured together, and the wave function depends on all coordinates of all particles at once. It lives on configuration space, not in 3D space.
+
+```math
+[X_i, X_j] = 0, \qquad \psi = \psi(\vec x_1, \dots, \vec x_N)
 ```
 
 ### Canonical commutator
@@ -793,8 +806,8 @@ a property of any Fourier pair: the narrower ψ(x), the wider ψ̃(p). A Gaussia
 ### Time is not an operator
 - id: pl.time
 - kind: consequence
-- tag: ← H is bounded below
-- rests on: qd.eig, pl.heis
+- tag: ← Stability: H is bounded below
+- rests on: qd.stable, pl.heis
 
 t is a parameter that labels states, not an observable, and no Hermitian time operator exists. Still, t and E behave as a Fourier pair: a packet with energy spread ΔE passes a given point within Δt ~ ħ/ΔE.
 
@@ -805,7 +818,7 @@ t is a parameter that labels states, not an observable, and no Hermitian time op
 - kind: consequence
 - tag: ← Schrödinger equation with the classical H = P²/2m
 - graph label: Free particle: the Schrödinger equation
-- rests on: pl.P, qd.schr, tv.H
+- rests on: pl.P, qd.schr, tv.H, qd.corr
 
 ```math
 i\hbar\,\frac{\partial\psi}{\partial t} = \frac{1}{2m}\left(-i\hbar\,\frac{\partial}{\partial x}\right)^{2}\psi = -\frac{\hbar^2}{2m}\,\frac{\partial^2\psi}{\partial x^2}
@@ -921,7 +934,7 @@ a = \sqrt{\frac{m\omega}{2\hbar}}\Big(X + \frac{i}{m\omega}\,P\Big), \qquad [a, 
 ### Energy levels
 - id: ho.levels
 - kind: consequence
-- tag: ← ladder operators + H is bounded below
+- tag: ← ladder operators; a†a cannot be negative
 - graph label: Oscillator energy levels
 - rests on: ho.ladder, qd.eig, pl.heis
 

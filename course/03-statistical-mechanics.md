@@ -133,6 +133,21 @@ all thermodynamic quantities follow from Z as a function of β = 1/T. F is the f
 \langle E\rangle = -\frac{\partial\ln Z}{\partial\beta}, \qquad \langle E^2\rangle - \langle E\rangle^2 = \frac{\partial^2\ln Z}{\partial\beta^2}, \qquad S = \ln Z + \frac{\langle E\rangle}{T}, \qquad F = -T\ln Z = \langle E\rangle - TS
 ```
 
+### Oscillator at a temperature
+- id: te.equi
+- kind: consequence
+- tag: ← Partition function for the levels ħω(n + ½)
+- rests on: te.Z, ho.levels
+
+the sum over the levels is a geometric series. It gives the average number of quanta and the average energy.
+
+```math
+Z = \frac{e^{-\hbar\omega/2T}}{1 - e^{-\hbar\omega/T}}, \qquad \langle n\rangle = \frac{1}{e^{\hbar\omega/T} - 1}, \qquad \langle E\rangle = \hbar\omega\,\Big(\langle n\rangle + \frac12\Big) \;\longrightarrow\; \begin{cases} T, & T \gg \hbar\omega \\ \hbar\omega/2, & T \ll \hbar\omega \end{cases}
+```
+
+- When T ≫ ħω the oscillator holds the energy T, as in classical mechanics, where every quadratic term of H has the average energy T/2.
+- When T ≪ ħω it stays in its ground state and takes no part in the heat: it is frozen.
+
 ### Thermal state in quantum mechanics
 - id: te.quantum
 - kind: consequence
@@ -164,18 +179,3 @@ dE = T\,dS - P\,dV + \mu\,dN
 - rests on: te.boltz, te.work
 
 a state with N particles and energy E has a probability proportional to e^(−(E − μN)/T).
-
-### Oscillator at a temperature
-- id: te.equi
-- kind: consequence
-- tag: ← Partition function for the levels ħω(n + ½)
-- rests on: te.Z, ho.levels
-
-the sum over the levels is a geometric series. It gives the average number of quanta and the average energy.
-
-```math
-Z = \frac{e^{-\hbar\omega/2T}}{1 - e^{-\hbar\omega/T}}, \qquad \langle n\rangle = \frac{1}{e^{\hbar\omega/T} - 1}, \qquad \langle E\rangle = \hbar\omega\,\Big(\langle n\rangle + \frac12\Big) \;\longrightarrow\; \begin{cases} T, & T \gg \hbar\omega \\ \hbar\omega/2, & T \ll \hbar\omega \end{cases}
-```
-
-- When T ≫ ħω the oscillator holds the energy T, as in classical mechanics, where every quadratic term of H has the average energy T/2.
-- When T ≪ ħω it stays in its ground state and takes no part in the heat: it is frozen.

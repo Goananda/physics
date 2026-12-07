@@ -4,7 +4,7 @@ State and law, phase space and the flows of observables, the law of motion, the 
 
 ## State and law
 
-What any deterministic theory is made of. Nothing in this section is special to mechanics.
+What any deterministic theory is made of. Nothing here is special to mechanics.
 
 ### State
 - id: sl.state
@@ -587,7 +587,7 @@ rotations about different axes do not commute: the mismatch of two small rotatio
 \{L_x, L_y\} = L_z, \qquad \{L_y, L_z\} = L_x, \qquad \{L_z, L_x\} = L_y
 ```
 
-- The bracket with L tells how a quantity turns. A vector V, such as x_a, p_a, P or L itself, has {V_i, L_j} = ε_ijk V_k. A scalar, such as p_a² or the distance |x_a − x_b|, has zero bracket with L.
+- The bracket with L tells how a quantity turns. A vector V, such as x_a, p_a, P or L itself, has {V_i, L_j} = ε_ijk V_k, where a repeated index is summed over. A scalar, such as p_a² or the distance |x_a − x_b|, has zero bracket with L.
 
 ### Boost and its generator
 - id: gi.boost
