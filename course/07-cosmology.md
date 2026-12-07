@@ -1,6 +1,6 @@
 # Part VII. Cosmology
 
-The expanding universe, a hot gas of quanta, the hot early history, inflation and the origin of structure.
+The expanding universe, fields at a temperature, the hot early history, dark matter and dark energy, inflation and the origin of structure.
 
 ## The expanding universe
 
@@ -12,7 +12,7 @@ On the largest scales the universe looks the same everywhere and in every direct
 - tag: postulate, supported by observation
 - rests on: gg.metric
 
-averaged over scales above a few hundred million light-years, the universe is homogeneous and isotropic. The cosmic microwave background (next section) is the same in all directions to one part in 10⁵.
+averaged over scales above a few hundred million light-years, the universe is homogeneous and isotropic. The microwave radiation that fills it is the same in all directions to one part in 10⁵.
 
 ### Metric of a uniform universe
 - id: ex.metric
@@ -122,9 +122,9 @@ the age of the universe is 13.8 billion years. Light has had a finite time to tr
 
 density and temperature grow without limit, and the theory predicts its own failure. The "Big Bang" is this hot, dense early state. It happened everywhere, not at one point of space.
 
-## A hot gas of quanta
+## Fields at a temperature
 
-At a temperature T every mode of a field holds a thermal number of quanta. This gives the spectrum of thermal radiation and the energy density of any hot gas of fast particles.
+At a temperature T every mode of a field holds a thermal number of quanta. This gives the spectrum of thermal radiation and the energy density of any hot gas of fast particles. A field whose potential breaks a symmetry regains the symmetry when it is hot enough.
 
 ### Bose–Einstein and Fermi–Dirac distributions
 - id: qg.dist
@@ -254,6 +254,10 @@ when the reactions freeze there is about one neutron for seven protons, and almo
 - rests on: he.bbn, sm.mixing, sm.accidental, qf.anti
 
 this number is what was left of matter after its annihilation with antimatter: an early excess of about one particle in a billion. The excess had to be generated. That requires three things: baryon number is not conserved, C and CP are violated, and equilibrium is lost for a time. The Standard Model has all three, but too weakly.
+
+## Dark matter and dark energy
+
+Ordinary matter is about a twentieth of what gravitates in the universe. The rest is known only through its gravity: matter that does not interact with light, and an energy of empty space.
 
 ### Dark matter
 - id: he.dm

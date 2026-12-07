@@ -97,6 +97,15 @@ a massless particle of spin 2 can interact consistently only by coupling to the 
 
 a relativistic quantum field theory in which energy and momentum have a density at every point, a conserved tensor T^μν (← Energy–momentum tensor), cannot contain a massless particle of spin 2. General relativity escapes, because the energy of the gravitational field has no such density: in a freely falling frame the field vanishes at any chosen point (← Equivalence principle). The consequence: the graviton is not a bound state of ordinary particles in the same spacetime, as a proton is a bound state of quarks. If gravity emerges from something without gravity, that something does not live in the spacetime that gravity curves.
 
+### Vacuum energy
+- id: gq.vacuum
+- kind: consequence
+- tag: ← Vacuum + Cosmological constant
+- graph label: Vacuum energy and gravity
+- rests on: qf.vacuum, ge.lambda, he.de, gq.planck
+
+the zero-point energy of the fields should gravitate. The sum of ½ħω over the modes up to a cutoff gives an energy density of the order of (cutoff)⁴. With the cutoff at the energies tested at accelerators it exceeds the observed dark energy by about 55 orders of magnitude, and with the cutoff at the Planck scale by about 120. There is no accepted explanation.
+
 ### Why this is harder than for the other forces
 - id: gq.hard
 - kind: summary
@@ -106,15 +115,6 @@ a relativistic quantum field theory in which energy and momentum have a density 
 - No local observables. Coordinates have no meaning of their own (← General covariance), so nothing can be measured at a point x. Well-defined observables live at infinity, as in scattering.
 - No arbitrarily short distances. A collision at an energy far above m_P makes a black hole, and the hole is larger the higher the energy. More energy no longer probes shorter distances.
 - Singularities. Inside black holes and at the beginning of the universe the classical theory predicts infinite curvature and fails.
-
-### Vacuum energy
-- id: gq.vacuum
-- kind: consequence
-- tag: ← Vacuum + Cosmological constant
-- graph label: Vacuum energy and gravity
-- rests on: qf.vacuum, ge.lambda, he.de, gq.planck
-
-the zero-point energy of the fields should gravitate. The sum of ½ħω over the modes up to a cutoff gives an energy density of the order of (cutoff)⁴. With the cutoff at the energies tested at accelerators it exceeds the observed dark energy by about 55 orders of magnitude, and with the cutoff at the Planck scale by about 120. There is no accepted explanation.
 
 ## Black hole thermodynamics
 
@@ -225,7 +225,7 @@ the partition function of a quantum system is a sum over its histories in imagin
 \ln Z \approx -\frac{I}{\hbar} = -\frac{Mc^2}{2\,T}, \qquad S = \ln Z + \frac{Mc^2}{T} = \frac{Mc^2}{2\,T_H} = \frac{A}{4\,l_P^2}
 ```
 
-The classical action already knows the number of quantum states, though the calculation never shows one of them. Why a sum over smooth geometries can count states is not understood. The same sum returns in the section Holography.
+The classical action already knows the number of quantum states, though the calculation never shows one of them. Why a sum over smooth geometries can count states is not understood.
 
 ### Evaporation
 - id: bh.evap
@@ -351,7 +351,7 @@ after the Page time unitarity requires each new quantum to be entangled with the
 - tag: hypothesis (’t Hooft; Susskind, Thorlacius, Uglum, 1993); ← No cloning
 - rests on: ip.firewall, ip.scramble, qc.noclone
 
-both dilemmas have one form: the information seems to be in two places. It leaves with the radiation, and it falls in with the matter, for which the horizon is empty space; the partner of a late quantum is inside, and it is in the early radiation. Two copies would contradict unitarity (← No cloning). The proposal: they are not two systems. The interior and the radiation far away are the same degrees of freedom in two descriptions. One belongs to the observer who stays outside, for whom the horizon is a hot layer that absorbs, scrambles and re-emits everything; the other to the observer who falls in. No one can hold both copies: an observer who collects the information outside and then jumps in arrives too late, by a margin set by the scrambling time, and reading the partner out of the radiation takes far longer than the hole lives. The price is locality, the third of the ‘Three principles in conflict’: degrees of freedom a great distance apart are not independent. How this could work was not known before the calculations of the next section.
+both dilemmas have one form: the information seems to be in two places. It leaves with the radiation, and it falls in with the matter, for which the horizon is empty space; the partner of a late quantum is inside, and it is in the early radiation. Two copies would contradict unitarity (← No cloning). The proposal: they are not two systems. The interior and the radiation far away are the same degrees of freedom in two descriptions. One belongs to the observer who stays outside, for whom the horizon is a hot layer that absorbs, scrambles and re-emits everything; the other to the observer who falls in. No one can hold both copies: an observer who collects the information outside and then jumps in arrives too late, by a margin set by the scrambling time, and reading the partner out of the radiation takes far longer than the hole lives. The price is locality, the third of the ‘Three principles in conflict’: degrees of freedom a great distance apart are not independent. How this could work was not known when it was proposed.
 
 ## Holography
 

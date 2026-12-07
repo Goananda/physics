@@ -4,7 +4,7 @@ Quantum mechanics applied to everything there is, with nothing outside: no colla
 
 ## No collapse: the Everett reading
 
-From Part II on, a measurement has been made by an apparatus outside the system. The universe has no outside. This section drops the measurement postulate; the next two drop the given division into parts and the external time. At each step less is assumed and more has to be explained.
+From Part II on, a measurement has been made by an apparatus outside the system. The universe has no outside, so the measurement postulate has to be dropped. Less is assumed then, and more has to be explained.
 
 ### The measurement problem
 - id: ev.problem
@@ -163,7 +163,7 @@ quantize in the usual way. The state is a wave function of the configuration, he
 
 There is no t in it. The Schrödinger equation iħ ∂Ψ/∂t = ĤΨ has become ĤΨ = 0: the state of a closed universe does not evolve, and the equation only relates the variables to each other. The size a enters it with the sign that time has in a wave equation, the matter variables with the sign of space.
 
-Missing: time (the next idea); a rule that picks one of the many solutions, which is the quantum form of the initial condition of the universe and for which there are rival proposals (‘no boundary’ of Hartle and Hawking, ‘tunnelling’ of Vilenkin, 1982–1983); and a meaning for Ψ, which has no observer outside and so needs Everett's reading (← Everett's reading). The equation is well defined for models with a few variables, like this one. For the full geometry of space it is not; loop quantum gravity is an attempt to define it.
+Missing: time; a rule that picks one of the many solutions, which is the quantum form of the initial condition of the universe and for which there are rival proposals (‘no boundary’ of Hartle and Hawking, ‘tunnelling’ of Vilenkin, 1982–1983); and a meaning for Ψ, which has no observer outside and so needs Everett's reading (← Everett's reading). The equation is well defined for models with a few variables, like this one. For the full geometry of space it is not; loop quantum gravity is an attempt to define it.
 
 ### Time from correlations
 - id: wd.pw
@@ -221,7 +221,7 @@ the physical universe is one constraint operator Ĉ. Its spectrum is the law, an
 \hat C\,\Psi = 0, \qquad \Psi \ \text{unique}
 ```
 
-It takes one step from each line of this part and adds one.
+It takes three things away and adds one.
 
 - No collapse: Ψ is complete and is never reduced (← Everett's reading).
 - No given parts, hence ‘bare’: nothing is specified besides the operator. Parts, space and fields are to be read from its spectrum, hence ‘spectral’ (← Parts from the spectrum).

@@ -2,7 +2,7 @@
 
 Spacetime, locality and fields: special relativity, classical field theory, electromagnetism as a gauge theory.
 
-## Special relativity
+## Spacetime
 
 The principle of relativity together with one invariant speed merges space and time into a single spacetime. Galilean mechanics is the limit c → ∞.
 
@@ -86,7 +86,7 @@ the sign of Δs² is the same for every observer and sorts pairs of events into 
 - tag: requirement: a cause precedes its effect in every frame; ← causal structure
 - rests on: sr.causal
 
-So nothing acts instantly at a distance, and no body is perfectly rigid.
+so nothing acts instantly at a distance, and no body is perfectly rigid.
 
 ### Proper time
 - id: sr.proper
@@ -119,6 +119,10 @@ a 4-vector transforms like the coordinates x^μ = (ct, x, y, z). The metric η l
 - rests on: sr.vectors, gi.ten
 
 the transformations that keep η are 3 rotations and 3 boosts (the Lorentz group). With the 4 shifts in time and space there are 10 generators (the Poincaré group), as many as in Galilean mechanics: H, P, L, K.
+
+## Energy and momentum
+
+A free particle has one quantity on which all observers agree, the proper time along its path, and this is its action. Energy and momentum follow as the two parts of one 4-vector, and mass is the energy at rest.
 
 ### Action of a free particle
 - id: sr.action
@@ -219,7 +223,7 @@ S = \int \mathcal{L}\big(\phi,\ \partial_\mu\phi\big)\;d^3x\,dt
 - id: cf.scalar
 - kind: special case
 - tag: the simplest case: one real field, ℒ quadratic in first derivatives
-- rests on: cf.el, sr.p4
+- rests on: cf.el
 
 ℒ has the form T − V. The time derivative gives the kinetic energy; the gradient is the energy of the "springs" between neighbouring points.
 

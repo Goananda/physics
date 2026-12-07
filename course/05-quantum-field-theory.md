@@ -159,8 +159,8 @@ this needs four anticommuting matrices γ^μ, so ψ has four components: particl
 ### Spin and statistics
 - id: qf.stat
 - kind: consequence
-- tag: ← causality + energy bounded below
-- rests on: qf.causal, qf.dirac, qp.ident
+- tag: ← Causality + Stability
+- rests on: qf.causal, qf.dirac, qp.ident, qd.stable
 
 fields of integer spin must be quantized with commutators, and their quanta are bosons (← Identical particles). Fields of half-integer spin must be quantized with anticommutators. Their quanta are fermions: the wave function changes its sign when two of them are swapped.
 
@@ -190,7 +190,7 @@ the combined reflection of charge (C), space (P) and time (T) is a symmetry of e
 
 ## Interactions
 
-Terms of ℒ beyond the quadratic ones make quanta scatter, appear and disappear. Their effects are computed as a sum over histories, organized by Feynman diagrams, and they depend on the scale at which one looks.
+Terms of ℒ beyond the quadratic ones make quanta scatter, appear and disappear. Their effects are computed as a sum over histories, organized by Feynman diagrams.
 
 ### Interaction terms
 - id: in.terms
@@ -282,6 +282,10 @@ E(r) \approx \frac{1}{2mr^2} - \frac{\alpha}{r} \quad\Longrightarrow\quad r = a_
 ```
 
 The speed of the electron is of order α. Atoms are non-relativistic, and much larger than the Compton wavelength 1/m of the electron, because α is small.
+
+## Renormalization and scale
+
+Loops bring arbitrarily short distances into every process. What is unknown there changes only a few measured parameters, so a field theory is a description that holds up to some scale.
 
 ### Loops
 - id: in.loops
