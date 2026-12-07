@@ -1,4 +1,4 @@
-# Part II. Special relativity and classical fields
+# Part IV. Special relativity and classical fields
 
 Spacetime, locality and fields: special relativity, classical field theory, electromagnetism as a gauge theory.
 
@@ -232,7 +232,7 @@ S = \int \mathcal{L}\big(\phi,\ \partial_\mu\phi\big)\;d^3x\,dt
 ```
 
 - V = 0 gives the wave equation: any shape f(x − ct) moves at c unchanged.
-- V = ½κ²φ² gives the Klein–Gordon equation. Its plane waves e^(i(k·x − ωt)) have ω² = c²(k² + κ²). In quantum theory E = ħω and p = ħk turn this into E² = p²c² + m²c⁴ with m = ħκ/c: a quadratic potential is a mass.
+- V = ½κ²φ² gives the Klein–Gordon equation. Its plane waves e^(i(k·x − ωt)) have ω² = c²(k² + κ²).
 - Both equations are linear: solutions add, and waves pass through each other. Higher powers of φ in V make waves interact.
 
 ### A field is a set of oscillators
@@ -282,7 +282,7 @@ four conserved currents, one for each direction of spacetime. T⁰⁰ is the ene
 T^{\mu\nu} = \partial^\mu\phi\,\partial^\nu\phi + \eta^{\mu\nu}\,\mathcal{L}, \qquad \partial_\mu T^{\mu\nu} = 0, \qquad T^{00} = \frac{\dot\phi^2}{2c^2} + \tfrac12\,(\nabla\phi)^2 + V(\phi)
 ```
 
-A field carries energy and momentum of its own. This tensor will be the source of gravity.
+A field carries energy and momentum of its own.
 
 ### Internal symmetry and charge
 - id: cf.charge
@@ -290,7 +290,7 @@ A field carries energy and momentum of its own. This tensor will be the source o
 - tag: ← Noether's theorem for fields
 - rests on: cf.noether
 
-a complex field whose ℒ depends only on |φ| is unchanged by a constant change of phase, φ → e^(iα)φ. The symmetry acts on the field, not on spacetime. A conserved charge of this kind will be the electric charge.
+a complex field whose ℒ depends only on |φ| is unchanged by a constant change of phase, φ → e^(iα)φ. The symmetry acts on the field, not on spacetime.
 
 ```math
 \mathcal{L} = -\,\partial_\mu\phi^*\,\partial^\mu\phi - V(|\phi|), \qquad j^\mu = i\,\big(\phi^*\,\partial^\mu\phi - \phi\,\partial^\mu\phi^*\big)
@@ -302,7 +302,7 @@ a complex field whose ℒ depends only on |φ| is unchanged by a constant change
 - tag: ← a symmetric V whose minimum is not at φ = 0
 - rests on: cf.charge, cf.scalar
 
-the states of lowest energy form the circle |φ| = v/√2 (the factor follows the convention used later for the Higgs field), and the field has to settle at one point of it. The state then has less symmetry than the law. In the variables φ = ρ e^(iθ):
+the states of lowest energy form the circle |φ| = v/√2, and the field has to settle at one point of it. The state then has less symmetry than the law. In the variables φ = ρ e^(iθ):
 
 ```math
 V = \lambda\,\big(|\phi|^2 - \tfrac12\,v^2\big)^2, \qquad \mathcal{L} = -\,\partial_\mu\rho\,\partial^\mu\rho - \rho^2\,\partial_\mu\theta\,\partial^\mu\theta - V(\rho)
@@ -310,9 +310,9 @@ V = \lambda\,\big(|\phi|^2 - \tfrac12\,v^2\big)^2, \qquad \mathcal{L} = -\,\part
 
 Small waves around the chosen state are of two kinds. ρ moves across the valley, where V is curved, and has a mass. θ moves along the valley, where V is flat, and is a massless wave (a Goldstone mode). Every broken continuous symmetry gives one such massless wave.
 
-## Electromagnetism: the gauge principle
+## Electromagnetism
 
-Electromagnetism is a vector field coupled to charges in such a way that the potential itself cannot be observed. This requirement, gauge symmetry, fixes both the force on a charge and the equations of the field.
+Electromagnetism is a vector field coupled to charges in such a way that the potential itself cannot be observed. This requirement, gauge symmetry, fixes the equations of the field.
 
 ### 4-potential and its coupling to a charge
 - id: eg.A
@@ -348,18 +348,6 @@ an antisymmetric tensor with 6 components, the electric and the magnetic field.
 
 ```math
 F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu, \qquad \vec E = -\nabla\varphi - \frac{\partial\vec A}{\partial t}, \qquad \vec B = \nabla\times\vec A, \qquad F_{i0} = \frac{E_i}{c}, \quad F_{ij} = \varepsilon_{ijk}B_k
-```
-
-### Lorentz force
-- id: eg.force
-- kind: consequence
-- tag: ← Euler–Lagrange equations for the particle
-- rests on: eg.F, lg.el, sr.pE
-
-here p = γmv and u^ν = dx^ν/dτ. The magnetic force is perpendicular to the velocity and does no work; only E changes the energy.
-
-```math
-\frac{dp_\mu}{d\tau} = e\,F_{\mu\nu}\,u^\nu \quad\Longleftrightarrow\quad \frac{d\vec p}{dt} = e\,\big(\vec E + \vec v\times\vec B\big), \qquad \frac{d(\gamma mc^2)}{dt} = e\,\vec E\cdot\vec v
 ```
 
 ### Equations without sources
@@ -427,10 +415,6 @@ the other two Maxwell equations, Gauss's law and the Ampère–Maxwell law. Char
 
 Because F is antisymmetric, ∂_ν∂_μF^νμ = 0: these equations have solutions only for a conserved current.
 
-## Electromagnetism: consequences
-
-Everything below follows from the action above: static forces, light, the energy of the field, and the Hamiltonian of a slow charge that quantum mechanics will use.
-
 ### Coulomb's law
 - id: ec.coulomb
 - kind: consequence
@@ -463,76 +447,3 @@ every component of E and B obeys the wave equation with the speed c = 1/√(ε�
 - rests on: ec.waves, eg.gauge, cf.scalar
 
 A_μ has 4 components. Gauge symmetry removes one, and Gauss's law, which contains no time derivative of E, is a constraint that removes another. Two remain at each point: the two polarizations of the wave. A term m²A_μA^μ in ℒ would break gauge symmetry, so the waves have ω = c|k|, the massless case of the Klein–Gordon relation (← Scalar field).
-
-### Energy and momentum of the field
-- id: ec.energy
-- kind: consequence
-- tag: ← Energy–momentum tensor
-- graph label: Energy and momentum of the electromagnetic field
-- rests on: cf.T, eg.action, eg.force
-
-the energy density u, the energy flux S (the Poynting vector) and the momentum density S/c². The field exchanges energy with charges at the rate j·E; only the total energy and momentum of charges and field are conserved.
-
-```math
-u = \frac{\varepsilon_0}{2}\,\vec E^{\,2} + \frac{1}{2\mu_0}\,\vec B^{\,2}, \qquad \vec S = \frac{1}{\mu_0}\,\vec E\times\vec B, \qquad \frac{\partial u}{\partial t} + \nabla\cdot\vec S = -\,\vec j\cdot\vec E
-```
-
-### E and B depend on the frame
-- id: ec.frame
-- kind: consequence
-- tag: ← F_μν is a tensor
-- rests on: eg.F, sr.lorentz
-
-under a boost with velocity v the components along v stay the same and the perpendicular ones mix. E and B are parts of one object: a charge at rest has only E, and the same charge seen in motion has B as well. Two combinations are the same in every frame.
-
-```math
-\vec E'_\perp = \gamma\,\big(\vec E + \vec v\times\vec B\big)_\perp, \qquad \vec B'_\perp = \gamma\,\Big(\vec B - \frac{\vec v\times\vec E}{c^2}\Big)_\perp, \qquad \vec E^{\,2} - c^2\vec B^{\,2}, \quad \vec E\cdot\vec B \quad \text{invariant}
-```
-
-### Slow charge: the Hamiltonian
-- id: ec.slow
-- kind: consequence
-- tag: ← L for v ≪ c, without the constant −mc²
-- rests on: eg.A, lg.pf
-
-L = ½mv² + eA·v − eφ. The canonical momentum is not mv, and H depends on p only through p − eA (minimal coupling).
-
-```math
-\vec p = \frac{\partial L}{\partial\vec v} = m\vec v + e\vec A, \qquad H = \frac{(\vec p - e\vec A)^2}{2m} + e\,\varphi
-```
-
-### A gauge transformation is canonical
-- id: ec.canon
-- kind: consequence
-- tag: ← canonical transformation; every observable generates a flow
-- rests on: ec.slow, eg.gauge, hc.canon
-
-for χ(x) it leaves x unchanged, shifts p by e∇χ and is generated by −eχ(x). The canonical momentum p depends on the gauge; the kinetic momentum π = p − eA = mv does not.
-
-```math
-\vec x\,' = \vec x, \qquad \vec p\,' = \vec p + e\nabla\chi, \qquad \vec p\,' - e\vec A\,' = \vec p - e\vec A
-```
-
-### Kinetic momenta do not commute
-- id: ec.pi
-- kind: consequence
-- tag: ← basic brackets
-- rests on: ec.slow, hc.props, eg.force
-
-the magnetic field is the non-commutativity of the kinetic momenta. With H = π²/2m + eφ and static fields, the law of motion gives the Lorentz force again.
-
-```math
-\{\pi_i, \pi_j\} = e\,(\partial_i A_j - \partial_j A_i) = e\,\varepsilon_{ijk}B_k, \qquad \dot\pi_i = \{\pi_i, H\} = \frac{1}{m}\,\pi_j\,\{\pi_i, \pi_j\} - e\,\partial_i\varphi = e\,\big(\vec E + \vec v\times\vec B\big)_i
-```
-
-### Magnetic moment
-- id: ec.moment
-- kind: consequence
-- tag: ← H in a uniform field B with A = ½B × x, using A·p = ½B·L
-- rests on: ec.slow, hc.angular
-
-to first order in B, orbital motion couples to the field through the angular momentum, with the energy −μ·B. Spin couples in the same way (see Spin).
-
-```math
-H = \frac{\vec p^{\,2}}{2m} - \frac{e}{2m}\,\vec B\cdot\vec L + \frac{e^2}{2m}\,\vec A^{\,2} + e\,\varphi, \qquad \vec\mu = \frac{e}{2m}\,\vec L
-```

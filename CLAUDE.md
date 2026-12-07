@@ -35,10 +35,14 @@ The files say what the course and the page are now. Do not keep a description of
 
 ## What goes into the course
 
-The course gives the most fundamental concepts of each subject: those needed to understand the deeper ones, quantum mechanics, general relativity and the hypotheses about quantum gravity. These rules decide what a part holds and how it is built.
+The course leads to the two most fundamental theories of physics, quantum field theory and general relativity, and to what is built on them: cosmology, quantum gravity and the universe as one quantum system. These are the target parts, V to IX. Classical mechanics, quantum mechanics, statistical mechanics, and special relativity with classical fields are the supporting parts, I to IV: each gives its subject at the most fundamental level, and only as far as the target parts need it. These rules decide what a part holds and how it is built.
 
+- **The supporting parts serve the target parts.** An idea of a supporting part stays only if an idea of a target part rests on it, directly or through other ideas: in Parts I to IV no idea is left that nothing rests on. In a target part an idea may stand for its own sake.
+- **The map of parts is the map of the theories.** A part rests on another part only when its subject does: quantum mechanics on classical mechanics alone, statistical mechanics on those two, special relativity and classical fields on classical mechanics alone, quantum field theory on quantum mechanics and on special relativity and classical fields, gravity on classical mechanics and on special relativity and classical fields. A part stands as early as the parts it rests on allow.
+- **An idea that needs two subjects goes where they meet.** What needs quantum mechanics together with relativity or electromagnetism (the relativistic phase, the gauge phase, identical particles, atoms) is stated in quantum field theory, not in quantum mechanics. What needs statistical mechanics together with quantum fields (a hot gas of quanta, thermal radiation) is stated in cosmology, where it is first used, so that quantum field theory does not come to rest on statistical mechanics.
+- **Parts and sections follow the theory, not the systems it is applied to.** Quantum mechanics is one part: the state vector, its evolution and symmetries, composite systems, and the quantum form of a coordinate with its momentum. A particle is not a subject of its own; particles as such appear in quantum field theory, as quanta.
 - **From first principles to consequences.** A part starts from its postulates and requirements, as few as possible, and derives the rest. Its sections follow the logical structure of the subject at the most fundamental level, not its history and not the order of a textbook. When a deeper structure is found, rebuild the part around it, completely if need be.
-- **Compact.** State as a consequence only what a later idea uses, in this part or in a later one, and derive it in the most fundamental way. What reduces to the principles and is not used again is left out. In a part that others build on, an idea that nothing rests on is a candidate for removal.
+- **Compact.** State as a consequence only what a later idea uses, in this part or in a later one, and derive it in the most fundamental way. What reduces to the principles and is not used again is left out.
 - **No examples and no caveats.** No illustrative examples and no remarks on idealizations, such as friction being neglected. A `special case` is stated only when later ideas rest on it.
 - **Inside its own subject.** A part does not look ahead: it does not mention later parts and does not say what an idea will become there. It states each concept in its own terms; the deeper meaning is stated in the part where it belongs. Looking back is free.
 - **One idea at a time.** Every idea, principle and convention is stated where it first applies, and nothing is announced beforehand. The introduction says how to read the tags and the marks and shows the map of parts. It holds no survey of the course, no list of principles and no list of conventions.
@@ -49,7 +53,7 @@ The course gives the most fundamental concepts of each subject: those needed to 
 A part is one file. Its name starts with the number of the part, and that number is also in its heading.
 
 ````markdown
-# Part III. Quantum mechanics: principles
+# Part II. Quantum mechanics
 
 One paragraph that says what the part covers.
 
@@ -139,4 +143,4 @@ This works only while the repository's Pages source is “GitHub Actions” (Set
 - State an idea only after everything it rests on. If something is missing, add it above first.
 - Say how firm an idea is. Use `hypothesis` and `speculation` where they apply; the build then marks everything built on them.
 - A claim that depends on recent results carries a link to its source in the text: `[source](https://arxiv.org/abs/…)`. Check such a claim before stating it.
-- Units and conventions: SI units, with ħ, c and G written out. From Part V on, temperature is measured in energy units (k_B = 1). Part VI uses natural units ħ = c = 1; Parts VII to X write the constants out again. The metric signature is (−, +, +, +), and repeated indices are summed. The text states each of them where it first applies.
+- Units and conventions: SI units, with ħ, c and G written out. From Part III on, temperature is measured in energy units (k_B = 1). Part V uses natural units ħ = c = 1; Parts VI to IX write the constants out again. The metric signature is (−, +, +, +), and repeated indices are summed. The text states each of them where it first applies.

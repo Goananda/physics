@@ -1,6 +1,6 @@
-# Part VIII. Cosmology
+# Part VII. Cosmology
 
-The expanding universe, its hot early history, inflation and the origin of structure.
+The expanding universe, a hot gas of quanta, the hot early history, inflation and the origin of structure.
 
 ## The expanding universe
 
@@ -122,6 +122,68 @@ the age of the universe is 13.8 billion years. Light has had a finite time to tr
 
 density and temperature grow without limit, and the theory predicts its own failure. The "Big Bang" is this hot, dense early state. It happened everywhere, not at one point of space.
 
+## A hot gas of quanta
+
+At a temperature T every mode of a field holds a thermal number of quanta. This gives the spectrum of thermal radiation and the energy density of any hot gas of fast particles.
+
+### Bose–Einstein and Fermi–Dirac distributions
+- id: qg.dist
+- kind: consequence
+- tag: ← Exchange of particles, applied to one mode of energy ε
+- rests on: qg.mu, te.equi, qc.pauli
+
+the average number of quanta in the mode. A mode of a boson field holds any number of them, as an oscillator does (← Oscillator at a temperature); a mode of a fermion field holds none or one (← Pauli exclusion). The upper sign is for bosons, the lower for fermions. μ can differ from zero only when the number of particles, or a charge that they carry, is conserved.
+
+```math
+\langle n\rangle = \frac{1}{e^{(\varepsilon - \mu)/T} \mp 1}
+```
+
+When ⟨n⟩ ≪ 1 both become the Boltzmann factor e^(−(ε − μ)/T).
+
+### Thermal radiation
+- id: qg.planck
+- kind: consequence
+- tag: ← Bose–Einstein distribution for photons; Counting states
+- rests on: qg.dist, pl.count, ec.dof
+
+photons are freely created and absorbed, so μ = 0. A volume V has V d³k/(2π)³ modes for each of the two polarizations, with ε = ħω = ħc|k|. The energy per unit volume and unit frequency is the Planck spectrum; its maximum is at ħω ≈ 2.8 T.
+
+```math
+u(\omega)\,d\omega = \frac{\hbar\,\omega^3}{\pi^2c^3}\,\frac{d\omega}{e^{\hbar\omega/T} - 1}
+```
+
+### Totals for radiation
+- id: qg.totals
+- kind: consequence
+- tag: ← integrating the Planck spectrum
+- rests on: qg.planck
+
+the energy density u, the pressure P, the entropy density s and the number density n of photons depend only on the temperature. A black surface emits the energy flux uc/4.
+
+```math
+u = \frac{\pi^2}{15}\,\frac{T^4}{(\hbar c)^3}, \qquad P = \frac{u}{3}, \qquad s = \frac{4u}{3T}, \qquad n = \frac{2\,\zeta(3)}{\pi^2}\,\frac{T^3}{(\hbar c)^3} \approx 0.24\,\frac{T^3}{(\hbar c)^3}
+```
+
+### Any relativistic gas
+- id: qg.rel
+- kind: consequence
+- tag: ← the same counting for particles with T ≫ mc²
+- rests on: qg.totals, sr.p4
+
+each bosonic state has half the energy density of photons, which have two polarizations, and each fermionic state has 7/8 of that. With g = (number of boson states) + 7/8 (number of fermion states):
+
+```math
+u = g\,\frac{\pi^2}{30}\,\frac{T^4}{(\hbar c)^3}
+```
+
+### Order and symmetry breaking
+- id: te.order
+- kind: consequence
+- tag: ← F = E − TS
+- rests on: te.Z, cf.ssb
+
+equilibrium at a fixed temperature minimizes F. At high T entropy wins, and the state is disordered and symmetric. At low T energy wins, and a field with a symmetry-breaking potential settles at one point of its valley (← Spontaneous symmetry breaking). The change between the two is a phase transition.
+
 ## The hot early universe
 
 Run backward, the expansion heats the universe. Its early history is that of a hot gas in equilibrium that cools as space grows, and what we observe today are the relics left behind as one reaction after another stopped.
@@ -151,7 +213,7 @@ a kind of particle stays in equilibrium while its reactions are faster than the 
 - kind: summary
 - tag: ← the above + the Standard Model + nuclear and atomic physics
 - graph label: Thermal history
-- rests on: he.freeze, sm.ewsb, gt.qcd, ch.levels, ex.kinds, te.order, sm.weak
+- rests on: he.freeze, sm.ewsb, gt.qcd, ch.atom, ex.kinds, te.order, sm.weak
 
 | Time | Temperature | Event |
 | --- | --- | --- |
@@ -213,7 +275,7 @@ distant supernovae, the microwave background and the distribution of galaxies sh
 \rho_\Lambda c^2 \approx 5\times10^{-10}\ \text{J/m}^3 \approx (2.2\ \text{meV})^4 \quad (\hbar = c = 1)
 ```
 
-A constant vacuum energy fits the data. Since 2024 the DESI survey of galaxies, combined with other data, has shown hints that dark energy weakens with time; they are not established ([source](https://news.osu.edu/new-desi-results-strengthen-hints-that-dark-energy-may-evolve)). Estimates of the vacuum energy of quantum fields exceed the observed value by many orders of magnitude (Part IX).
+A constant vacuum energy fits the data. Since 2024 the DESI survey of galaxies, combined with other data, has shown hints that dark energy weakens with time; they are not established ([source](https://news.osu.edu/new-desi-results-strengthen-hints-that-dark-energy-may-evolve)). Estimates of the vacuum energy of quantum fields exceed the observed value by many orders of magnitude.
 
 ### The standard model of cosmology
 - id: he.lcdm
@@ -297,7 +359,7 @@ a region slightly denser than average pulls in more matter. In the matter era th
 - tag: ← the second law
 - rests on: en.second, if.growth
 
-the early universe was hot and in thermal equilibrium, and still its entropy was very low. For gravitating matter the uniform state is the unlikely one: clumping increases entropy, and black holes have the most (Part IX). The radiation in the observable universe has an entropy of about 10⁹⁰, its black holes already about 10¹⁰⁴, and the maximum is about 10¹²². Why the universe started so smooth is the open question behind the second law.
+the early universe was hot and in thermal equilibrium, and still its entropy was very low. For gravitating matter the uniform state is the unlikely one: clumping increases entropy. The radiation in the observable universe has an entropy of about 10⁹⁰, far below the largest entropy that its content could have. Why the universe started so smooth is the open question behind the second law.
 
 ### Open
 - id: if.open
