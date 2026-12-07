@@ -10,7 +10,7 @@ Gravity is not a force acting in spacetime. It is the geometry of spacetime, in 
 - id: gg.newton
 - kind: special case
 - tag: starting point, ← H = T + V
-- rests on: tv.gal, tv.newton
+- rests on: tv.H, tv.newton
 
 written as a field theory, a mass m has the potential energy mΦ in the gravitational potential Φ, and the density of mass ρ is the source of Φ. For a point mass M, Φ = −GM/r.
 
@@ -31,9 +31,9 @@ the equation for Φ has no time derivatives, so the field would follow its sourc
 - id: gg.equiv
 - kind: postulate
 - tag: experiment, then postulate
-- rests on: gg.newton, sr.vectors
+- rests on: gg.newton, sr.vectors, tv.frame
 
-the mass m cancels from the equation of motion. All bodies fall in the same way, whatever their mass and composition; this is verified to about one part in 10¹⁵. So gravity disappears in a small freely falling laboratory, and uniform acceleration imitates it exactly. Postulate: in a small enough freely falling frame all laws of physics take their special-relativistic form.
+the mass m cancels from the equation of motion. All bodies fall in the same way, whatever their mass and composition; this is verified to about one part in 10¹⁵. So gravity disappears in a small freely falling laboratory, and uniform acceleration imitates it exactly (← Accelerated frame). Postulate: in a small enough freely falling frame all laws of physics take their special-relativistic form.
 
 ### What cannot be removed
 - id: gg.tides

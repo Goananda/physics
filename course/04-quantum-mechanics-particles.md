@@ -268,7 +268,7 @@ A(E_n) \approx 2\pi\hbar\,n \quad\Longrightarrow\quad E_{n+1} - E_n \approx 2\pi
 - id: pl.paths
 - kind: consequence
 - tag: ← split U(t) into N short steps ε = t/N, insert Σ|x⟩⟨x| between them, and in each step insert Σ|p⟩⟨p| and do the Gaussian integral over p
-- rests on: qd.U, pl.x, pl.pstates, pl.V, tv.L, lg.action
+- rests on: qd.U, pl.x, pl.pstates, pl.V, tv.H, lg.action
 
 the amplitude to go from x_a to x_b is a sum over all paths, each with the phase of its classical action.
 

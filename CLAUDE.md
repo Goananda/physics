@@ -33,6 +33,17 @@ This file is the instruction for every change in this repository. The repository
 
 The files say what the course and the page are now. Do not keep a description of changes anywhere: no changelog, no version notes, no mention of earlier versions, no comment on what something used to be or why it was changed. Keep a commit message and the text of a pull request to one short line.
 
+## What goes into the course
+
+The course gives the most fundamental concepts of each subject: those needed to understand the deeper ones, quantum mechanics, general relativity and the hypotheses about quantum gravity. These rules decide what a part holds and how it is built.
+
+- **From first principles to consequences.** A part starts from its postulates and requirements, as few as possible, and derives the rest. Its sections follow the logical structure of the subject at the most fundamental level, not its history and not the order of a textbook. When a deeper structure is found, rebuild the part around it, completely if need be.
+- **Compact.** State as a consequence only what a later idea uses, in this part or in a later one, and derive it in the most fundamental way. What reduces to the principles and is not used again is left out. In a part that others build on, an idea that nothing rests on is a candidate for removal.
+- **No examples and no caveats.** No illustrative examples and no remarks on idealizations, such as friction being neglected. A `special case` is stated only when later ideas rest on it.
+- **Inside its own subject.** A part does not look ahead: it does not mention later parts and does not say what an idea will become there. It states each concept in its own terms; the deeper meaning is stated in the part where it belongs. Looking back is free.
+- **One idea at a time.** Every idea, principle and convention is stated where it first applies, and nothing is announced beforehand. The introduction says how to read the tags and the marks and shows the map of parts. It holds no survey of the course, no list of principles and no list of conventions.
+- **Only the notes and the graph.** The course holds statements and what they rest on. No commentary on how the course or a part is built, no reading guide, no notes for the author. What an agent has to know about forming the course is written in this file.
+
 ## How the course is written
 
 A part is one file. Its name starts with the number of the part, and that number is also in its heading.
@@ -86,7 +97,7 @@ The text:
 - To start a paragraph with `- `, `1. ` or `#`, put a backslash before it.
 - A mention of another idea (`← Name`) or of a part (`Part IV`) is plain text. After renaming an idea or renumbering parts, search `course/` for the old words.
 
-`00-intro.md` holds the title (`# …`), the subtitle (one paragraph) and the introduction. The line `{{map of parts}}` is where the page draws the map of parts.
+`00-intro.md` holds the title (`# …`), the subtitle (one paragraph) and the introduction: how to read the tags and the marks, and the line `{{map of parts}}`, where the page draws the map of parts.
 
 ## What the build works out
 
@@ -104,6 +115,7 @@ Do not write these by hand; the build derives them and the page shows them.
 - **Remove an idea.** Delete its block. The build lists the ideas that rested on it; decide for each what it rests on now.
 - **Move an idea or a section.** Move the block and build. An order that breaks “only after everything it rests on” is reported.
 - **Rename an idea.** Change the heading, keep the id, and search `course/` for mentions of the old name.
+- **Rebuild a part.** Write its sections in the order of the reasoning. Keep the id of every idea that survives, so that its address and the ideas that rest on it still hold. The build lists every idea of the other parts that rested on a removed one; decide for each what it rests on now. Then search `course/` for the names of the ideas and sections that were removed or renamed.
 - **Add a part.** Add a file `NN-name.md`, renumber the files and headings after it, and correct every `Part N` in the texts, the introduction included.
 - **Add an area.** Add it to `course/settings.json` with its prefixes, and give it a colour `--t<id>` in `page/style.css`: once for the light theme and in both dark blocks. The kinds of ideas are fixed by the page, which draws a shape for each; `settings.json` only names and describes them.
 
@@ -127,4 +139,4 @@ This works only while the repository's Pages source is “GitHub Actions” (Set
 - State an idea only after everything it rests on. If something is missing, add it above first.
 - Say how firm an idea is. Use `hypothesis` and `speculation` where they apply; the build then marks everything built on them.
 - A claim that depends on recent results carries a link to its source in the text: `[source](https://arxiv.org/abs/…)`. Check such a claim before stating it.
-- Units and conventions are listed at the end of `00-intro.md`. Follow them.
+- Units and conventions: SI units, with ħ, c and G written out. From Part V on, temperature is measured in energy units (k_B = 1). Part VI uses natural units ħ = c = 1; Parts VII to X write the constants out again. The metric signature is (−, +, +, +), and repeated indices are summed. The text states each of them where it first applies.

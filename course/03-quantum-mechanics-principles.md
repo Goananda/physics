@@ -340,7 +340,7 @@ U(\varepsilon) = e^{-i\varepsilon G/\hbar}, \quad G = G^{\dagger}, \qquad \frac{
 - kind: requirement
 - tag: requirement: all observers agree on the phase; ← 4-momentum
 - graph label: De Broglie relation: one ħ for energy and momentum
-- rests on: qd.sym, qd.sol, sr.p4, sr.simul, gi.algebra
+- rests on: qd.sym, qd.sol, sr.p4, sr.simul, gi.ten
 
 between two events separated by a in space and by t in time, the phase of a state of definite energy and momentum differs by k·a − ωt. Here ω = E/ħ, and k is what the generator of shifts in space measures (the wave vector of a plane wave, see Particle on a line). If all observers are to agree on this number, (ω/c, k) must be a 4-vector, because (ct, a) is one. (E/c, p) is a 4-vector too, and by the principle of relativity E = ħω holds in every frame. Two 4-vectors whose time components agree in every frame are equal, so p = ħk: the generator of shifts in space is the momentum, with the same ħ that ties the generator of shifts in time to the energy.
 
@@ -354,7 +354,7 @@ A particle at rest has p = 0, and its phase is that of a clock: −mc²t₀/ħ. 
 -\frac{mc^2}{\hbar}\,t_0 = -\frac{mc^2}{\hbar}\,\gamma\Big(t - \frac{\vec v\cdot\vec a}{c^2}\Big) = \frac{\vec p\cdot\vec a - E\,t}{\hbar}, \qquad \vec p = \gamma m\vec v, \quad E = \gamma mc^2
 ```
 
-For slow particles the rest energy mc² is a constant in H and changes only the overall phase (← General solution), so it drops out of non-relativistic quantum mechanics. What it leaves behind is the phase that a boost gives to a state, proportional to the mass (← The generators of boosts and translations do not commute).
+For slow particles the rest energy mc² is a constant in H and changes only the overall phase (← General solution), so it drops out of non-relativistic quantum mechanics. What it leaves behind is the phase that a boost gives to a state, proportional to the mass (← Ten symmetries, ten conserved quantities: the mass in the bracket of a boost with a shift).
 
 ### Properties of the commutator
 - id: qd.comm

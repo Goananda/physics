@@ -137,9 +137,9 @@ With gravity the Hamiltonian of a closed universe does not generate evolution: i
 - id: wd.zero
 - kind: consequence
 - tag: ← Friedmann equations + General covariance
-- rests on: ex.friedmann, ec.coulomb
+- rests on: ex.friedmann, ec.coulomb, lg.repar
 
-in general relativity the time coordinate has no meaning of its own (← General covariance): relabelling the moments, t → f(t), changes nothing. A law with this freedom has a Hamiltonian that vanishes on every solution. The expanding universe shows it. Keep the freedom as a function N(t), with N dt in place of dt in the metric. For a unit of coordinate volume, the Hamiltonian of the scale factor a and of matter with the density ρ is
+in general relativity the time coordinate has no meaning of its own (← General covariance): relabelling the moments, t → f(t), changes nothing. A law with this freedom has a Hamiltonian that vanishes on every solution (← No preferred parameter, no Hamiltonian). The expanding universe shows it. Keep the freedom as a function N(t), with N dt in place of dt in the metric. For a unit of coordinate volume, the Hamiltonian of the scale factor a and of matter with the density ρ is
 
 ```math
 H = N\,C, \qquad C = -\frac{2\pi G}{3c^2}\,\frac{p_a^2}{a} - \frac{3kc^4}{8\pi G}\,a + \rho c^2 a^3, \qquad p_a = -\frac{3c^2}{4\pi G}\,\frac{a\,\dot a}{N}
