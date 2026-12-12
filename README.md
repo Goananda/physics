@@ -1,26 +1,24 @@
-# Physics: the full course
+# Physics from first principles
 
-**Read it here: https://goananda.github.io/physics/**
+[Read the course and explore the graph of ideas](https://goananda.github.io/physics/)
 
-The most fundamental theories of physics as one chain of reasoning, from the idea of a state and a law to the hypothesis that the two are one object. Every idea is stated only after everything it rests on.
+The course develops quantum field theory and general relativity from their physical foundations. It brings the two theories together in cosmology and quantum gravity, then considers how a quantum description of the entire universe can account for observers, clocks and records.
 
-One page shows the course in two ways.
+Each idea has a concise statement in the notes and a node in the graph. Arrows run from a premise to a result that uses it. The graph distinguishes postulates, definitions, requirements, observations and deductions. Hypotheses, speculative proposals and the results that depend on them carry distinct marks in both views.
 
-- **The notes.** The course as text: nine parts, each idea a short statement with a name, its formulas, and a tag that says where it comes from: a postulate, a definition, an experiment, or a consequence of the ideas above it.
-- **The graph of ideas.** Every statement is a node, linked to the ideas it rests on directly. Select a node to see everything it rests on and everything built on it; from the graph you can go to the statement in the notes and back.
-
-Both views mark how firm an idea is. What rests only on postulates, experiments and their consequences is established. A hypothesis or a speculation is marked, and so is everything built on it: in the notes by the mark beside the statement, on the graph by the outline of the node (solid, dashed or dotted).
-
-## The parts
+## Foundations
 
 1. Classical mechanics
 2. Quantum mechanics
 3. Statistical mechanics
 4. Special relativity and classical fields
+
+## Theories and implications
+
 5. Quantum field theory
-6. Gravity
+6. General relativity
 7. Cosmology
 8. Quantum gravity
 9. The universe as one quantum system
 
-The text of the course is in `course/`, one file per part.
+The [course sources](course/) contain one Markdown file per part.

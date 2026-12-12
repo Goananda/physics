@@ -12,14 +12,12 @@
     {"id": "U", "name": "The quantum universe", "short": "Quantum universe", "prefixes": ["ev", "hs", "wd"]}
   ],
   "kinds": [
-    {"id": "post", "name": "postulate", "plural": "Postulates", "what": "assumed; justified only by agreement with experiment"},
-    {"id": "def", "name": "definition", "plural": "Definitions", "what": "introduces a concept or a notation"},
-    {"id": "req", "name": "requirement", "plural": "Requirements", "what": "a condition that any acceptable law must satisfy"},
-    {"id": "exp", "name": "experiment", "plural": "Experiment", "what": "an observed fact that the theory has to reproduce"},
-    {"id": "thm", "name": "consequence", "plural": "Consequences", "what": "follows from the ideas above it"},
-    {"id": "ex", "name": "special case", "plural": "Special cases", "what": "an example or the simplest instance of a general idea"},
-    {"id": "hyp", "name": "hypothesis", "plural": "Hypotheses, open questions", "what": "not established: a hypothesis, an interpretation or an open question"},
-    {"id": "spec", "name": "speculation", "plural": "Speculation", "what": "a bold proposal that goes well beyond what calculation or experiment supports"},
-    {"id": "syn", "name": "summary", "plural": "Summaries", "what": "brings several lines together"}
+    {"id": "post", "name": "postulate", "plural": "Postulates", "what": "starting assumptions"},
+    {"id": "def", "name": "definition", "plural": "Definitions", "what": "concepts and conventions"},
+    {"id": "req", "name": "requirement", "plural": "Requirements", "what": "conditions on a theory"},
+    {"id": "exp", "name": "experiment", "plural": "Experiment", "what": "empirical inputs"},
+    {"id": "thm", "name": "consequence", "plural": "Consequences", "what": "deductions"},
+    {"id": "hyp", "name": "hypothesis", "plural": "Hypotheses, open questions", "what": "conditional proposals"},
+    {"id": "spec", "name": "speculation", "plural": "Speculation", "what": "conjectural extensions"}
   ]
 }

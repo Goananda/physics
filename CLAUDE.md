@@ -1,6 +1,6 @@
 # Instructions for agents
 
-This file is the instruction for every change in this repository. The repository is the source of one page, the course “Physics: the full course”, shown as notes and as a graph of ideas. To change the course, change the files here, build, check and publish. Never edit `build/` or a published page by hand: the next build replaces it.
+This file is the instruction for every change in this repository. The repository is the source of one page, the course “Physics from first principles”, shown as notes and as a graph of ideas. To change the course, change the files here, build, check and publish. Never edit `build/` or a published page by hand: the next build replaces it.
 
 `README.md` is for readers of the repository: a short public description of the course and the link to the page. It holds no instructions; keep it that way.
 
@@ -12,8 +12,9 @@ This file is the instruction for every change in this repository. The repository
 
 | Path | What it holds |
 | --- | --- |
-| `course/` | The text of the course. `00-intro.md`: title, subtitle, introduction. One file per part. `settings.json`: the areas and the kinds of ideas. |
+| `course/` | The text of the course. `00-intro.md`: title and subtitle. One file per part. `settings.json`: the areas and the kinds of ideas. |
 | `page/` | The page. `page.html`: the template. `style.css`. `viewer.js`: notes, graph, panel, search. `router.js`: addresses, the two views, the theme. |
+| `vendor/fonts/` | Text fonts and their licence. |
 | `vendor/katex/` | KaTeX 0.19.1, which typesets the formulas: files of its npm package, unchanged. |
 | `tools/` | `build.py`, `check_formulas.js`, `test_page.py`. |
 | `build/` | What a build writes. Not committed. |
@@ -31,7 +32,7 @@ This file is the instruction for every change in this repository. The repository
 
 ## Only the present state
 
-The files say what the course and the page are now. Do not keep a description of changes anywhere: no changelog, no version notes, no mention of earlier versions, no comment on what something used to be or why it was changed. Keep a commit message and the text of a pull request to one short line.
+Describe the course as it stands. Keep the history in Git. Use a single short line for each commit message and pull request description.
 
 ## What goes into the course
 
@@ -41,11 +42,11 @@ The course leads to the two most fundamental theories of physics, quantum field 
 - **The map of parts is the map of the theories.** A part rests on another part only when its subject does: quantum mechanics on classical mechanics alone, statistical mechanics on those two, special relativity and classical fields on classical mechanics alone, quantum field theory on quantum mechanics and on special relativity and classical fields, gravity on classical mechanics and on special relativity and classical fields. A part stands as early as the parts it rests on allow.
 - **An idea that needs two subjects goes where they meet.** What needs quantum mechanics together with relativity or electromagnetism (the relativistic phase, the gauge phase, identical particles, atoms) is stated in quantum field theory, not in quantum mechanics. What needs statistical mechanics together with quantum fields (a hot gas of quanta, thermal radiation) is stated in cosmology, where it is first used, so that quantum field theory does not come to rest on statistical mechanics.
 - **Parts and sections follow the theory, not the systems it is applied to.** Quantum mechanics is one part: the state vector, its evolution and symmetries, composite systems, and the quantum form of a coordinate with its momentum. A particle is not a subject of its own; particles as such appear in quantum field theory, as quanta.
-- **From first principles to consequences.** A part starts from its postulates and requirements, as few as possible, and derives the rest. Each postulate, requirement or observed fact that other ideas use is an idea of its own, with its kind; it is not stated inside the text of another idea. The sections follow the logical structure of the subject at the most fundamental level, not its history and not the order of a textbook. A section is one step of the reasoning: the framework stands before the systems it is applied to, and a law before its solutions. When a deeper structure is found, rebuild the part around it, completely if need be.
+- **From first principles to consequences.** A part starts from its postulates and requirements, as few as possible, and derives the rest. Each postulate, requirement or observed fact that other ideas use is an idea of its own, with its kind; it is not stated inside the text of another idea. The sections follow the logical structure of the subject at the most fundamental level, not its history and not the order of a textbook. Each section is one step in the argument. State a framework before its applications and a law before its solutions. When a deeper structure is found, rebuild the part around it, completely if need be.
 - **Compact.** State as a consequence only what a later idea uses, in this part or in a later one, and derive it in the most fundamental way. What reduces to the principles and is not used again is left out.
-- **No examples and no caveats.** No illustrative examples and no remarks on idealizations, such as friction being neglected. A `special case` is stated only when later ideas rest on it.
+- **No examples and no caveats.** No illustrative examples and no remarks on idealizations, such as friction being neglected. State a particular case only when later ideas depend on it.
 - **Inside its own subject.** A part does not look ahead: it does not mention later parts and does not say what an idea will become there. It states each concept in its own terms; the deeper meaning is stated in the part where it belongs. Looking back is free.
-- **One idea at a time.** Every idea, principle and convention is stated where it first applies, and nothing is announced beforehand. The introduction says how to read the tags and the marks and shows the map of parts. It holds no survey of the course, no list of principles and no list of conventions.
+- **One idea at a time.** Every idea, principle and convention is stated where it first applies, and nothing is announced beforehand. The contents list the parts and sections in their logical order.
 - **Only the notes and the graph.** The course holds statements and what they rest on. No commentary on how the course or a part is built, no reading guide, no notes for the author. What an agent has to know about forming the course is written in this file.
 
 ## How the course is written
@@ -59,23 +60,17 @@ One paragraph that says what the part covers.
 
 ## Title of a section
 
-Optional lead: text that opens the section.
-
 ### Name of the idea, as the notes print it
 - id: qp.example
 - kind: consequence
-- tag: ← state vector
 - graph label: A shorter name for the node
-- rests on: qp.state, qm.born
+- rests on: qp.state, qp.born
 
-the text of the idea. The first paragraph continues the sentence “Name (tag): …”, so it starts with a small letter.
+State the idea in a single short paragraph, with its essential conditions.
 
 ```math
 \langle A\rangle = \langle\psi|\hat A|\psi\rangle
 ```
-
-- A list item.
-- Another one.
 ````
 
 The lines `- key: value` follow the heading directly; an empty line separates them from the text.
@@ -83,8 +78,9 @@ The lines `- key: value` follow the heading directly; an empty line separates th
 | Key | Meaning |
 | --- | --- |
 | `id` | Required. Two small letters, a full stop, then letters and digits. It must be unique. The two letters are the prefix of a topic; `course/settings.json` assigns each prefix to an area, which gives the colour. The id is also the address of the idea (`#i-qp-example`, `#g-qp-example`), so do not change the id of an existing idea without need. |
-| `kind` | Required. `postulate`, `definition`, `requirement`, `experiment`: these stand by themselves and count as established. `hypothesis`: a conjecture, an interpretation or an open question. `speculation`: a bold proposal well beyond what calculation or experiment supports. `consequence`, `special case`, `summary`: as firm as the weakest idea they rest on. |
-| `tag` | The note in parentheses after the name: where the idea comes from. Usually the kind (`postulate`), `← X` (follows from X) or `⇔ X` (equivalent to X). `the above` means the idea directly above in the same section; the build checks that the idea rests on it. |
+| `kind` | Required. Choose `postulate`, `definition`, `requirement`, `experiment`, `hypothesis`, `speculation` or `consequence`. A consequence inherits the least certain status of its premises. |
+| `tag` | Optional derivation label in the graph panel. The build checks that `the above` refers to a prerequisite directly above the idea in the same section. |
+| `sources` | Optional HTTPS links in Markdown, separated by ` · `. The graph panel displays the references for that idea. |
 | `graph label` | The label of the node, when the name is too long for it. Keep labels under about 55 characters. |
 | `rests on` | The ids of the ideas this one uses directly, separated by commas. Each must stand above it in the notes. List what the text really uses. The build drops a link that another one already implies, so the graph shows only direct prerequisites; `id!` keeps a link on the graph even when it is implied. |
 | `also from` | A second, independent route to the idea. It is drawn as a link, but the build does not count it when it decides which links are implied. |
@@ -101,7 +97,7 @@ The text:
 - To start a paragraph with `- `, `1. ` or `#`, put a backslash before it.
 - A mention of another idea (`← Name`) or of a part (`Part IV`) is plain text. After renaming an idea or renumbering parts, search `course/` for the old words.
 
-`00-intro.md` holds the title (`# …`), the subtitle (one paragraph) and the introduction: how to read the tags and the marks, and the line `{{map of parts}}`, where the page draws the map of parts.
+`00-intro.md` contains the title (`# …`) and one subtitle paragraph. The page generates the contents from the part and section headings.
 
 ## What the build works out
 
@@ -125,7 +121,7 @@ Do not write these by hand; the build derives them and the page shows them.
 
 ## The page
 
-- It stays one self-contained file. Scripts and styles are inside it; only the text fonts come from Google Fonts.
+- The page is a self-contained HTML file. The build embeds scripts, styles, typefaces and their licences.
 - It is shown in a sandboxed frame. `alert`, `confirm`, `prompt`, printing and downloads do not work there. Browser storage may be missing: every use of it is inside `try`/`catch`, and the page works without it.
 - An address is a name of letters, digits and hyphens in `location.hash`: `#i-qp-state` (an idea in the notes), `#g-qp-state` (its node), `#s12` (a section), `#p3` (a part), `#g` (the graph). Keep to that form: the frame passes nothing else.
 - `page.html` has placeholders `{{…}}` that `tools/build.py` fills. Add or rename one in both places.
@@ -139,8 +135,8 @@ This works only while the repository's Pages source is “GitHub Actions” (Set
 
 ## Writing rules
 
-- English. Short, exact sentences. One idea is one statement with a name.
+- Use English throughout, including comments, metadata and maintenance notes. Give each idea a name and a concise statement.
 - State an idea only after everything it rests on. If something is missing, add it above first.
 - Say how firm an idea is. Use `hypothesis` and `speculation` where they apply; the build then marks everything built on them.
-- A claim that depends on recent results carries a link to its source in the text: `[source](https://arxiv.org/abs/…)`. Check such a claim before stating it.
+- Verify claims that depend on recent results and cite them in the `sources` field.
 - Units and conventions: SI units, with ħ, c and G written out. From Part III on, temperature is measured in energy units (k_B = 1). Part V uses natural units ħ = c = 1; Parts VI to IX write the constants out again. The metric signature is (−, +, +, +), and repeated indices are summed. The text states each of them where it first applies.

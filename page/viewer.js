@@ -131,7 +131,7 @@ function addMathTspans(textEl, str, x, lineDy){
   if (cur !== 0){ const t = el('tspan', {dy: (cur * 4.2).toFixed(1)}, textEl); t.textContent = '​'; }
 }
 const LEVELS = [                          // how firm the ground under an idea is; the outline of its node shows it
-  {name: 'Established', what: 'rests only on postulates, experiments and their consequences', on: ''},
+  {name: 'Main argument', what: 'postulates, definitions, observations and results under the stated assumptions', on: ''},
   {name: 'Hypothesis', what: 'a hypothesis, or an idea built on one', on: 'rests on a hypothesis'},
   {name: 'Speculation', what: 'a speculation, or an idea built on one', on: 'rests on a speculation'}];
 function levelGlyph(l){
@@ -439,7 +439,7 @@ function buildHeads(){
 }
 
 /* ---------- saved manual positions (per viewer, optional) ---------- */
-const KEY = () => 'physics-graph-moves-' + layout;
+const KEY = () => 'physics-principles-moves-' + layout;
 function loadMoves(){ try { return JSON.parse(localStorage.getItem(KEY()) || '{}'); } catch (e) { return {}; } }
 function saveMoves(m){ try { localStorage.setItem(KEY(), JSON.stringify(m)); } catch (e) {} }
 let moves = {};
@@ -721,80 +721,52 @@ function typeset(scope){                  // formulas are typeset when KaTeX is 
 }
 function typesetPanel(){ typeset(panel); }
 function nbPanelHTML(){
-  const C = NB_CHECK, sizes = NB.secs.map(s => s.ids.length);
   const curS = selected ? secOf(selected) : -1;
   let toc = '';
   NB.parts.forEach((P, pi) => {
     toc += `<button type="button" class="tp" data-nbpart="${pi}"><span class="k">Part ${P.n}</span>${esc(P.name)}</button>`;
     NB.secs.forEach((s, si) => {
       if (s.p !== pi) return;
-      toc += `<div class="ts${curS === si ? ' cur' : ''}"><button type="button" class="tgo" data-nbsec="${si}" title="Show on the graph"><span class="sn">${s.c}</span><span class="tt">${fmtHTML(s.t)}</span><span class="tn">${s.ids.length}</span><span class="td">${fmtHTML(s.d)}</span></button><button type="button" class="trd" data-read="#s${si + 1}" title="Open this section in the notes">read →</button></div>`;
+      toc += `<div class="ts${curS === si ? ' cur' : ''}"><button type="button" class="tgo" data-nbsec="${si}" title="Show on the graph"><span class="sn">${s.c}</span><span class="tt">${fmtHTML(s.t)}</span><span class="tn">${s.ids.length}</span></button><button type="button" class="trd" data-read="#s${si + 1}" title="Open this section in the notes">read →</button></div>`;
     });
   });
   return sheetHead('Contents') + `
-      <h2>The notes as a graph</h2>
-      <p>The graph and the notes are one structure. Every idea of the notes is a node; an arrow runs from an idea to each idea that needs it, and every arrow points down: nothing rests on what stands below it.</p>
-      <div class="nbstats"><div><b>${NB.parts.length}</b><span>parts</span></div><div><b>${NB.secs.length}</b><span>sections</span></div><div><b>${C.placed}</b><span>ideas</span></div></div>
-      <p class="${C.back || C.placed !== C.total ? '' : 'ok'}"><b>Order check.</b> ${L(C.down, 'link goes', 'links go')} down from an earlier section to a later one, ${L(C.fwd, 'link stays', 'links stay')} inside a section and ${C.fwd === 1 ? 'goes' : 'go'} down to a lower row; ${C.back} go back. A section holds from ${Math.min(...sizes)} to ${Math.max(...sizes)} ideas.</p>
-      <h3>How to read</h3>
-      <p>A band is a section of the notes, with its number and title on the left. Inside a band an idea stands one row below the lowest of its prerequisites, so a chain of reasoning runs straight down.</p>
-      <p>As a rule an idea keeps only its direct prerequisites: what already follows through a chain has no arrow of its own.</p>
-      <p>Click a node: everything it rests on lights up, directly or through a chain, and this panel shows the idea with its formulas and the button “Read in the notes”. The wheel scrolls; Ctrl + wheel or two fingers zoom.</p>
-      <h3>Shape is the kind of statement</h3>
-      ${legendKinds()}
-      <h3>Outline is how firm the ground is</h3>
-      ${legendLevels()}
-      <p class="note">A consequence is only as firm as what it rests on: a dashed or dotted rectangle follows from a hypothesis or a speculation, and its panel says from which.</p>
-      <h3>Colour is the area</h3>
-      ${legendTracks()}
-      <h3>Contents</h3>
-      <div class="toc">${toc}</div>`;
+    <h2>Contents</h2>
+    <p class="note">A → B &nbsp;·&nbsp; B uses A</p>
+    <div class="toc">${toc}</div>
+    ${legendHTML()}`;
+}
+function legendHTML(){
+  return `<h3>Statement</h3>${legendKinds()}<h3>Status</h3>${legendLevels()}<h3>Subject</h3>${legendTracks()}`;
 }
 function aboutHTML(){
-  const key = (c, t) => `<div class="keyline"><svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="var(${c})" stroke-width="2"/><path d="M26,1 L33,5 L26,9 z" fill="var(${c})"/></svg>${t}</div>`;
-  return sheetHead('How to read the graph') + `
-      <h2>Graph of ideas</h2>
-      <p>All ${ST.nodes} ideas of the notes and the ${ST.edges} links between them. An arrow <b>B → A</b> means: A is stated or derived with the help of B. As a rule an idea keeps only its direct prerequisites: what already follows through a chain has no arrow of its own.</p>
-      <h3>Two layouts</h3>
-      <ul>
-        <li><b>By the notes</b>: parts and sections from top to bottom, in the order of the text.</li>
-        <li><b>Layers</b>: every idea stands below all its prerequisites and as high as they allow; the longest chain has ${ST.depth} layers.</li>
-      </ul>
-      <p>In both, every arrow points down. A node can be dragged aside, but only between what it rests on and what rests on it, so no arrow ever turns upwards.</p>
-      <p><button type="button" class="btn" id="gvNbOpen">Open the layout “By the notes”</button></p>
-      <h3>Click a node</h3>
-      ${key('--pre', 'everything it rests on lights up, directly or through a chain')}
-      <p>The panel shows the idea with its formulas, its direct prerequisites, the reading path that leads to it, what follows from it, and the button “Read in the notes”.</p>
-      <h3>Shape is the kind of statement</h3>
-      ${legendKinds()}
-      <h3>Outline is how firm the ground is</h3>
-      ${legendLevels()}
-      <p class="note">A consequence is only as firm as what it rests on: a dashed or dotted rectangle follows from a hypothesis or a speculation, and its panel says from which.</p>
-      <h3>Colour is the area</h3>
-      ${legendTracks()}
-      <p class="note">Drag a node to move it: the new place is remembered in this browser, and “Reset layout” restores the original. Drag the background to pan; the wheel or two fingers zoom.</p>`;
+  return sheetHead('Graph of ideas') + `<h2>Graph of ideas</h2>
+    <p>A → B &nbsp;·&nbsp; B uses A</p>
+    <p class="note">${ST.depth} layers · ${ST.nodes} ideas · ${ST.edges} links</p>
+    <button type="button" class="btn" id="gvNbOpen">Contents</button>
+    ${legendHTML()}`;
+}
+function sources(n){
+  const rr = n.sources || [];
+  return rr.length ? '<p class="note refs">' + rr.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join(' · ') + '</p>' : '';
 }
 function ideaHTML(){
-  const n = byId.get(selected), A = anc(selected), D = des(selected);
+  const n = byId.get(selected), A = anc(selected);
   const at = NB_AT.get(n.id), s = NB.secs[at.s], P = NB.parts[s.p];
   const path = NODES.filter(m => A.has(m.id));           // NODES are in the order of the notes
-  const need = new Set(path.map(m => secOf(m.id))); need.delete(at.s);
   const pathItem = m => `<li><button type="button" data-go="${m.id}"><span class="dot dot${m.tr}"></span><span class="sec">${secTag(m.id)}</span>${fmtHTML(m.l)}</button></li>`;
   return sheetHead(plain(n.l)) + `
       <button type="button" class="btn close" id="gvClearSel" aria-label="Clear the selection">✕</button>
       <div class="meta-line"><span class="tag">${kindGlyph(n.k)}${KIND[n.k].name}</span><span class="tag" title="${esc(TRACK[n.tr].name)}"><span class="dot dot${n.tr}"></span>${esc(TRACK[n.tr].name)}</span></div>
       <h2>${fmtHTML(n.l)}</h2>
-      <div class="bookline"><span class="sec">${s.c}</span> <button type="button" class="linkish" data-nbgo="${n.id}" title="${layout === 'nbook' ? 'Show on the graph' : 'Show in the layout “By the notes”'}">${fmtHTML(s.t)}</button> <span class="muted">· Part ${P.n}, idea ${at.k + 1} of ${s.ids.length}</span></div>
-      ${n.on ? `<p class="status lv${n.lv}">${levelGlyph(n.lv)}<span>Not established: it ${LEVELS[n.lv].on}, ${n.on.map(id => `<button type="button" class="linkish" data-go="${id}">${fmtHTML(byId.get(id).l)}</button>`).join(' and ')}.</span></p>` : ''}
-      ${bodyHTML(n)}
+      <div class="bookline"><span class="sec">${s.c}</span> <button type="button" class="linkish" data-nbgo="${n.id}" title="${layout === 'nbook' ? 'Show on the graph' : 'Show in the layout “By the notes”'}">${fmtHTML(s.t)}</button> <span class="muted">· Part ${P.n}, idea ${at.k + 1} of ${s.ids.length} · <code>${esc(n.id)}</code></span></div>
+      ${n.on ? `<p class="status lv${n.lv}">${levelGlyph(n.lv)}<span>Depends on ${n.on.map(id => `<button type="button" class="linkish" data-go="${id}">${fmtHTML(byId.get(id).l)}</button>`).join(' and ')}.</span></p>` : ''}
+      ${bodyHTML(n)}${sources(n)}
       <p class="readline"><button type="button" class="btn primary" data-read="#i-${hid(n.id)}">Read in the notes →</button></p>
       <label class="switch"><input type="checkbox" id="gvDirectOnly" ${directOnly ? 'checked' : ''}> highlight only the direct prerequisites</label>
-      <h3>Rests on · ${n.p.length}</h3>
-      <div class="links">${n.p.length ? n.p.map(id => linkBtn(id, 'pre')).join('') : '<span class="muted">nothing: this is where the notes start</span>'}</div>
-      <h3>Reading path · ${L(path.length, 'step', 'steps')}</h3>
-      ${path.length ? `<p class="note">Everything the idea depends on, directly or through a chain, in the order of the notes. It draws on ${L(need.size, 'earlier section', 'earlier sections')}.</p><ol class="path">${path.map(pathItem).join('')}</ol>` : '<p class="muted">Nothing: one can start from this idea.</p>'}
-      <h3>What follows from it · ${n.succ.length}</h3>
-      ${n.succ.length ? `<div class="links">${n.succ.map(id => linkBtn(id, '')).join('')}</div><p class="note">In all, ${L(D.size, 'idea rests', 'ideas rest')} on it, directly or through a chain.</p>` : '<p class="note">Nothing: this idea ends one of the lines.</p>'}`;
+      ${n.p.length ? `<h3>Prerequisites · ${n.p.length}</h3><div class="links">${n.p.map(id => linkBtn(id, 'pre')).join('')}</div>` : ''}
+      ${n.succ.length ? `<h3>Used by · ${n.succ.length}</h3><div class="links">${n.succ.map(id => linkBtn(id, '')).join('')}</div>` : ''}
+      ${path.length > n.p.length ? `<details class="allInputs"><summary>All prerequisites · ${path.length}</summary><ol class="path">${path.map(pathItem).join('')}</ol></details>` : ''}`;
 }
 let panelFor = null;
 function renderPanel(){
@@ -827,53 +799,16 @@ function renderPanel(){
 }
 /* ---------- the notes: the same ideas as a text, in the order of the layout "By the notes" ---------- */
 const bookBody = $('bvBody');
-const markHTML = n => `<a class="imark${n.lv ? ' lv' + n.lv : ''}" id="i-${hid(n.id)}" href="#g-${hid(n.id)}" style="--c:var(--t${n.tr})" title="“${esc(plain(n.l))}” on the graph of ideas${n.lv ? ' · ' + (n.on ? LEVELS[n.lv].on : KIND[n.k].name) : ''}">${fmtHTML(n.l)}</a>`;
-const marksHTML = list => `<span class="imarks">${list.map(markHTML).join('')}</span>`;
-function partMapSVG(){                    // which part uses which: the links between the ideas, taken part by part
-  const P = NB.parts.length, partOf = id => NB.secs[secOf(id)].p;
-  const uses = Array.from({length: P}, () => new Set());
-  NODES.forEach(n => n.p.forEach(p => { const a = partOf(p), b = partOf(n.id); if (a !== b) uses[b].add(a); }));
-  const anc = uses.map(() => new Set());
-  for (let b = 0; b < P; b++) uses[b].forEach(a => { anc[b].add(a); anc[a].forEach(x => anc[b].add(x)); });
-  const direct = uses.map((u, b) => [...u].filter(a => ![...u].some(c => c !== a && anc[c].has(a))).sort((x, y) => x - y));
-  const level = [];
-  for (let b = 0; b < P; b++) level[b] = direct[b].length ? 1 + Math.max(...direct[b].map(a => level[a])) : 0;
-  const kids = direct.map(() => []); direct.forEach((d, b) => d.forEach(a => kids[a].push(b)));
-  const col = [], taken = new Set(), key = (c, l) => c + ':' + l;
-  const byLevel = [...Array(P).keys()].sort((x, y) => level[x] - level[y] || x - y);
-  for (const b of byLevel){               // a part stands under the first part it uses, or beside it when that place is taken
-    const base = direct[b].length ? col[direct[b][0]] : 0;
-    const c = [0, 1, -1, 2, -2, 3, -3].map(d => base + d).find(c => !taken.has(key(c, level[b])));
-    col[b] = c; taken.add(key(c, level[b]));
-    const far = Math.max(level[b], ...kids[b].map(k => level[k] - 1));
-    for (let l = level[b] + 1; l <= far; l++) taken.add(key(c, l));
-  }
-  const PN_FONT = "600 13px 'IBM Plex Sans', system-ui, sans-serif";
-  mctx.font = PN_FONT;
-  const BW = Math.ceil(Math.max(150, ...NB.parts.map(p => mctx.measureText(p.name).width + 30))), BH = 46, GX = 26, GY = 26, c0 = Math.min(...col), c1 = Math.max(...col), rows = Math.max(...level) + 1;
-  const X = b => (col[b] - c0) * (BW + GX) + BW / 2 + 1, Y = b => level[b] * (BH + GY) + 1;
-  const Wd = (c1 - c0 + 1) * (BW + GX) - GX + 2, Ht = rows * (BH + GY) - GY + 8;
-  let s = `<svg class="pmap" viewBox="0 0 ${Wd} ${Ht}" width="${Wd}" height="${Ht}" role="img" aria-label="Which part of the notes uses which"><defs><marker id="bvAh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>`;
-  direct.forEach((d, b) => d.forEach((a, k) => {
-    const x0 = X(a), y0 = Y(a) + BH, x1 = X(b) + (k - (d.length - 1) / 2) * 26, y1 = Y(b) - 2, ym = y1 - GY + 4;
-    s += `<path class="pe" marker-end="url(#bvAh)" d="M${x0},${y0} L${x0},${Math.max(y0, ym - 8)} C${x0},${ym + 12} ${x1},${y1 - 20} ${x1},${y1}"/>`;
-  }));
-  NB.parts.forEach((p, b) => {
-    s += `<a href="#p${b + 1}"><rect class="pb" x="${X(b) - BW / 2}" y="${Y(b)}" width="${BW}" height="${BH}" rx="6"/><text class="pk" x="${X(b) - BW / 2 + 12}" y="${Y(b) + 17}">PART ${p.n}</text><text class="pn" x="${X(b) - BW / 2 + 12}" y="${Y(b) + 35}">${esc(p.name)}</text></a>`;
-  });
-  return s + '</svg>';
-}
-function noteHTML(n){                     // one idea as the notes state it: name, tag, text, formulas
-  if (n.at) return '';                    // stated inside another idea: its mark stands there
+const markHTML = n => `<a class="imark${n.lv ? ' lv' + n.lv : ''}" id="i-${hid(n.id)}" href="#g-${hid(n.id)}" style="--c:var(--t${n.tr})" title="“${esc(plain(n.l))}” on the graph of ideas${n.lv ? ' · ' + (n.on ? LEVELS[n.lv].on : KIND[n.k].name) : ''}">${fmtHTML(n.nm || n.l)}</a>`;
+function noteHTML(n){
+  if (n.at) return '';
   const own = [n].concat(NODES.filter(m => m.at === n.id));
-  const first = n.b.length && n.b[0][0] === 'p' ? n.b[0][1] : null, rest = first === null ? n.b : n.b.slice(1);
-  const tag = n.g ? ` <span class="tg k-${n.k}">(${rich(n.g)})</span>` : '';
-  return `<div class="st k-${n.k}" data-ideas="${own.map(m => m.id).join(' ')}">${marksHTML(own)}<p><b class="nm">${fmtHTML(n.nm || n.l)}</b>${tag}${first !== null ? ': ' + rich(first) : rest.length ? ':' : ''}</p>${blocksHTML(rest)}</div>`;
+  const status = n.on ? (n.lv === 2 ? 'speculative consequence' : 'conditional consequence') : KIND[n.k].name;
+  return `<div class="st k-${n.k}" data-ideas="${own.map(m => m.id).join(' ')}"><h3>${own.map(markHTML).join(' ')} <span class="tg">${esc(status)}</span></h3>${blocksHTML(n.b)}</div>`;
 }
 function buildBook(){
   const t0 = performance.now();
   let toc = '', body = '';
-  const intro = NB.intro.map(b => b[0] === 'map' ? `<div class="pmapwrap">${partMapSVG()}</div>` : blocksHTML([b])).join('');
   NB.parts.forEach((P, pi) => {
     toc += `<section><h4><a href="#p${pi + 1}">Part ${P.n}. ${esc(P.name)}</a></h4><ol>`;
     body += `<div class="part" id="p${pi + 1}"><p class="k">Part ${P.n}</p><p class="t">${esc(P.name)}</p><p class="d">${fmtHTML(P.d)}</p></div>`;
@@ -883,47 +818,43 @@ function buildBook(){
       const need = new Set();
       s.ids.forEach(id => byId.get(id).p.forEach(p => { if (secOf(p) !== si) need.add(secOf(p)); }));
       const rests = [...need].sort((a, b) => a - b).map(k => `<a href="#s${k + 1}" title="${esc(plain(NB.secs[k].t))}">${NB.secs[k].c}</a>`).join(' ');
-      const lead = s.lead_idea ? `<div class="st sl" data-ideas="${s.lead_idea}">${marksHTML([byId.get(s.lead_idea)])}${blocksHTML(byId.get(s.lead_idea).b)}</div>`
-        : s.lead ? `<div class="sl">${blocksHTML(s.lead)}</div>` : '';
       body += `<section class="chap"><h2 id="s${si + 1}"><span class="num">${s.c}</span>${fmtHTML(s.t)}</h2>
-<div class="pmeta"><p><span class="k">Rests on</span>${rests || '<span class="none">nothing: the notes start here</span>'}<span class="k cnt">${L(s.ids.length, 'idea', 'ideas')}</span><a class="pm-graph" href="#g-s${si + 1}" title="This section on the graph of ideas">on the graph ↗</a></p></div>
-${lead}${s.ids.filter(id => id !== s.lead_idea).map(id => noteHTML(byId.get(id))).join('')}</section>`;
+        <div class="pmeta"><p>${rests ? '<span class="k">Uses</span>'+rests : ''}<a class="pm-graph" href="#g-s${si + 1}" title="Open section in the graph">Graph ↗</a></p></div>
+        ${s.lead ? blocksHTML(s.lead) : ''}${s.ids.map(id => noteHTML(byId.get(id))).join('')}</section>`;
     });
     toc += '</ol></section>';
   });
   $('bvTitle').textContent = NB.title;
-  $('bvLead').innerHTML = `${fmtHTML(NB.sub)} <span class="cnt">${ST.nodes} ideas, ${ST.edges} links, ${NB.secs.length} sections, ${NB.parts.length} parts.</span>`;
-  bookBody.innerHTML = `<section class="chap intro"><h2 id="how">How these notes are built</h2>${intro}</section><nav class="toc" id="toc" aria-label="Contents">${toc}</nav>${body}`;
+  $('bvLead').textContent = NB.sub;
+  bookBody.innerHTML = `<nav id="toc" aria-label="Contents"><h2>Contents</h2><div class="toc">${toc}</div></nav>${body}`;
   const t1 = performance.now();
   typeset(bookBody);
   window.__bookMs = [Math.round(t1 - t0), Math.round(performance.now() - t1)];   // building the text, typesetting the formulas
 }
 buildBook();
-
 /* ---------- search ---------- */
 let q, ql, lastQ = '';
 function buildSearch(){
   ql.textContent = '';
-  NODES.forEach(n => { const o = document.createElement('option'); o.value = plain(n.l); ql.appendChild(o); });
+  NODES.forEach(n => { const o = document.createElement('option'); o.value = plain(n.l); o.label = n.id; ql.appendChild(o); });
   q.value = ''; q.setCustomValidity(''); lastQ = '';
 }
 function doSearch(force){
-  const s = q.value.trim().toLowerCase(); if (!s || (!force && s === lastQ)) return;
-  lastQ = s;
+  const s = q.value.trim().toLowerCase(); if (!s || (!force && q.value.trim() === lastQ)) return;
+  lastQ = q.value.trim();
   const has = t => !!t && plain(t).toLowerCase().includes(s);
   const inText = n => n.b.some(b => b[0] === 'p' ? has(b[1]) : (b[0] === 'ul' || b[0] === 'ol') ? b[1].some(has) : b[0] === 'tb' ? b[1].some(r => r.some(has)) : false);
-  const m = NODES.find(n => plain(n.l).toLowerCase() === s) || NODES.find(n => has(n.l)) || NODES.find(n => has(n.nm)) || NODES.find(n => has(n.g)) || NODES.find(inText);
+  const m = byId.get(q.value.trim()) || NODES.find(n => n.id.toLowerCase() === s) || NODES.find(n => plain(n.l).toLowerCase() === s) || NODES.find(n => has(n.l)) || NODES.find(n => has(n.nm)) || NODES.find(n => has(n.g)) || NODES.find(inText);
   if (m){ if (!isVisible(m)) showAll(); select(m.id); centerOn(m.id); q.setCustomValidity(''); }
   else { q.setCustomValidity('Nothing found'); q.reportValidity(); }
 }
 
 /* ---------- toolbar ---------- */
 const LY = {nbook: 'gvLyBook', layers: 'gvLyLayers'};
-const LY_TITLE = {layers: 'Layers: every idea stands below all its prerequisites',
-  nbook: 'By the notes: parts and sections from top to bottom; every idea stands below what it rests on'};
+const LY_TITLE = {layers: 'Prerequisites above consequences', nbook: 'In the order of the notes'};
 const HINT = {
-  other: 'Click a node: everything it rests on lights up, directly or through a chain. Nodes can be dragged; the wheel or two fingers zoom.',
-  nbook: 'Parts and sections of the notes from top to bottom. The wheel scrolls, Ctrl + wheel or two fingers zoom; the contents are in the panel.'
+  other: 'Select an idea to trace its prerequisites',
+  nbook: 'Scroll · Ctrl + wheel to zoom'
 };
 function markLayout(){
   for (const k in LY){ const b = $(LY[k]); b.setAttribute('aria-pressed', String(layout === k)); b.title = LY_TITLE[k]; }

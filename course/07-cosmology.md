@@ -1,374 +1,339 @@
 # Part VII. Cosmology
 
-The expanding universe, fields at a temperature, the hot early history, dark matter and dark energy, inflation and the origin of structure.
+The expansion of spacetime links the thermal history of matter to the growth of structure.
 
-## The expanding universe
-
-On the largest scales the universe looks the same everywhere and in every direction. With this symmetry Einstein's equations reduce to two equations for one function, the scale factor a(t), and their solutions are not static: space expands.
+## Homogeneous and isotropic geometry
 
 ### Cosmological principle
 - id: ex.principle
 - kind: postulate
-- tag: postulate, supported by observation
 - rests on: gg.metric
 
-averaged over scales above a few hundred million light-years, the universe is homogeneous and isotropic. The microwave radiation that fills it is the same in all directions to one part in 10⁵.
+On large scales the spatial geometry and matter distribution are homogeneous and isotropic in the cosmic rest frame.
 
-### Metric of a uniform universe
+### FLRW metric
 - id: ex.metric
 - kind: consequence
-- tag: ← the symmetry
 - rests on: ex.principle, sr.proper
 
-the only freedom left is a scale factor a(t) and the curvature of space, k = +1 (a 3-sphere), 0 (flat) or −1 (hyperbolic). Galaxies sit at fixed coordinates, and the distance between any two of them grows in proportion to a(t). The coordinate t is the proper time of observers who move with the matter.
+Spatial homogeneity and isotropy leave one scale factor and a constant curvature sign k.
 
 ```math
-ds^2 = -c^2dt^2 + a^2(t)\Big[\frac{dr^2}{1 - kr^2} + r^2\big(d\theta^2 + \sin^2\theta\,d\varphi^2\big)\Big]
+ds^2=-c^2dt^2+a^2(t)\left(\frac{dr^2}{1-kr^2}+r^2d\Omega^2\right),\qquad k\in\{-1,0,1\}
 ```
 
-### Hubble's law
+### Hubble expansion rate
 - id: ex.hubble
 - kind: consequence
-- tag: ← the metric: every distance is d = a(t) × const
 - rests on: ex.metric
 
-each observer sees the others receding with a velocity proportional to the distance. H is the Hubble parameter; today H₀ ≈ 70 km/s per megaparsec, and 1/H₀ ≈ 14 billion years. It is space that grows, not a motion through space: at large d the rate exceeds c, and still no signal overtakes light.
+The proper distance between comoving worldlines varies in proportion to the scale factor.
 
 ```math
 \dot d = H\,d, \qquad H = \frac{\dot a}{a}
 ```
 
-### Redshift
+### Cosmological redshift
 - id: ex.redshift
 - kind: consequence
-- tag: ← light follows ds² = 0 in this metric
 - rests on: ex.metric, gg.geodesic
 
-the wavelength of light grows in proportion to a. Light emitted when the universe was 1 + z times smaller arrives with a wavelength 1 + z times longer. The momentum of any free particle falls as 1/a in the same way.
+The wavelength of freely propagating light measured by comoving observers scales with the scale factor.
 
 ```math
 1 + z = \frac{\lambda_{\text{observed}}}{\lambda_{\text{emitted}}} = \frac{a(t_0)}{a(t)}
 ```
 
+### Observed expansion
+- id: ex.expands
+- kind: experiment
+- rests on: ex.hubble, ex.redshift
+
+The positive slope of the local redshift–distance relation implies that the universe is expanding today.
+
+```math
+cz\simeq H_0 d,\qquad H_0>0
+```
+
+## Expansion and matter content
+
+### Continuity equation
+- id: ex.energy
+- kind: consequence
+- rests on: ex.hubble, ge.cons!
+
+Local stress–energy conservation governs the density evolution of a homogeneous perfect fluid. A constant equation-of-state parameter w gives a power law.
+
+```math
+\dot\rho+3H(\rho+p/c^2)=0,\qquad p=w\rho c^2\ \Longrightarrow\ \rho\propto a^{-3(1+w)}
+```
+
 ### Friedmann equations
 - id: ex.friedmann
 - kind: consequence
-- tag: ← Einstein's equations with this metric; matter is a uniform fluid with mass density ρ and pressure p
-- rests on: ex.metric, ge.eq, ge.lambda
+- rests on: ex.metric, ex.hubble, ge.eq, ge.lambda, ex.energy, ge.bianchi
 
-the first gives the rate of expansion, the second its acceleration. Pressure gravitates together with energy: the source is ρ + 3p/c². The cosmological constant is included in ρ and p as the energy of the vacuum (← Cosmological constant).
+Einstein’s equations constrain the expansion rate and determine the acceleration from total density and pressure, including vacuum energy.
 
 ```math
 H^2 = \frac{8\pi G}{3}\,\rho - \frac{kc^2}{a^2}, \qquad \frac{\ddot a}{a} = -\frac{4\pi G}{3}\Big(\rho + \frac{3p}{c^2}\Big)
 ```
 
-The first equation has a Newtonian reading: it is the conservation of energy, ½ȧ² − GM/a = const, for a shell around a ball of mass M = (4π/3)ρa³.
-
-### Energy conservation
-- id: ex.energy
-- kind: consequence
-- tag: ← ∇_μT^μν = 0; it also follows from the two equations
-- graph label: Energy conservation in an expanding universe
-- rests on: ex.friedmann, ge.cons
-
-the energy in a volume that expands with the matter changes by the work of the pressure, dE = −p dV. For p = wρc² with a constant w:
-
-```math
-\dot\rho = -3H\Big(\rho + \frac{p}{c^2}\Big) \quad\Longrightarrow\quad \rho \propto a^{-3(1 + w)}
-```
-
-### Three kinds of content
-- id: ex.kinds
-- kind: consequence
-- tag: ← energy conservation + the first Friedmann equation with k = 0
-- rests on: ex.energy, ex.redshift, ge.lambda
-
-| Content | w | Density | Expansion while it dominates |
-| --- | --- | --- | --- |
-| Matter (slow particles) | 0 | ρ ∝ a⁻³ | a ∝ t^(2/3), slowing down |
-| Radiation (photons, fast particles) | 1/3 | ρ ∝ a⁻⁴ | a ∝ t^(1/2), slowing down |
-| Vacuum energy | −1 | constant | a ∝ e^(Ht), speeding up |
-
-Radiation loses one more factor of a because each photon is redshifted. So radiation dominated first, then matter, and at last vacuum energy, whose density does not fall. The expansion speeds up whenever p < −ρc²/3.
-
-### Critical density
+### Density and spatial curvature
 - id: ex.critical
 - kind: consequence
-- tag: ← the first Friedmann equation
 - rests on: ex.friedmann
 
-space is flat exactly when the density equals ρ_c. Ω is the density in units of ρ_c, and its deviation from 1 measures the curvature.
+At nonzero expansion rate, the departure of total density from critical density measures spatial curvature.
 
 ```math
 \rho_c = \frac{3H^2}{8\pi G}, \qquad \Omega = \frac{\rho}{\rho_c}, \qquad \Omega - 1 = \frac{kc^2}{a^2H^2}
 ```
 
-Today ρ_c ≈ 9 × 10⁻²⁷ kg/m³, about five proton masses per cubic metre. Measured: Ω = 1 to within half a percent, so space is flat. The content today is about 69% vacuum energy (dark energy), 26% dark matter, 5% ordinary matter and 0.01% radiation.
+### Cosmic density scaling
+- id: ex.kinds
+- kind: consequence
+- rests on: ex.energy, ex.redshift, ge.lambda, ex.expands
 
-### Age and horizons
+Separate conservation gives different density scalings for dust, radiation and vacuum energy, changing their relative contributions during expansion.
+
+```math
+\rho_m\propto a^{-3},\qquad \rho_r\propto a^{-4},\qquad \rho_\Lambda=\mathrm{const}
+```
+
+### Cosmological horizons
 - id: ex.age
 - kind: consequence
-- tag: ← integrating dt = da/(aH)
-- rests on: ex.kinds, ex.critical, sr.causal
+- rests on: ex.metric, sr.causal, gg.geodesic
 
-the age of the universe is 13.8 billion years. Light has had a finite time to travel, so we see a finite region, the observable universe. Its present radius is about 46 billion light-years, more than 13.8, because space expanded while the light was on its way. In an accelerating universe there is also an event horizon: light emitted today from beyond about 17 billion light-years will never reach us.
+The conformal time available for light propagation sets the comoving radii of particle and event horizons when the respective integrals converge.
 
-### The beginning
+```math
+\chi_{\rm p}(t)=\int_{t_i}^t\frac{c\,dt'}{a(t')},\qquad \chi_{\rm e}(t)=\int_t^{t_{\rm end}}\frac{c\,dt'}{a(t')}
+```
+
+### Classical initial singularity
 - id: ex.bang
 - kind: consequence
-- tag: ← the solutions: a → 0 at a finite time in the past
-- graph label: The beginning: the Big Bang
-- rests on: ex.kinds, ex.age
+- rests on: ex.kinds, ex.friedmann
 
-density and temperature grow without limit, and the theory predicts its own failure. The "Big Bang" is this hot, dense early state. It happened everywhere, not at one point of space.
+Classical extrapolation of radiation or dust domination gives divergent density at finite past proper time. The physical origin remains undetermined.
 
-## Fields at a temperature
-
-At a temperature T every mode of a field holds a thermal number of quanta. This gives the spectrum of thermal radiation and the energy density of any hot gas of fast particles. A field whose potential breaks a symmetry regains the symmetry when it is hot enough.
+## Thermal fields
 
 ### Bose–Einstein and Fermi–Dirac distributions
 - id: qg.dist
 - kind: consequence
-- tag: ← Exchange of particles, applied to one mode of energy ε
-- rests on: qg.mu, te.equi, qc.pauli
+- rests on: qg.mu, qc.pauli, qf.particles
 
-the average number of quanta in the mode. A mode of a boson field holds any number of them, as an oscillator does (← Oscillator at a temperature); a mode of a fermion field holds none or one (← Pauli exclusion). The upper sign is for bosons, the lower for fermions. μ can differ from zero only when the number of particles, or a charge that they carry, is conserved.
+Equilibrium occupation numbers of free modes depend on exchange statistics, with the minus sign for bosons and the plus sign for fermions.
 
 ```math
 \langle n\rangle = \frac{1}{e^{(\varepsilon - \mu)/T} \mp 1}
 ```
 
-When ⟨n⟩ ≪ 1 both become the Boltzmann factor e^(−(ε − μ)/T).
-
-### Thermal radiation
+### Planck spectrum
 - id: qg.planck
 - kind: consequence
-- tag: ← Bose–Einstein distribution for photons; Counting states
 - rests on: qg.dist, pl.count, ec.dof
 
-photons are freely created and absorbed, so μ = 0. A volume V has V d³k/(2π)³ modes for each of the two polarizations, with ε = ħω = ħc|k|. The energy per unit volume and unit frequency is the Planck spectrum; its maximum is at ħω ≈ 2.8 T.
+Equilibrium photons have zero chemical potential. Their two transverse polarizations give the Planck spectrum.
 
 ```math
-u(\omega)\,d\omega = \frac{\hbar\,\omega^3}{\pi^2c^3}\,\frac{d\omega}{e^{\hbar\omega/T} - 1}
+u_\omega=\frac{\hbar\omega^3}{\pi^2c^3}\frac{1}{e^{\hbar\omega/T}-1}
 ```
 
-### Totals for radiation
-- id: qg.totals
-- kind: consequence
-- tag: ← integrating the Planck spectrum
-- rests on: qg.planck
-
-the energy density u, the pressure P, the entropy density s and the number density n of photons depend only on the temperature. A black surface emits the energy flux uc/4.
-
-```math
-u = \frac{\pi^2}{15}\,\frac{T^4}{(\hbar c)^3}, \qquad P = \frac{u}{3}, \qquad s = \frac{4u}{3T}, \qquad n = \frac{2\,\zeta(3)}{\pi^2}\,\frac{T^3}{(\hbar c)^3} \approx 0.24\,\frac{T^3}{(\hbar c)^3}
-```
-
-### Any relativistic gas
+### Relativistic thermal matter
 - id: qg.rel
 - kind: consequence
-- tag: ← the same counting for particles with T ≫ mc²
-- rests on: qg.totals, sr.p4
+- rests on: qg.dist, qg.planck, sr.p4, te.work
 
-each bosonic state has half the energy density of photons, which have two polarizations, and each fermionic state has 7/8 of that. With g = (number of boson states) + 7/8 (number of fermion states):
+For an ideal ultrarelativistic gas at common temperature and negligible chemical potentials, each fermionic degree of freedom contributes 7/8 of the bosonic energy density.
 
 ```math
-u = g\,\frac{\pi^2}{30}\,\frac{T^4}{(\hbar c)^3}
+u=\frac{\pi^2}{30}\left(g_b+\tfrac78 g_f\right)\frac{T^4}{(\hbar c)^3},\qquad p=\frac u3,\qquad s=\frac{4u}{3T}
 ```
 
-### Order and symmetry breaking
+### Thermal phases
 - id: te.order
 - kind: consequence
-- tag: ← F = E − TS
 - rests on: te.Z, cf.ssb
 
-equilibrium at a fixed temperature minimizes F. At high T entropy wins, and the state is disordered and symmetric. At low T energy wins, and a field with a symmetry-breaking potential settles at one point of its valley (← Spontaneous symmetry breaking). The change between the two is a phase transition.
+At fixed temperature, volume and conserved charges, the phase of minimum Helmholtz free energy determines the equilibrium pattern of symmetry breaking.
 
-## The hot early universe
+## Thermal history
 
-Run backward, the expansion heats the universe. Its early history is that of a hot gas in equilibrium that cools as space grows, and what we observe today are the relics left behind as one reaction after another stopped.
-
-### Temperature falls as 1/a
-- id: he.T
-- kind: consequence
-- tag: ← Redshift + Thermal radiation
-- rests on: ex.redshift, qg.planck, qg.rel, ex.friedmann, ex.kinds
-
-thermal radiation stays thermal as it is redshifted, with T ∝ 1/a. So the early universe was filled with radiation in equilibrium and is described by one number, T. In the radiation era the first Friedmann equation, with the energy density of a relativistic gas, gives the clock, to within a factor of a few:
-
-```math
-t \approx 1\ \text{s} \times \Big(\frac{1\ \text{MeV}}{T}\Big)^2
-```
-
-### Freeze-out
+### Thermal freeze-out
 - id: he.freeze
 - kind: consequence
-- tag: ← expansion against the rate of reactions
-- rests on: he.T, ex.hubble, en.equil, te.eq, in.measured
+- rests on: ex.hubble, en.equil, te.eq
 
-a kind of particle stays in equilibrium while its reactions are faster than the expansion. When their rate falls below H, the reactions stop and the abundance of the particle is frozen. Each relic we observe marks such a moment.
+A reaction ceases to maintain equilibrium when its relaxation rate falls below the rate of macroscopic change, typically the expansion rate.
 
-### History
-- id: he.history
-- kind: summary
-- tag: ← the above + the Standard Model + nuclear and atomic physics
-- graph label: Thermal history
-- rests on: he.freeze, sm.ewsb, gt.qcd, ch.atom, ex.kinds, te.order, sm.weak
+```math
+\Gamma/H\sim 1
+```
 
-| Time | Temperature | Event |
-| --- | --- | --- |
-| 10⁻¹¹ s | 100 GeV | the Higgs field takes its value; particles get their masses |
-| 10⁻⁵ s | 150 MeV | quarks and gluons are confined into protons and neutrons |
-| 1 s | 1 MeV | neutrinos stop interacting; the ratio of neutrons to protons freezes |
-| 3 minutes | 0.1 MeV | light nuclei form |
-| 50 000 years | 0.8 eV | matter begins to dominate over radiation (z ≈ 3400) |
-| 380 000 years | 0.26 eV = 3000 K | atoms form and the universe becomes transparent (z ≈ 1090) |
-| 10⁸ years |  | the first stars and galaxies |
-| 8 billion years |  | vacuum energy takes over and the expansion begins to speed up |
-| 13.8 billion years | 2.725 K | today |
+### Thermal expansion history
+- id: he.T
+- kind: consequence
+- rests on: qg.rel, te.order, ex.kinds, ex.friedmann
+
+Adiabatic expansion conserves comoving entropy. During radiation domination with negligible curvature, the equilibrium phase determines the expansion rate at each temperature.
+
+```math
+sa^3=\mathrm{const},\qquad H^2\simeq\frac{8\pi G}{3c^2}\,u(T)
+```
+
+### Primordial nucleosynthesis
+- id: he.bbn
+- kind: experiment
+- rests on: he.T, he.freeze, sm.weak, in.measured, gt.qcd, qg.rel
+
+Weak freeze-out limits neutron–proton conversion before nuclear reactions. Primordial helium and deuterium constrain the expansion rate and baryon-to-photon ratio.
+
+### Sakharov conditions
+- id: he.baryo
+- kind: consequence
+- rests on: sm.mixing, sm.accidental, qf.anti, in.cpt, he.freeze, he.bbn
+
+Under CPT invariance, conventional baryogenesis from a symmetric state requires baryon-number violation, C and CP violation, and departure from equilibrium.
 
 ### Cosmic microwave background
 - id: he.cmb
 - kind: experiment
-- tag: experiment; ← atoms form at 3000 K
-- rests on: he.history, qg.planck, ex.critical
+- rests on: ch.atom, qg.planck, ex.redshift, he.T, he.freeze
 
-before that moment light was scattered by free electrons; since then it travels freely. We see it today redshifted 1090 times, as thermal radiation at 2.725 K with 411 photons per cm³. Its spectrum is the most exact thermal spectrum ever measured, and it is uniform to one part in 10⁵. The small variations are a picture of the universe at 380 000 years, the seeds of all later structure. Their pattern, sound waves of the hot gas frozen at that moment, measures the geometry of space and the amounts of ordinary and dark matter.
+Recombination suppresses photon scattering. The observed microwave background preserves a redshifted blackbody spectrum and acoustic correlations of the primordial plasma.
 
-### Light elements
-- id: he.bbn
-- kind: experiment
-- tag: experiment; ← nuclear reactions in an expanding gas
-- rests on: he.history, he.freeze
-
-when the reactions freeze there is about one neutron for seven protons, and almost all neutrons end up in helium. So ordinary matter started as about 75% hydrogen and 25% helium by mass, with traces of deuterium and lithium, as observed in the oldest gas. The amount of deuterium fixes the density of ordinary matter, in agreement with the microwave background. This tests the theory back to the first second. Heavier elements were made later, in stars.
-
-```math
-\frac{n_{\text{baryons}}}{n_{\text{photons}}} \approx 6\times10^{-10}
-```
-
-### Matter and antimatter
-- id: he.baryo
-- kind: experiment
-- tag: experiment; open
-- rests on: he.bbn, sm.mixing, sm.accidental, qf.anti
-
-this number is what was left of matter after its annihilation with antimatter: an early excess of about one particle in a billion. The excess had to be generated. That requires three things: baryon number is not conserved, C and CP are violated, and equilibrium is lost for a time. The Standard Model has all three, but too weakly.
-
-## Dark matter and dark energy
-
-Ordinary matter is about a twentieth of what gravitates in the universe. The rest is known only through its gravity: matter that does not interact with light, and an energy of empty space.
+## Cosmic structure and observations
 
 ### Dark matter
 - id: he.dm
 - kind: experiment
-- tag: experiment; open
-- rests on: he.cmb, sm.open
+- rests on: he.cmb, he.bbn, ge.newton
 
-galaxies rotate too fast, clusters of galaxies bend light too strongly, and structure formed too early for the visible matter alone. All of this is explained by matter that gravitates but does not interact with light, slow-moving and five times more abundant than ordinary matter. No particle of the Standard Model can play this role. Several hypothetical particles could, and none has been confirmed in the laboratory. In September 2026 the LZ experiment reported one event that known backgrounds do not easily explain, at 2.6 standard deviations, far short of a discovery ([source](https://www.bnl.gov/newsroom/news.php?a=123133)).
+Within general relativity, lensing, clustering and microwave anisotropies require more gravitating matter than the baryon abundance inferred from nucleosynthesis.
 
-### Dark energy
+### Late cosmic acceleration
 - id: he.de
 - kind: experiment
-- tag: experiment; open
-- rests on: ex.kinds, he.cmb, ge.lambda, qf.vacuum
+- rests on: ex.friedmann, he.cmb, ge.lambda
 
-distant supernovae, the microwave background and the distribution of galaxies show that the expansion is speeding up. What drives it behaves like vacuum energy, w ≈ −1, with the density
+Distance and clustering data indicate accelerated late expansion. In general relativity this requires sufficiently negative total pressure.
 
 ```math
-\rho_\Lambda c^2 \approx 5\times10^{-10}\ \text{J/m}^3 \approx (2.2\ \text{meV})^4 \quad (\hbar = c = 1)
+\rho+3p/c^2<0
 ```
 
-A constant vacuum energy fits the data. Since 2024 the DESI survey of galaxies, combined with other data, has shown hints that dark energy weakens with time; they are not established ([source](https://news.osu.edu/new-desi-results-strengthen-hints-that-dark-energy-may-evolve)). Estimates of the vacuum energy of quantum fields exceed the observed value by many orders of magnitude.
+### Gravitational growth of perturbations
+- id: if.growth
+- kind: consequence
+- rests on: he.dm, ex.friedmann, ge.newton
 
-### The standard model of cosmology
+On scales well inside the Hubble radius, the linear density contrast of dominant pressureless clustering matter obeys the gravitational growth equation.
+
+```math
+\ddot\delta+2H\dot\delta-4\pi G\rho_m\delta=0
+```
+
+### The ΛCDM model
 - id: he.lcdm
-- kind: summary
-- tag: ← all of the above
-- rests on: he.dm, he.de, he.bbn, ex.hubble
+- kind: definition
+- rests on: he.dm, he.de, he.bbn, ex.critical, ex.expands, if.growth
 
-general relativity, flat space, vacuum energy, cold dark matter and the Standard Model of particles, with six measured parameters, fit the microwave background, the light elements and the distribution of galaxies. One discrepancy persists. The expansion rate measured directly from distances to galaxies, H₀ = 73.5 ± 0.8 km/s per megaparsec, is higher than the 67–68 inferred from the microwave background within this model, by more than 5 standard deviations ([source](https://icc.ub.edu/news/a-global-collaboration-reaches-1-precision-local-expansion-rate-universe)).
+Flat ΛCDM combines radiation, baryons, cold dark matter and a cosmological constant with nearly scale-invariant primordial perturbations.
 
-## Inflation and the origin of structure
+### The gravitational arrow of time
+- id: if.arrow
+- kind: consequence
+- rests on: en.second, if.growth, qg.rel
 
-The hot universe started out almost perfectly uniform and flat, with tiny ripples of a definite kind. A period of accelerated expansion before the hot era explains all three and derives the ripples from quantum fluctuations. It is a hypothesis with strong but indirect support.
+The thermodynamic arrow reflects a low-entropy gravitational initial state compatible with near-equilibrium radiation and subsequent gravitational clustering.
 
-### Horizon problem
+## Quantum fields on a fixed geometry
+
+### Mode normalization and vacuum choice
+- id: if.modes
+- kind: consequence
+- rests on: qf.two, ge.symp!, qf.free
+
+The conserved symplectic pairing fixes mode normalization in units ħ = c = 1. The positive-frequency subspace defining the vacuum need not be unique.
+
+```math
+(u,v)=i\,\Omega_\Sigma(u^*,v),\qquad (u_i,u_j)=\delta_{ij},\qquad (u_i,u_j^*)=0
+```
+
+### Bogoliubov transformations
+- id: if.mix
+- sources: [Canonical transformations in cosmology](https://arxiv.org/abs/1910.01916)
+- kind: consequence
+- rests on: if.modes, ho.ladder, qf.weyl
+
+A bosonic canonical transformation can mix creation and annihilation operators. The mixing fixes particle occupation in the original vacuum.
+
+```math
+b=\alpha a+\beta a^\dagger,\quad \alpha\alpha^\dagger-\beta\beta^\dagger=I,\quad \alpha\beta^{\mathsf T}=\beta\alpha^{\mathsf T},\quad \langle b_i^\dagger b_i\rangle_{0_a}=(\beta\beta^\dagger)_{ii}
+```
+
+### Vacuum fluctuation spectrum
+- id: if.seed
+- sources: [Mode functions](https://arxiv.org/abs/0907.5424)
+- kind: consequence
+- rests on: if.modes, ex.metric, cf.scalar, qf.two!
+
+For a free scalar in a homogeneous, isotropic vacuum on flat spatial slices, the normalized modes fix the variance per logarithmic wavenumber interval.
+
+```math
+\mathcal P_\phi(k,t)=\frac{k^3}{2\pi^2}\,\lvert u_k(t)\rvert^2
+```
+
+## Inflation and primordial perturbations
+
+### Horizon and flatness problems
 - id: if.horizon
 - kind: consequence
-- tag: ← Age and horizons
-- rests on: ex.age, he.cmb
+- rests on: ex.age, ex.critical, ex.friedmann, ex.kinds, he.cmb, he.lcdm
 
-when the microwave background was released, light had travelled only a distance that now spans about 1° on the sky. Regions farther apart had never been in contact, yet they have the same temperature to one part in 10⁵.
-
-### Flatness problem
-- id: if.flat
-- kind: consequence
-- tag: ← Critical density
-- rests on: ex.critical, ex.kinds
-
-in the radiation and matter eras ȧ = aH decreases, so Ω − 1 grows. For Ω to be within a percent of 1 today, it had to equal 1 to about 16 decimal places at the age of one second.
+During radiation and matter domination the curvature fraction grows. Without an earlier phase, widely separated regions at last scattering lack a shared causal past.
 
 ### Inflation
 - id: if.inflation
 - kind: hypothesis
-- tag: hypothesis
-- rests on: if.horizon, if.flat, cf.scalar, ex.friedmann, ex.kinds
+- rests on: if.horizon, ex.friedmann
 
-before the hot era the energy of the universe was the potential energy V of a slowly changing scalar field φ. Such energy acts like vacuum energy, p ≈ −ρc², and space grows almost exponentially. With ħ = c = 1:
+An early phase of accelerated expansion shrinks the comoving Hubble radius. Sufficient inflation suppresses spatial curvature and allows a common causal past.
 
 ```math
-\ddot\phi + 3H\dot\phi + V'(\phi) = 0, \qquad H^2 \approx \frac{8\pi G}{3}\,V(\phi), \qquad a \propto e^{Ht}
+\ddot a>0\quad\Longrightarrow\quad\frac{d}{dt}\frac{c}{aH}<0
 ```
 
-- Flatness: ȧ grows, so Ω − 1 = k/ȧ² is driven to zero.
-- Horizon: everything we see grew from a patch small enough to have been in contact.
-- Growth by a factor of at least e⁶⁰ ≈ 10²⁶ is needed.
-- Inflation ends when φ reaches the minimum of V. Its energy turns into hot particles: this is the start of the hot Big Bang.
-
-### Quantum fluctuations become structure
+### Primordial curvature spectrum
 - id: if.fluct
+- sources: [Mode calculation](https://arxiv.org/abs/0907.5424)
 - kind: consequence
-- tag: ← Vacuum: the zero-point motion of every mode; inflation
-- rests on: if.inflation, qf.vacuum, he.cmb
+- rests on: if.inflation, if.seed, ex.metric, qf.vacuum, ge.T, cf.scalar
 
-each Fourier mode of φ and of the metric starts in its ground state. The expansion stretches its wavelength. Once the wavelength exceeds the distance 1/H, the mode stops oscillating, and its amplitude is frozen as a real difference of density from place to place. H is almost constant during inflation, so all modes freeze with almost the same amplitude.
+In canonical single-field slow-roll inflation, adiabatic vacuum fluctuations yield nearly scale-invariant superhorizon curvature power set by conditions at Hubble exit.
 
 ```math
-\delta\phi \approx \frac{H}{2\pi}, \qquad \mathcal{P}(k) \propto k^{\,n_s - 1}, \qquad n_s \approx 0.97, \qquad \frac{\delta\rho}{\rho} \sim 10^{-5}
+\mathcal P_{\mathcal R}(k)\simeq\left[\left(\frac{H}{\dot\phi}\right)^2\left(\frac{H}{2\pi}\right)^2\right]_{k=aH}\quad(\hbar=c=1)
 ```
 
-The predicted fluctuations are nearly equal on all scales, with n_s slightly below 1 because H slowly falls. They are random with a Gaussian distribution and the same for all kinds of matter. All of this is observed in the microwave background.
-
-### Gravitational waves from inflation
+### Primordial tensor spectrum
 - id: if.gw
-- kind: hypothesis
-- tag: prediction, not yet observed
+- kind: consequence
 - rests on: if.fluct, ge.waves
 
-the two polarizations of h_μν fluctuate in the same way, with an amplitude set by H alone. Detecting them would give the energy scale of inflation. So far there is only an upper limit: their power is below about 4% of that of the density fluctuations.
+In slow-roll inflation, the leading vacuum power of the two tensor polarizations measures the expansion rate at Hubble exit.
 
-### Growth of structure
-- id: if.growth
-- kind: consequence
-- tag: ← gravity attracts
-- rests on: if.fluct, he.dm, ex.kinds
-- status: established
+```math
+\mathcal P_T\simeq\frac{2H^2}{\pi^2 M_{\mathrm{red}}^2},\qquad M_{\mathrm{red}}^2=\frac{1}{8\pi G}\quad(\hbar=c=1)
+```
 
-a region slightly denser than average pulls in more matter. In the matter era the contrast δρ/ρ grows in proportion to a, from 10⁻⁵ to order 1, and then regions collapse into galaxies and clusters. Dark matter gathers first, since the pressure of radiation does not hold it back; ordinary matter falls into its clumps later. Galaxies are quantum fluctuations, stretched by inflation and amplified by gravity.
-
-### Entropy and the arrow of time
-- id: if.arrow
-- kind: consequence
-- tag: ← the second law
-- rests on: en.second, if.growth
-
-the early universe was hot and in thermal equilibrium, and still its entropy was very low. For gravitating matter the uniform state is the unlikely one: clumping increases entropy. The radiation in the observable universe has an entropy of about 10⁹⁰, far below the largest entropy that its content could have. Why the universe started so smooth is the open question behind the second law.
-
-### Open
+### Constraints on primordial dynamics
 - id: if.open
-- kind: hypothesis
-- graph label: Inflation: open questions
-- rests on: if.inflation, if.gw
+- kind: consequence
+- rests on: if.gw, if.growth, he.cmb
 
-what the field φ is, at what energy inflation took place, what came before it, and whether something else could explain the same observations.
+The scalar spectrum leaves the primordial dynamics underdetermined. Tensor power, non-Gaussianity and relative fluctuations between species provide independent constraints.

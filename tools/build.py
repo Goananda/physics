@@ -25,11 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COURSE, PAGE, KATEX, OUT = ROOT / "course", ROOT / "page", ROOT / "vendor" / "katex", ROOT / "build"
 INTRO_FILE = "00-intro.md"
-INTRO_HEADING = "How these notes are built"       # the page prints this heading itself: page/viewer.js, buildBook
-MAP = "{{map of parts}}"
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
 ID = re.compile(r"[a-z]{2}\.[A-Za-z0-9]+")
-KEYS = ("id", "kind", "tag", "graph label", "rests on", "also from", "stated", "status")
+KEYS = ("id", "kind", "tag", "graph label", "rests on", "also from", "stated", "status", "sources")
 STATUS = {"established": 0, "hypothesis": 1, "speculation": 2}
 # A tag that only repeats the kind of the idea is not shown again in the panel of the graph.
 PLAIN_TAGS = {"definition", "postulate", "requirement", "experiment", "hypothesis", "example", "convention", "definitions"}
@@ -57,8 +55,8 @@ def stop_if_problems():
 
 # ---------------------------------------------------------------- reading the sources
 
-def parse_blocks(lines, file, intro=False):
-    """[(line number, line)] -> blocks: ['p', text] | ['f', tex] | ['ul', [items]] | ['ol', [items]] | ['tb', rows] | ['map']."""
+def parse_blocks(lines, file):
+    """[(line number, line)] -> blocks: ['p', text] | ['f', tex] | ['ul', [items]] | ['ol', [items]] | ['tb', rows]."""
     out, i = [], 0
     while i < len(lines):
         no, ln = lines[i]
@@ -104,11 +102,6 @@ def parse_blocks(lines, file, intro=False):
                 items.append(ITEM.sub("", lines[i][1], count=1).strip())
                 i += 1
             out.append(["ol", items])
-        elif ln == MAP:
-            if not intro:
-                problem(at, f"{MAP} belongs to {INTRO_FILE} only")
-            out.append(["map"])
-            i += 1
         else:
             if ln.startswith("#"):
                 problem(at, "a heading is '# ', '## ' or '### ' followed by text; to start a paragraph with #, put a backslash before it")
@@ -138,19 +131,17 @@ def split_headings(path):
 
 
 def parse_intro(path):
-    """00-intro.md: '# title', one paragraph (the subtitle), '## How these notes are built' and its blocks."""
+    """The course title and subtitle precede the generated contents."""
     file = path.relative_to(ROOT).as_posix()
     groups = split_headings(path)
-    if any(ln.strip() for _, ln in groups[0][3]) or len(groups) != 3 or groups[1][0] != 1 or groups[2][0] != 2:
-        problem(file, f"expected '# <title>', one paragraph, '## {INTRO_HEADING}' and the introduction, with no other headings")
-        return "", "", []
+    if len(groups) != 2 or groups[1][0] != 1 or any(ln.strip() for _, ln in groups[0][3]):
+        problem(file, "expected a single '# <title>' heading and one subtitle paragraph")
+        return "", ""
     sub = parse_blocks(groups[1][3], file)
     if len(sub) != 1 or sub[0][0] != "p":
-        problem(f"{file}:{groups[1][2]}", "the title is followed by exactly one paragraph, the subtitle")
-        sub = [["p", ""]]
-    if groups[2][1] != INTRO_HEADING:
-        problem(f"{file}:{groups[2][2]}", f"the heading of the introduction is '{INTRO_HEADING}'; the page prints it itself (page/viewer.js, buildBook)")
-    return groups[1][1], sub[0][1], parse_blocks(groups[2][3], file, intro=True)
+        problem(file, "the title is followed by one subtitle paragraph")
+        return groups[1][1], ""
+    return groups[1][1], sub[0][1]
 
 
 def parse_idea(name, no, lines, file, kind_id):
@@ -169,6 +160,15 @@ def parse_idea(name, no, lines, file, kind_id):
         k += 1
     r = {"id": meta.get("id", ""), "where": at, "b": parse_blocks(lines[k:], file), "tag": meta.get("tag", ""),
          "p": [], "forced": set(), "soft": [], "lead": False, "at": "", "status": None, "k": ""}
+    if "sources" in meta:
+        sources = []
+        for link in meta["sources"].split(" · "):
+            match = re.fullmatch(r'\[([^\]]+)\]\((https://[^\s"<>()]+)\)', link)
+            if match:
+                sources.append(list(match.groups()))
+            else:
+                problem(at, "each source must be a Markdown link with an HTTPS address")
+        r["sources"] = sources
     if not ID.fullmatch(r["id"]):
         problem(at, f"'{name}' needs '- id: xx.name': two lower-case letters, a full stop, then letters and digits")
         r["id"] = r["id"] or f"?{no}"
@@ -257,12 +257,12 @@ def load_sources():
                 problem("course/settings.json", f"the prefix '{prefix}' is listed in two areas")
             area_of[prefix] = a["id"]
     kind_id = {k["name"]: k["id"] for k in settings["kinds"]}
-    title, sub, intro = parse_intro(COURSE / INTRO_FILE)
+    title, sub = parse_intro(COURSE / INTRO_FILE)
     files = sorted(p for p in COURSE.glob("*.md") if p.name != INTRO_FILE)
     if not files or len(files) > len(ROMAN):
         problem("course/", f"expected 1 to {len(ROMAN)} part files beside {INTRO_FILE}")
     parts = [parse_part(p, i, kind_id) for i, p in enumerate(files[:len(ROMAN)])]
-    return settings, area_of, title, sub, intro, parts
+    return settings, area_of, title, sub, parts
 
 
 # ---------------------------------------------------------------- the course as data
@@ -290,11 +290,11 @@ def check_mentions(where, strings, n_parts):
                     problem(where, f"'{m.group(0)}': there is no Part {num}")
 
 
-def derive(settings, area_of, title, sub, intro, src):
+def derive(settings, area_of, title, sub, src):
     """Everything the page shows that is not written in the sources: numbers, direct links, status, counts."""
     nodes, secs, parts, order = [], [], [], {}
     forced, soft, status, where, rests = {}, set(), {}, {}, {}
-    check_mentions(f"course/{INTRO_FILE}", texts(intro), len(src))
+    check_mentions(f"course/{INTRO_FILE}", [sub], len(src))
     for pi, P in enumerate(src):
         parts.append({"n": ROMAN[pi], "name": P["name"], "d": P["d"]})
         check_mentions(P["file"], [P["d"]], len(src))
@@ -331,6 +331,8 @@ def derive(settings, area_of, title, sub, intro, src):
                 p = r["p"] + r["soft"]
                 rests[nid] = set(p).union(*(rests.get(d, set()) for d in p))
                 node = {"id": nid, "l": r["l"], "k": r["k"], "tr": area_of[nid[:2]], "p": p, "b": r["b"]}
+                if r.get("sources"):
+                    node["sources"] = r["sources"]
                 if r["name"] and r["name"] != r["l"]:
                     node["nm"] = r["name"]
                 if r["tag"]:
@@ -405,7 +407,7 @@ def derive(settings, area_of, title, sub, intro, src):
         else:
             labels = [by_id[i]["l"] for i in s["ids"]]
             s["d"] = "; ".join(labels[:4]) + ("; …" if len(labels) > 4 else "")
-    course = {"title": title, "sub": sub, "intro": intro, "nodes": nodes,
+    course = {"title": title, "sub": sub, "nodes": nodes,
               "tracks": [{"id": a["id"], "name": a["name"], "short": a["short"]} for a in settings["areas"]],
               "kinds": [{"id": k["id"], "name": k["name"], "pl": k["plural"], "what": k["what"]} for k in settings["kinds"]],
               "stats": stats, "parts": parts, "secs": secs}
@@ -454,11 +456,24 @@ def katex_parts():
     return {"KATEX_VERSION": version, "KATEX_NOTE": note, "KATEX_CSS": css, "KATEX_JS": js}
 
 
+def embed_text_fonts(css):
+    """Keep the text fonts and their licence with the offline page."""
+    fonts = ROOT / "vendor" / "fonts"
+    licence = (fonts / "LICENSE").read_text(encoding="utf-8").strip()
+
+    def font(match):
+        data = (fonts / match.group(1)).read_bytes()
+        return "url(data:font/woff;base64," + base64.b64encode(data).decode("ascii") + ")"
+
+    css = re.sub(r"url\(\.\./vendor/fonts/([A-Za-z0-9_-]+\.woff)\)", font, css)
+    return f"/*\n{licence}\n*/\n{css}"
+
+
 def build_page(course):
     def read(name):
         return (PAGE / name).read_text(encoding="utf-8").rstrip("\n")
     title = course["title"].replace("&", "&amp;").replace("<", "&lt;")
-    fill = {"TITLE": title, "STYLE": read("style.css"), "DATA": data_lines(course), "VIEWER": read("viewer.js"), "ROUTER": read("router.js")}
+    fill = {"TITLE": title, "STYLE": embed_text_fonts(read("style.css")), "DATA": data_lines(course), "VIEWER": read("viewer.js"), "ROUTER": read("router.js")}
     fill.update(katex_parts())
     for name in ("STYLE", "VIEWER", "ROUTER"):
         closing = "</style" if name == "STYLE" else "</script"

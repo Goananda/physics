@@ -78,7 +78,7 @@ def new_page(browser, tag, width=1500, height=950, scheme="light"):
     page = browser.new_context(viewport={"width": width, "height": height}, color_scheme=scheme).new_page()
     page.on("pageerror", lambda e: errors.append(f"{tag}: {str(e)[:200]}"))
     page.on("console", lambda m: errors.append(f"{tag}, console: {m.text[:200]}") if m.type == "error" and "ERR_" not in m.text else None)
-    page.route("https://**/*", lambda r: r.abort())      # the web fonts are not needed for the checks
+    page.route("https://**/*", lambda r: r.abort())      # verify the page offline
     return page
 
 
@@ -101,15 +101,15 @@ def notes_and_graph(browser, url):
         scrolling: [...B.querySelectorAll('.tex')].filter(l => l.scrollWidth > l.clientWidth + 1).length,
         past: [...B.querySelectorAll('.st, .sl, .tex, .tbwrap')].filter(e => e.getBoundingClientRect().right > right).length,
         gvHidden: document.querySelector('#gv').hidden, title: document.title}; }""")
-    check("the notes show every part and section", r["parts"] == len(PARTS) and r["sections"] == len(SECS) + 1, r)
+    check("the notes show every part and section", r["parts"] == len(PARTS) and r["sections"] == len(SECS), r)
     check("every idea has its mark in the notes", r["marks"] == len(NODES) and not r["missing"], r["missing"][:5])
     check("every formula is typeset", r["formulas"] == r["typeset"] == N_FORMULAS, f"{r['typeset']} of {r['formulas']} typeset, {N_FORMULAS} in the course")
     check("no formula is wider than the column", r["scrolling"] == 0 and r["past"] == 0, f"{r['scrolling']} formula lines scroll, {r['past']} blocks stick out")
     check("the title of the page is the title of the course", r["title"] == course["title"] and r["gvHidden"], r["title"])
     shot(page, "notes-top.png")
-    page.evaluate("() => document.querySelector('.pmapwrap').scrollIntoView({block: 'center'})")
-    page.wait_for_timeout(200)
-    shot(page, "notes-map-of-parts.png")
+    links = page.locator('#toc li a').evaluate_all("links => links.map(a => a.hash)")
+    check("contents link to every section in order", links == [f"#s{i + 1}" for i in range(len(SECS))], links)
+    check("the notes contain no illustrations", page.locator("#bvBody figure, #bvBody canvas, #bvBody img, #bvBody svg:not(.katex svg)").count() == 0)
     # an idea in the notes -> its node on the graph -> back to the idea
     page.evaluate("h => { location.hash = h; }", "i-" + hid(A))
     page.wait_for_timeout(500)
@@ -132,7 +132,7 @@ def notes_and_graph(browser, url):
     page.click(f"h2#s{S_MID} + .pmeta .pm-graph")
     page.wait_for_timeout(1500)
     s = page.evaluate(STATE)
-    check("'on the graph' under a section heading opens the graph by the notes", s["gv"] and page.evaluate("() => document.querySelector('#gvLyBook').getAttribute('aria-pressed')") == "true", s)
+    check("'Graph' under a section heading opens the graph by the notes", s["gv"] and page.evaluate("() => document.querySelector('#gvLyBook').getAttribute('aria-pressed')") == "true", s)
     shot(page, "graph-section.png")
     page.click("#gvLyLayers")
     page.wait_for_timeout(1800)

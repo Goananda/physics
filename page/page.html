@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /*
 {{KATEX_NOTE}}
@@ -24,26 +21,28 @@ document.documentElement.setAttribute('data-theme',t);})();
 </head>
 <body>
 <div id="bv">
+<noscript>To read the notes and explore their connections, open this file in a browser with JavaScript enabled.</noscript>
 <div class="wrap">
-<div class="appbar"><div class="viewsw" role="group" aria-label="What to show"><button type="button" data-view="book" aria-pressed="true" title="The course as a text">Notes</button><button type="button" data-view="graph" aria-pressed="false" title="Every idea of the notes and the links “what rests on what”">Graph of ideas</button></div><div class="abr"><a class="tocgo" href="#toc" title="Contents: parts and sections">Contents</a><div class="themesw" role="group" aria-label="Colour theme"><button type="button" data-theme-set="dark" aria-pressed="false" title="Dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.7 10.3A6.1 6.1 0 0 1 5.7 2.3a6.1 6.1 0 1 0 8 8z" fill="currentColor"/></svg><span class="tl">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false" title="Light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span class="tl">Light</span></button></div></div></div>
+<div class="appbar"><div class="viewsw" role="group" aria-label="What to show"><button type="button" data-view="book" aria-pressed="true" title="The course as a text">Notes</button><button type="button" data-view="graph" aria-pressed="false" title="Ideas and their prerequisites">Graph of ideas</button></div><div class="abr"><a class="tocgo" href="#toc" title="Parts and sections">Contents</a><div class="themesw" role="group" aria-label="Colour theme"><button type="button" data-theme-set="dark" aria-pressed="false" title="Dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.7 10.3A6.1 6.1 0 0 1 5.7 2.3a6.1 6.1 0 1 0 8 8z" fill="currentColor"/></svg><span class="tl">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false" title="Light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span class="tl">Light</span></button></div></div></div>
 <header>
 <h1 id="bvTitle"></h1>
 <p class="lead" id="bvLead"></p>
 </header>
 <div id="bvBody"></div>
+<footer><a href="#toc">Contents</a> · <a href="https://github.com/Goananda/physics" target="_blank" rel="noopener">Source</a></footer>
 </div>
 </div>
 <div id="gv" hidden>
 <header class="bar">
   <div class="brand">
-    <div class="viewsw" role="group" aria-label="What to show"><button type="button" data-view="book" aria-pressed="true" title="The course as a text">Notes</button><button type="button" data-view="graph" aria-pressed="false" title="Every idea of the notes and the links “what rests on what”">Graph of ideas</button></div>
+    <div class="viewsw" role="group" aria-label="What to show"><button type="button" data-view="book" aria-pressed="true" title="The course as a text">Notes</button><button type="button" data-view="graph" aria-pressed="false" title="Ideas and their prerequisites">Graph of ideas</button></div>
     <div class="themesw" role="group" aria-label="Colour theme"><button type="button" data-theme-set="dark" aria-pressed="false" title="Dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.7 10.3A6.1 6.1 0 0 1 5.7 2.3a6.1 6.1 0 1 0 8 8z" fill="currentColor"/></svg><span class="tl">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false" title="Light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span class="tl">Light</span></button></div>
-    <p><span class="long">Physics: graph of ideas · </span><span class="num" id="gvCount"></span></p>
+    <p><span class="long">Graph of ideas · </span><span class="num" id="gvCount"></span></p>
   </div>
   <div class="tools">
     <label class="search" for="gvQ">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="gvQ" type="search" placeholder="Find an idea…" list="gvQlist" autocomplete="off" aria-label="Find an idea">
+      <input id="gvQ" type="search" placeholder="Idea or ID…" list="gvQlist" autocomplete="off" aria-label="Find an idea">
       <datalist id="gvQlist"></datalist>
     </label>
     <div class="seg" role="group" aria-label="Layout">
