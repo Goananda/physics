@@ -1,6 +1,6 @@
 # Part VII. Cosmology
 
-On large scales the universe is homogeneous and isotropic. Its expansion links the thermal history of matter to the growth of structure.
+On large scales the universe is homogeneous and isotropic. Its expansion links the thermal history of matter to the growth of structure. The hypothesis of inflation traces this structure back to vacuum fluctuations.
 
 ## Homogeneous and isotropic geometry
 
@@ -21,7 +21,7 @@ The large-scale isotropy seen from here holds at every place. In one cosmic rest
 ### FLRW metric
 - id: ex.metric
 - kind: consequence
-- rests on: ex.principle, sr.proper
+- rests on: ex.principle, gg.curv
 
 Spatial homogeneity and isotropy leave one scale factor and a constant curvature sign k.
 
@@ -34,16 +34,16 @@ ds^2=-c^2dt^2+a^2(t)\left(\frac{dr^2}{1-kr^2}+r^2d\Omega^2\right),\qquad k\in\{-
 - kind: consequence
 - rests on: ex.metric
 
-The proper distance between comoving worldlines varies in proportion to the scale factor.
+Worldlines at rest in the cosmic rest frame are comoving. The proper distance d between two of them is the scale factor times their constant comoving distance χ.
 
 ```math
-\dot d = H\,d, \qquad H = \frac{\dot a}{a}
+d=a\,\chi,\qquad \dot d=H\,d,\qquad H=\frac{\dot a}{a}
 ```
 
 ### Cosmological redshift
 - id: ex.redshift
 - kind: consequence
-- rests on: ex.metric, gg.geodesic
+- rests on: ex.hubble, gg.geodesic
 
 The momentum of a free particle measured by comoving observers falls in inverse proportion to the scale factor. The wavelength of light grows in proportion to it.
 
@@ -78,7 +78,7 @@ cz\simeq H_0 d,\qquad H_0>0
 - kind: definition
 - rests on: ex.hubble
 
-The comoving Hubble radius is the comoving distance that light covers in one Hubble time 1/H. It grows while the expansion decelerates and shrinks while the expansion accelerates.
+At the distance c/H, the Hubble radius, comoving worldlines recede at the speed c. Divided by the scale factor it is the comoving Hubble radius, which grows while the expansion decelerates and shrinks while the expansion accelerates.
 
 ```math
 \frac{c}{aH}=\frac c{\dot a},\qquad \frac{d}{dt}\frac{c}{aH}=-\frac{c\,\ddot a}{\dot a^2}
@@ -87,9 +87,9 @@ The comoving Hubble radius is the comoving distance that light covers in one Hub
 ### Cosmological horizons
 - id: ex.age
 - kind: consequence
-- rests on: ex.metric, gg.past, gg.geodesic
+- rests on: ex.hubble, gg.past, gg.geodesic
 
-The conformal time available for light propagation sets the comoving radii of particle and event horizons when the respective integrals converge.
+A comoving observer at the time t can have been influenced only from within the comoving distance χ_p, the particle horizon. What happens at that time can influence the observer later only from within the comoving distance χ_e, the future horizon. Each of them exists when its integral converges, where t_i is the beginning of time and t_end its end.
 
 ```math
 \chi_{\rm p}(t)=\int_{t_i}^t\frac{c\,dt'}{a(t')},\qquad \chi_{\rm e}(t)=\int_t^{t_{\rm end}}\frac{c\,dt'}{a(t')}
@@ -113,7 +113,7 @@ Homogeneity and isotropy allow only the stress–energy of a perfect fluid at re
 - kind: consequence
 - rests on: ex.metric!, ge.bianchi, ge.newton, ge.lambda, ex.energy
 
-The constraint component of Einstein’s equations fixes the expansion rate by the total density, vacuum energy included. With the continuity equation it determines the acceleration.
+The constraint component of Einstein’s equations ties the expansion rate to the total density, vacuum energy included, and to the spatial curvature. With the continuity equation it determines the acceleration.
 
 ```math
 H^2 = \frac{8\pi G}{3}\,\rho - \frac{kc^2}{a^2}, \qquad \frac{\ddot a}{a} = -\frac{4\pi G}{3}\Big(\rho + \frac{3p}{c^2}\Big)
@@ -124,7 +124,7 @@ H^2 = \frac{8\pi G}{3}\,\rho - \frac{kc^2}{a^2}, \qquad \frac{\ddot a}{a} = -\fr
 - kind: consequence
 - rests on: ex.friedmann, ex.radius
 
-The departure of the total density from the critical density measures spatial curvature. It grows as the square of the comoving Hubble radius.
+The relative departure of the total density from the critical density measures spatial curvature. It is proportional to the square of the comoving Hubble radius.
 
 ```math
 \rho_c = \frac{3H^2}{8\pi G}, \qquad \Omega = \frac{\rho}{\rho_c}, \qquad \Omega - 1 = k\left(\frac{c}{aH}\right)^2
@@ -135,7 +135,7 @@ The departure of the total density from the critical density measures spatial cu
 - kind: consequence
 - rests on: ex.energy, ex.redshift, ge.lambda
 
-Separate conservation gives different density scalings for dust, radiation and vacuum energy, changing their relative contributions during expansion.
+The densities of pressureless matter, radiation and vacuum energy, each conserved separately, follow different powers of the scale factor, so their shares change during the expansion.
 
 ```math
 \rho_m\propto a^{-3},\qquad \rho_r\propto a^{-4},\qquad \rho_\Lambda=\mathrm{const}
@@ -146,7 +146,7 @@ Separate conservation gives different density scalings for dust, radiation and v
 - kind: consequence
 - rests on: ex.kinds, ex.friedmann, ex.expands
 
-Toward the past matter and then radiation dominate the density, and gravity decelerates the expansion. Followed back, the observed expansion reaches a = 0 and infinite density a finite proper time ago.
+Gravity decelerates an expansion that matter or radiation dominates, and their share of the density grows toward the past. Followed back from any moment at which they dominated, the observed expansion therefore reaches a = 0 and infinite density a finite proper time earlier.
 
 ## Thermal fields
 
@@ -164,9 +164,9 @@ Equilibrium occupation numbers of free modes depend on exchange statistics, with
 ### Planck spectrum
 - id: qg.planck
 - kind: consequence
-- rests on: qg.dist, pl.count, gt.quanta
+- rests on: qg.dist, pl.count, gt.quanta!, gt.qed
 
-No conservation law fixes the number of photons, so their chemical potential vanishes in equilibrium. Their two transverse polarizations give the Planck spectrum.
+No conservation law fixes the number of photons, so their chemical potential vanishes in equilibrium. Their two transverse polarizations give the Planck spectrum, the energy density u_ω per unit angular frequency.
 
 ```math
 u_\omega=\frac{\hbar\omega^3}{\pi^2c^3}\frac{1}{e^{\hbar\omega/T}-1}
@@ -186,9 +186,9 @@ u=\frac{\pi^2}{30}\left(g_b+\tfrac78 g_f\right)\frac{T^4}{(\hbar c)^3},\qquad p=
 ### Thermal phases
 - id: te.order
 - kind: consequence
-- rests on: te.free, cf.ssb, sm.ewsb
+- rests on: te.free, qg.rel, cf.ssb, sm.ewsb
 
-In equilibrium the phase of least free energy is realized. The symmetric phase has more light quanta and hence more entropy, so above a temperature of the order of the breaking scale the electroweak symmetry is restored.
+In equilibrium the phase of least free energy is realized. The symmetric phase has more quanta of small mass and hence more entropy, so above a temperature of the order of the breaking scale the electroweak symmetry is restored.
 
 ## Thermal history
 
@@ -197,7 +197,7 @@ In equilibrium the phase of least free energy is realized. The symmetric phase h
 - kind: consequence
 - rests on: qg.rel, ex.kinds, ex.friedmann, ex.expands
 
-Adiabatic expansion conserves comoving entropy, so the expanding universe was hotter in the past. During radiation domination with negligible curvature the temperature fixes the expansion rate.
+An expansion slow enough to keep equilibrium conserves the comoving entropy, so the expanding universe was hotter in the past. During radiation domination with negligible curvature the temperature fixes the expansion rate.
 
 ```math
 sa^3=\mathrm{const},\qquad H^2\simeq\frac{8\pi G}{3c^2}\,u(T)
@@ -208,7 +208,7 @@ sa^3=\mathrm{const},\qquad H^2\simeq\frac{8\pi G}{3c^2}\,u(T)
 - kind: consequence
 - rests on: he.T, en.relax, te.eq, in.measured
 
-A reaction ceases to maintain equilibrium when its rate per particle falls below the expansion rate.
+A reaction ceases to maintain equilibrium when its rate per particle Γ falls below the expansion rate. The rate Γ is the density n of partners times the mean product of the cross section σ and the relative speed v.
 
 ```math
 \Gamma=n\langle\sigma v\rangle\sim H
@@ -217,7 +217,7 @@ A reaction ceases to maintain equilibrium when its rate per particle falls below
 ### Primordial nucleosynthesis
 - id: he.bbn
 - kind: experiment
-- rests on: he.freeze, sm.weak, gt.confine
+- rests on: he.freeze, sm.weak, gt.confine, sm.accidental
 
 The observed primordial abundances of helium and deuterium agree with nuclear reactions after weak freeze-out in a radiation-dominated universe. They fix the ratio of baryons to photons.
 
@@ -229,9 +229,9 @@ n_B/n_\gamma\simeq6\times10^{-10}
 - id: he.baryo
 - sources: [Electroweak transition](https://arxiv.org/abs/hep-ph/9605288) · [CP violation](https://arxiv.org/abs/hep-ph/9312215)
 - kind: consequence
-- rests on: in.cpt, te.boltz, qf.anti, he.freeze, he.bbn, sm.accidental, sm.mixing, te.order
+- rests on: in.cpt, te.boltz, qf.anti, he.freeze, he.bbn, sm.accidental!, sm.mixing, te.order
 
-Under CPT invariance a baryon asymmetry can arise from a symmetric state only if baryon number, C and CP are violated and equilibrium is lost. The Standard Model violates baryon number at high temperature, but its CP violation is too weak and its electroweak transition too smooth.
+Under CPT invariance a baryon asymmetry can arise from a symmetric state only if baryon number, C and CP are violated and equilibrium is lost. The Standard Model violates baryon number at high temperature, but its CP violation is too weak and its electroweak transition too smooth to produce the observed asymmetry.
 
 ### Recombination
 - id: he.recomb
@@ -251,11 +251,11 @@ The microwave radiation of the sky has a Planck spectrum. It is the radiation of
 
 ### Microwave anisotropies
 - id: he.aniso
-- sources: [Planck 2018](https://arxiv.org/abs/1807.06209) · [Correlations beyond the horizon](https://arxiv.org/abs/astro-ph/9705182)
+- sources: [Planck 2018](https://arxiv.org/abs/1807.06209) · [Adiabatic fluctuations beyond the horizon](https://arxiv.org/abs/astro-ph/0302225)
 - kind: experiment
 - rests on: he.cmb, ex.radius, ex.distance, ex.critical
 
-The observed angular scale of the sound waves of the plasma shows that space is nearly flat. The density perturbations that excited them were adiabatic, nearly scale-invariant and already correlated beyond the Hubble radius at last scattering.
+The observed angular scale of the sound waves of the plasma shows that space is nearly flat. The density perturbations that excited them were adiabatic, that is, common to all species. They were nearly scale-invariant and already correlated beyond the Hubble radius at last scattering.
 
 ### Gravitational growth of perturbations
 - id: if.growth
@@ -274,14 +274,15 @@ Well inside the Hubble radius the linear density contrast δ of clustering press
 - kind: experiment
 - rests on: he.aniso, he.bbn, if.growth, gg.geodesic
 
-Lensing, the growth of structure and the microwave anisotropies require, within general relativity, additional pressureless matter, about five times the baryon density that nucleosynthesis allows.
+Within general relativity, the deflection of light, the growth of structure and the microwave anisotropies require cold dark matter, pressureless matter that does not interact with light. Its density is about five times the baryon density that nucleosynthesis allows.
 
 ### Late cosmic acceleration
 - id: he.de
+- sources: [Supernovae](https://arxiv.org/abs/astro-ph/9805201) · [Baryon acoustic oscillations](https://arxiv.org/abs/2503.14738)
 - kind: experiment
 - rests on: ex.friedmann, ex.distance
 
-Distances measured against redshift show that the expansion accelerates today. In general relativity this requires a sufficiently negative total pressure.
+Distances measured against redshift show that the expansion has accelerated in recent cosmic time. In general relativity this requires a sufficiently negative total pressure.
 
 ```math
 \rho+3p/c^2<0
@@ -317,12 +318,12 @@ On a given spacetime the symplectic form fixes the commutators of a free quantum
 ### Mode normalization and vacuum choice
 - id: if.modes
 - kind: consequence
-- rests on: qf.curved, qf.reps, ge.killing
+- rests on: qf.curved, qf.free, qf.particles, qf.reps, ge.killing
 
-The modes of a field are complex solutions of positive norm that form a complete set together with their conjugates. Each choice of modes defines a vacuum. A timelike Killing vector singles out the modes of positive frequency. Without one no vacuum, and no notion of particle, is preferred.
+The modes of a field are complex solutions of positive norm that form a complete set together with their conjugates. Each choice of modes defines a vacuum, the state that their operators a_i annihilate. A timelike Killing vector singles out the modes of positive frequency. A general spacetime has no symmetry, and then no vacuum, and no notion of particle, is preferred.
 
 ```math
-(u,v)=\frac i\hbar\,\Omega_\Sigma(u^*,v),\qquad (u_i,u_j)=\delta_{ij},\qquad (u_i,u_j^*)=0
+(u,v)=\frac i\hbar\,\Omega_\Sigma(u^*,v),\qquad (u_i,u_j)=\delta_{ij},\quad (u_i,u_j^*)=0,\qquad \hat\phi=\sum_i\big(a_iu_i+a_i^\dagger u_i^*\big),\quad a_i\vert0\rangle=0
 ```
 
 ### Local vacuum
@@ -330,7 +331,7 @@ The modes of a field are complex solutions of positive norm that form a complete
 - kind: requirement
 - rests on: if.modes, gg.equiv, qf.two
 
-At distances far below the curvature radius the field correlations of every physical state are those of the Minkowski vacuum.
+At ever shorter distances the field correlations of every physical state approach those of the Minkowski vacuum.
 
 ```math
 \langle\phi(x)\phi(y)\rangle\simeq\frac{\hbar c}{4\pi^2\,\Delta s^2}\qquad(\Delta s\to0)
@@ -367,7 +368,7 @@ For a free scalar in a homogeneous, isotropic vacuum on flat spatial slices, the
 - kind: consequence
 - rests on: ex.iso, he.aniso, ex.age, ex.radius, ex.critical, ex.kinds
 
-The comoving Hubble radius grows throughout radiation and matter domination. Regions of the sky with equal microwave temperature then lack a shared causal past, and the observed flatness requires a finely tuned early density.
+The comoving Hubble radius grows throughout radiation and matter domination. Widely separated regions of the sky then lack a shared causal past although their microwave temperatures agree, and the observed flatness requires a finely tuned early density.
 
 ### Inflation
 - id: if.inflation
@@ -385,7 +386,7 @@ An early phase of accelerated expansion shrank the comoving Hubble radius. It fl
 - kind: hypothesis
 - rests on: if.inflation, cf.scalar!, ge.T, ge.max
 
-The potential energy of a slowly varying scalar field, the inflaton, drove this expansion at a nearly constant rate, close to de Sitter spacetime. Inflation ended when the field decayed into hot radiation.
+The potential energy of a slowly varying scalar field, the inflaton, drove this expansion at a nearly constant rate, close to de Sitter spacetime. Inflation ended when the field ceased to vary slowly. The field then decayed into hot radiation.
 
 ```math
 \varepsilon=-\frac{\dot H}{H^2}=\frac{4\pi G}{c^4}\frac{\dot\phi^2}{H^2}\ll1
@@ -396,7 +397,7 @@ The potential energy of a slowly varying scalar field, the inflaton, drove this 
 - kind: consequence
 - rests on: if.slow, if.seed, ex.radius, if.local
 
-A mode of a light field starts in the local vacuum. It stops oscillating when its wavelength exceeds the Hubble radius, and its amplitude then stays constant. Nearly constant H gives all scales nearly equal power.
+A mode of a field of negligible mass starts in the local vacuum. It stops oscillating when its wavelength exceeds the Hubble radius, and its amplitude then stays constant. Nearly constant H gives all scales nearly equal power.
 
 ```math
 \mathcal P_\phi(k)\simeq\frac{\hbar}{c}\left(\frac{H}{2\pi}\right)^2_{ck=aH}

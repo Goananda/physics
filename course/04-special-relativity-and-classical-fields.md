@@ -16,10 +16,10 @@ The laws of physics have the same form in all inertial frames.
 - kind: consequence
 - rests on: gi.rel
 
-Homogeneity, isotropy, the relativity principle and a common direction of time fix the transformations between inertial frames up to one constant K. The speed K^(−1/2), infinite or finite, is the same in all frames.
+Homogeneity, isotropy and the relativity principle fix the transformations between inertial frames up to one constant K. A speed that is the same in all frames exists only for K ≥ 0. It is K^(−1/2), infinite for K = 0.
 
 ```math
-x'=\gamma(x-vt),\qquad t'=\gamma(t-Kvx),\qquad \gamma=\frac{1}{\sqrt{1-Kv^2}},\qquad K\ge0
+x'=\gamma(x-vt),\qquad t'=\gamma(t-Kvx),\qquad \gamma=\frac{1}{\sqrt{1-Kv^2}}
 ```
 
 ### Invariant speed
@@ -27,14 +27,14 @@ x'=\gamma(x-vt),\qquad t'=\gamma(t-Kvx),\qquad \gamma=\frac{1}{\sqrt{1-Kv^2}},\q
 - kind: postulate
 - rests on: sr.inert
 
-The invariant speed c shared by all inertial frames is finite.
+A finite speed c is the same in all inertial frames.
 
 ### Minkowski metric
 - id: sr.inv
 - kind: consequence
 - rests on: sr.c
 
-With K = 1/c² the transformations between inertial frames preserve the Minkowski interval. Repeated indices are summed.
+With K = 1/c² the transformations between inertial frames preserve the Minkowski interval between any two events, the points of spacetime. Repeated indices are summed.
 
 ```math
 \Delta s^2=\eta_{\mu\nu}\Delta x^\mu\Delta x^\nu,\qquad x^\mu=(ct,\mathbf x),\qquad \eta=\operatorname{diag}(-1,1,1,1)
@@ -67,12 +67,12 @@ Frames sharing a time orientation agree on the order of timelike and null separa
 - kind: requirement
 - rests on: sr.causal
 
-The causal influence of an event is confined to the interior and boundary of its future light cone.
+The causal influence of an event is confined to its future light cone: the later events at timelike or null separation from it.
 
 ### Proper time
 - id: sr.proper
 - kind: definition
-- rests on: sr.inv
+- rests on: sr.causal
 
 An ideal clock measures the invariant length of its timelike worldline divided by c.
 
@@ -94,7 +94,7 @@ The Poincaré group of Minkowski isometries has ten independent generators spann
 - kind: consequence
 - rests on: sr.group, hc.poisson, hc.angular
 
-The conserved quantities of an isolated system realize the algebra of the Poincaré group under the Poisson bracket. The bracket of two boosts is a rotation.
+The conserved quantities of a closed system realize the algebra of the Poincaré group under the Poisson bracket. The bracket of two boost generators is a generator of rotations.
 
 ```math
 \{K_i, P_j\} = -\frac{H}{c^2}\,\delta_{ij}, \qquad \{K_i, H\} = -P_i, \qquad \{K_i, K_j\} = -\frac{1}{c^2}\,\varepsilon_{ijk}\,J_k
@@ -103,9 +103,9 @@ The conserved quantities of an isolated system realize the algebra of the Poinca
 ### Four-momentum and mass shell
 - id: sr.p4
 - kind: consequence
-- rests on: sr.poincare, lg.time
+- rests on: sr.poincare, sr.signal, lg.time
 
-Four-momentum generates spacetime translations. Its norm is the only Poincaré invariant of a free structureless particle. Its value is a constraint that defines the mass m ≥ 0.
+Four-momentum generates spacetime translations. Its norm is the only Poincaré invariant of a free structureless particle. Causality forbids a spacelike four-momentum, so the value of the norm is a constraint that defines the mass m ≥ 0.
 
 ```math
 p^\mu=(E/c,\mathbf p),\qquad p_\mu p^\mu=-m^2c^2\quad\Longleftrightarrow\quad E^2=c^2\mathbf p^2+m^2c^4
@@ -114,9 +114,9 @@ p^\mu=(E/c,\mathbf p),\qquad p_\mu p^\mu=-m^2c^2\quad\Longleftrightarrow\quad E^
 ### Free particle action
 - id: sr.action
 - kind: consequence
-- rests on: sr.p4, sr.proper, lg.repar
+- rests on: sr.p4, sr.proper
 
-Eliminating the momentum from the constrained action leaves, for a massive particle, an action proportional to proper time.
+Eliminating the momentum and the multiplier from the constrained action leaves, for a massive particle, an action proportional to proper time.
 
 ```math
 S=\int\big[p_\mu\dot x^\mu-N(p_\mu p^\mu+m^2c^2)\big]\,d\lambda=-mc^2\int d\tau
@@ -127,10 +127,10 @@ S=\int\big[p_\mu\dot x^\mu-N(p_\mu p^\mu+m^2c^2)\big]\,d\lambda=-mc^2\int d\tau
 - kind: consequence
 - rests on: sr.p4, sr.poincare, hc.eqs
 
-At speeds far below c boosts leave time unchanged, and mass becomes their central charge with translations. The energy of a particle is its rest energy plus a kinetic energy quadratic in the momentum. An interaction energy V of the positions gives each particle a force equal to its negative gradient.
+At speeds far below c boosts leave time unchanged, and the total mass becomes their central charge with translations. The energy of a particle is its rest energy plus a kinetic energy quadratic in the momentum. An interaction energy V of the positions gives each particle a force equal to its negative gradient.
 
 ```math
-\{K_i,P_j\}\simeq-m\,\delta_{ij},\qquad H\simeq\sum_a\Big(m_ac^2+\frac{\mathbf p_a^2}{2m_a}\Big)+V,\qquad m_a\ddot{\mathbf x}_a=-\nabla_aV
+\{K_i,P_j\}\simeq-\sum_am_a\,\delta_{ij},\qquad H\simeq\sum_a\Big(m_ac^2+\frac{\mathbf p_a^2}{2m_a}\Big)+V,\qquad m_a\ddot{\mathbf x}_a=-\nabla_aV
 ```
 
 ## Local fields
@@ -138,7 +138,7 @@ At speeds far below c boosts leave time unchanged, and mass becomes their centra
 ### Fields
 - id: cf.field
 - kind: definition
-- rests on: hc.pairs
+- rests on: hc.pairs!, sr.inv
 
 A field assigns dynamical variables to the events of spacetime. Its degrees of freedom are counted by independent initial data at one instant.
 
@@ -156,7 +156,7 @@ S = \int \mathcal{L}\big(\phi,\ \partial_\mu\phi,\ldots\big)\;d^3x\,dt
 ### Lowest order in derivatives
 - id: cf.order
 - kind: requirement
-- rests on: cf.local, hp.phase
+- rests on: cf.local, hp.phase, lg.total
 
 Each term of the density contains at most two derivatives. Up to a divergence the density then depends on first derivatives only, and a field with its momentum is a complete state.
 
@@ -180,7 +180,7 @@ Stationarity under compactly supported variations gives the field equations for 
 - kind: consequence
 - rests on: cf.order, lg.pf
 
-For a regular field theory the Legendre transform of the Lagrangian density determines the Hamiltonian.
+An invertible momentum–velocity relation allows a Legendre transform of the Lagrangian density, which gives the Hamiltonian.
 
 ```math
 \pi=\frac{\partial\mathcal L}{\partial\dot\phi},\qquad H=\int(\pi\dot\phi-\mathcal L)\,d^3x
@@ -191,10 +191,10 @@ For a regular field theory the Legendre transform of the Lagrangian density dete
 - kind: consequence
 - rests on: cf.el, cf.energy, hc.area!, hc.props
 
-Two variations of a solution define a conserved current. Its flux through a spacelike surface is the symplectic form of the field, constant when nothing crosses the boundary. The corresponding canonical brackets are local.
+Two variations of a solution define a conserved current. Its flux through a spacelike surface, divided by c, is the symplectic form of the field, constant when nothing crosses the boundary. The corresponding canonical brackets are local.
 
 ```math
-\partial_\mu\big(\delta_1\phi\,\delta_2\pi^\mu-\delta_2\phi\,\delta_1\pi^\mu\big)=0,\quad \pi^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)},\qquad \Omega=\int\delta\phi\wedge\delta\pi\,d^3x,\qquad \{\phi(\mathbf x),\pi(\mathbf y)\}=\delta^3(\mathbf x-\mathbf y)
+\partial_\mu\big(\delta_1\phi\,\delta_2\pi^\mu-\delta_2\phi\,\delta_1\pi^\mu\big)=0,\quad \pi^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)},\quad \pi^0=c\,\pi,\qquad \Omega=\int\delta\phi\wedge\delta\pi\,d^3x,\qquad \{\phi(\mathbf x),\pi(\mathbf y)\}=\delta^3(\mathbf x-\mathbf y)
 ```
 
 ## Symmetries and currents
@@ -220,7 +220,7 @@ j^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}f-K^\mu,\qquad \parti
 ### Stress–energy tensor
 - id: cf.T
 - kind: consequence
-- rests on: cf.noether, cf.lorentz
+- rests on: cf.noether, cf.lorentz, sr.p4
 
 The four Noether currents of spacetime translations form the stress–energy tensor, encoding energy density, momentum density and their fluxes.
 
@@ -233,7 +233,7 @@ T^{\mu\nu}=\eta^{\mu\nu}\mathcal L-\frac{\partial\mathcal L}{\partial(\partial_\
 - kind: consequence
 - rests on: cf.noether, cf.symp
 
-A continuous global internal symmetry yields a conserved charge when the current has no net boundary flux. The charge generates the symmetry.
+A continuous global symmetry that acts on the field values alone, an internal symmetry, yields a conserved charge when the current has no net boundary flux. The charge generates the symmetry.
 
 ```math
 Q=\frac1c\int j^0\,d^3x,\qquad \frac{dQ}{dt}=0,\qquad \{\phi,Q\}=\delta\phi
@@ -295,12 +295,12 @@ V=\tfrac12\kappa^2\phi^2,\qquad \omega_{\mathbf k}^2=c^2(\mathbf k^2+\kappa^2)
 ### Spontaneous symmetry breaking
 - id: cf.ssb
 - kind: consequence
-- rests on: cf.charge, cf.scalar
+- rests on: cf.charge, cf.osc
 
-A symmetry of the action is spontaneously broken when the field of least energy is not invariant under it. Each broken generator T_a of a continuous global symmetry then gives a mode with ω = c|k|, tangent to the orbit of vacua.
+A symmetry of the action is spontaneously broken when a field of least energy, a vacuum, is not invariant under it. Each broken generator T_a of a continuous global internal symmetry then gives a mode with ω = c|k|, tangent to the orbit of vacua.
 
 ```math
-T_a\phi_0\neq0,\qquad \frac{\partial^2V}{\partial\phi_m\,\partial\phi_n}\bigg|_{\phi_0}(T_a\phi_0)_n=0
+\mathcal L=-\tfrac12\partial_\mu\phi_m\,\partial^\mu\phi_m-V(\phi),\qquad T_a\phi_0\neq0,\qquad \frac{\partial^2V}{\partial\phi_m\,\partial\phi_n}\bigg|_{\phi_0}(T_a\phi_0)_n=0
 ```
 
 ## Gauge fields
@@ -310,7 +310,7 @@ T_a\phi_0\neq0,\qquad \frac{\partial^2V}{\partial\phi_m\,\partial\phi_n}\bigg|_{
 - kind: consequence
 - rests on: cf.charge, cf.local!
 
-If an internal symmetry acts independently at every event, comparing a field at neighbouring events requires a connection. The covariant derivative then transforms in the same representation as the field.
+If an internal symmetry acts independently at every event, comparing a field at neighbouring events requires a connection A_μ, which acts on the field with a coupling g. The covariant derivative then transforms in the same representation as the field.
 
 ```math
 D_\mu=\partial_\mu-igA_\mu,\qquad \phi\mapsto U\phi,\quad A_\mu\mapsto UA_\mu U^{-1}-\frac ig(\partial_\mu U)U^{-1}\quad\Longrightarrow\quad D_\mu\phi\mapsto UD_\mu\phi
@@ -332,7 +332,7 @@ The commutator of covariant derivatives defines the curvature of the connection,
 - kind: consequence
 - rests on: eg.F, cf.lorentz, cf.order!
 
-For a compact group the invariant action of the connection is quadratic in the curvature, with one coupling for each factor of the group, up to a boundary term. For a non-Abelian group it makes the gauge field interact with itself.
+Locality, Lorentz and gauge invariance and the lowest order in derivatives leave the action of the connection, up to a divergence, one term for each factor of a compact group. It is quadratic in the curvature and has a coupling of its own. For a non-Abelian group it makes the gauge field interact with itself.
 
 ```math
 \mathcal L=-\tfrac14F^a_{\mu\nu}F^{a\,\mu\nu}+\mathcal L_{\rm matter}(\phi,D_\mu\phi)
@@ -368,7 +368,7 @@ D_\nu J^\nu=0
 Gauss’s law is the constraint that generates gauge transformations. Those that do not vanish at the boundary carry a charge, the flux of the field through it.
 
 ```math
-Q[\chi]=\frac1c\oint_{\partial\Sigma}\chi^aF^{a\,0i}\,dS_i
+\delta A_\mu=-D_\mu\chi,\qquad Q[\chi]=\frac1c\oint_{\partial\Sigma}\chi^aF^{a\,0i}\,dS_i
 ```
 
 ### Radiative degrees of freedom
@@ -379,20 +379,20 @@ Q[\chi]=\frac1c\oint_{\partial\Sigma}\chi^aF^{a\,0i}\,dS_i
 Gauss’s constraint and gauge freedom leave each free gauge field with two independent transverse polarizations, which propagate at the invariant speed in vacuum.
 
 ```math
-\mathbf k\cdot\mathbf E=0,\qquad \omega^2=c^2\mathbf k^2
+k_iF^{a\,0i}=0,\qquad \omega^2=c^2\mathbf k^2
 ```
 
 ## Electromagnetism
 
 ### Electromagnetic coupling
 - id: eg.A
-- kind: postulate
+- kind: definition
 - rests on: gt.local, sr.action
 
-Electromagnetism is the gauge field of a one-parameter phase symmetry. The electric four-current is the response of the matter action to the potential. A point charge couples through the integral along its worldline.
+The electromagnetic potential A_μ is the connection of a one-parameter phase symmetry. The electric four-current is the response of the matter action to it. A point charge q couples through the integral of the potential along its worldline.
 
 ```math
-\delta S_{\rm matter}=\int J^\mu\,\delta A_\mu\,d^3x\,dt,\qquad J^\mu=(c\rho,\mathbf j),\qquad S_{\rm point}=e\int A_\mu\,dx^\mu
+\delta S_{\rm matter}=\int J^\mu\,\delta A_\mu\,d^3x\,dt,\qquad J^\mu=(c\rho,\mathbf j),\qquad S_{\rm point}=q\int A_\mu\,dx^\mu
 ```
 
 ### Electromagnetic gauge freedom
@@ -403,7 +403,7 @@ Electromagnetism is the gauge field of a one-parameter phase symmetry. The elect
 A gradient shift of the potential changes the worldline action by an endpoint term and preserves the local equations of motion.
 
 ```math
-A_\mu\mapsto A_\mu+\partial_\mu\chi,\qquad \Delta S_{\rm point}=e(\chi_f-\chi_i)
+A_\mu\mapsto A_\mu+\partial_\mu\chi,\qquad \Delta S_{\rm point}=q(\chi_f-\chi_i)
 ```
 
 ### Maxwell equations
@@ -411,10 +411,10 @@ A_\mu\mapsto A_\mu+\partial_\mu\chi,\qquad \Delta S_{\rm point}=e(\chi_f-\chi_i)
 - kind: consequence
 - rests on: eg.A, gt.eq
 
-For an Abelian phase symmetry the field strength is itself gauge invariant. Its components are the electric and magnetic fields, and its field equations in SI units are Maxwell’s equations.
+For an Abelian phase symmetry the field strength is itself gauge invariant. Its components are the electric and magnetic fields. In SI units its field equations and the Bianchi identity are Maxwell’s equations.
 
 ```math
-\mathcal L=-\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}+\mathcal L_{\rm matter},\qquad E_i=cF_{i0},\qquad \partial_\mu F^{\nu\mu}=\mu_0 J^\nu,\qquad \nabla\cdot\mathbf E=\rho/\varepsilon_0,\qquad \varepsilon_0\mu_0=c^{-2}
+\mathcal L=-\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}+\mathcal L_{\rm matter},\qquad E_i=cF_{i0},\quad B_i=\tfrac12\varepsilon_{ijk}F_{jk},\qquad \partial_\mu F^{\nu\mu}=\mu_0 J^\nu,\qquad \nabla\cdot\mathbf E=\rho/\varepsilon_0,\qquad \varepsilon_0\mu_0=c^{-2}
 ```
 
 ### Coulomb interaction
@@ -425,5 +425,5 @@ For an Abelian phase symmetry the field strength is itself gauge invariant. Its 
 In three spatial dimensions the static electromagnetic interaction energy of two point charges falls inversely with their separation.
 
 ```math
-V(r)=\frac{e_1 e_2}{4\pi\varepsilon_0r}
+V(r)=\frac{q_1q_2}{4\pi\varepsilon_0r}
 ```

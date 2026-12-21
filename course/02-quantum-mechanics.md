@@ -7,7 +7,6 @@ A state assigns weights to the alternatives in a Hilbert space. Reversible evolu
 ### Quantum alternatives
 - id: qp.alt
 - kind: postulate
-- rests on: sl.state
 
 The alternatives open to a quantum system are the closed subspaces of a complex Hilbert space, each given by its projector. Mutually exclusive alternatives are orthogonal.
 
@@ -20,7 +19,11 @@ The alternatives open to a quantum system are the closed subspaces of a complex 
 - kind: definition
 - rests on: qp.alt, sl.obs
 
-An observable assigns real values to the members of a complete set of mutually exclusive alternatives.
+An observable gives, for every range R of real values, the alternative that its value lies in R. Disjoint ranges give mutually exclusive alternatives, which add up to that of their union. All values together give the whole space.
+
+```math
+P_A\Big(\bigcup_kR_k\Big)=\sum_kP_A(R_k)\quad(R_j\cap R_k=\varnothing),\qquad P_A(\mathbb R)=I
+```
 
 ### Spectral theorem
 - id: qm.spectral
@@ -36,12 +39,12 @@ A=\int_{\mathbb R}\lambda\,dP_A(\lambda),\qquad A_{\rm discrete}=\sum_\lambda\la
 ### Additive weights
 - id: qp.weight
 - kind: postulate
-- rests on: qp.alt
+- rests on: qp.alt, sl.state
 
 A state assigns to each alternative a weight, the probability of finding it. The weight depends on the projector alone, adds over mutually exclusive alternatives and is one for the whole space.
 
 ```math
-w\Big(\sum_k\Pi_k\Big)=\sum_k w(\Pi_k),\qquad w(I)=1
+w(\Pi)\ge0,\qquad w\Big(\sum_k\Pi_k\Big)=\sum_k w(\Pi_k),\qquad w(I)=1
 ```
 
 ### Density operators
@@ -50,7 +53,7 @@ w\Big(\sum_k\Pi_k\Big)=\sum_k w(\Pi_k),\qquad w(I)=1
 - kind: consequence
 - rests on: qp.weight
 
-By Gleason’s theorem, in three or more dimensions every such assignment of weights is given by a unique density operator, positive and of unit trace.
+By Gleason’s theorem, in three or more dimensions every such assignment of weights is given by a unique density operator, positive and of unit trace. A two-dimensional space inherits this rule as a subspace of a larger one.
 
 ```math
 w(\Pi)=\operatorname{Tr}(\rho\,\Pi),\qquad \rho\ge0,\qquad \operatorname{Tr}\rho=1
@@ -125,7 +128,7 @@ An observable’s expectation is its spectral average with the weights of the st
 - kind: consequence
 - rests on: qm.spectral
 
-Two sharp observables admit a joint spectral measure exactly when their spectral projectors commute.
+Two observables are compatible, that is, have a joint spectral measure, exactly when their spectral projectors commute.
 
 ### Robertson uncertainty relation
 - id: qm.uncert
@@ -145,7 +148,7 @@ On the common domain of AB and BA, the commutator bounds the product of standard
 - kind: consequence
 - rests on: qp.born
 
-A symmetry maps states one to one and mixtures to mixtures, and so preserves the Born weight of every pure state in every other. It is given by a unitary or an antiunitary operator, unique up to a phase. A symmetry connected to the identity is unitary.
+A symmetry is a bijection of the states that takes every mixture to the mixture of the images with the same probabilities, and so preserves the Born weight of every pure state in every other. By Wigner’s theorem it is given by a unitary or an antiunitary operator, unique up to a phase. A symmetry connected to the identity is unitary.
 
 ```math
 \rho'=U\rho\,U^\dagger,\qquad \vert\langle\varphi'\vert\psi'\rangle\vert=\vert\langle\varphi\vert\psi\rangle\vert
@@ -202,7 +205,7 @@ A classical constraint that generates gauge directions becomes an operator that 
 - kind: consequence
 - rests on: qd.wigner, sl.info!, gi.homog
 
-Reversible evolution of a closed system maps states one to one and mixtures to mixtures. Continuity in time makes it unitary, and homogeneity of time makes it a one-parameter group.
+Reversible evolution of a closed system is a bijection of the states. A state fixes all later weights, so a mixture evolves into the mixture of the evolved states with the same probabilities, and the evolution is a symmetry. Continuity in time makes it unitary, and homogeneity of time makes it a one-parameter group.
 
 ```math
 \rho(t)=U(t)\rho(0)U(t)^\dagger,\qquad U(t+s)=U(t)U(s),\qquad U(t)^\dagger=U(t)^{-1}=U(-t)
@@ -238,7 +241,7 @@ i\hbar\,\frac{d}{dt}\vert\psi(t)\rangle=H(t)\vert\psi(t)\rangle
 Unitary conjugation transfers evolution to observables while preserving all expectation values. An observable without explicit time dependence is conserved exactly when it commutes with the Hamiltonian, that is, when the group it generates preserves the Hamiltonian.
 
 ```math
-L_H(t)=U^\dagger L(t) U,\qquad \frac{dL_H}{dt}=\frac{i}{\hbar}[H,L_H]+U^\dagger\frac{\partial L}{\partial t}U
+L_H(t)=U^\dagger L(t)U,\qquad \frac{dL_H}{dt}=U^\dagger\left(\frac i\hbar[H,L]+\frac{\partial L}{\partial t}\right)U
 ```
 
 ### Stability
@@ -290,7 +293,7 @@ A pure state is entangled across a partition precisely when it cannot be written
 - id: qc.bell
 - sources: [Loophole-free test](https://arxiv.org/abs/1511.03189)
 - kind: experiment
-- rests on: qc.ent, qc.sub
+- rests on: qc.ent, qc.sub, qm.avg
 
 Correlations of entangled systems violate the bound obeyed by all outcomes ±1 that are fixed in advance and do not depend on distant settings.
 
@@ -385,10 +388,10 @@ I(A\mathbin{:}B)=S(\rho_{AB}\Vert\rho_A\otimes\rho_B)=S(A)+S(B)-S(AB)
 - kind: consequence
 - rests on: qc.relent
 
-To first order, a change of the state changes its entropy as much as the expectation value of its modular Hamiltonian K.
+When a state ρ changes to ρ′, the expectation value of its modular Hamiltonian K grows by the change of the entropy plus the relative entropy of ρ′ to ρ. To first order the relative entropy vanishes, so the two changes are equal.
 
 ```math
-K=-\ln\rho,\qquad \delta S=\delta\langle K\rangle
+K=-\ln\rho,\qquad \Delta\langle K\rangle=\Delta S+S(\rho'\Vert\rho),\qquad \delta\langle K\rangle=\delta S
 ```
 
 ## Records and decoherence
@@ -398,7 +401,7 @@ K=-\ln\rho,\qquad \delta S=\delta\langle K\rangle
 - kind: consequence
 - rests on: qd.unitary, qp.comp, qm.spectral, qm.orth, qp.basis
 
-An interaction records an observable when it leaves the eigenstates unchanged and takes a second system to a perfectly distinguishable state, the record, for each eigenvalue. By linearity a superposition becomes a state that correlates eigenvalues with orthogonal records.
+An interaction records an observable when it leaves the eigenstates unchanged and gives a second system a state for each eigenvalue, the record, perfectly distinguishable from the other records. By linearity a superposition becomes a state that correlates eigenvalues with orthogonal records.
 
 ```math
 |\psi\rangle|r_0\rangle\longmapsto|\Psi\rangle=\sum_k(\Pi_k|\psi\rangle)|r_k\rangle,\qquad \langle r_j|r_k\rangle=\delta_{jk}
@@ -409,7 +412,7 @@ An interaction records an observable when it leaves the eigenstates unchanged an
 - kind: definition
 - rests on: qp.comp, qp.born
 
-For a record of nonzero Born weight, the normalized partial inner product with its record vector defines the relative state.
+The partial inner product of a joint state with a state vector |r_k⟩ of one subsystem gives, once normalized, the relative state of the other subsystem S. Its squared norm before normalization is the Born weight of |r_k⟩.
 
 ```math
 |\widetilde\psi_k\rangle=(I_S\otimes\langle r_k|)|\Psi\rangle,\qquad w_k=\|\widetilde\psi_k\|^2,\qquad |\psi_k\rangle=\frac{|\widetilde\psi_k\rangle}{\sqrt{w_k}}
@@ -429,7 +432,7 @@ The state conditioned on an ideal measurement record of nonzero weight obeys the
 ### Decoherence
 - id: qc.decoh
 - kind: consequence
-- rests on: qc.meas, qc.rho
+- rests on: qc.meas, qc.rho, qm.phase
 
 Environmental records suppress local interference in the basis selected by the interaction. Global coherence persists.
 
@@ -440,9 +443,9 @@ Environmental records suppress local interference in the basis selected by the i
 ### No signalling
 - id: qc.nosig
 - kind: consequence
-- rests on: qp.meas, qc.sub
+- rests on: qp.meas, qc.sub, qm.avg
 
-Recording an observable and ignoring the record leaves the expectation of another observable B unchanged in every state exactly when the two commute. Independent subsystems therefore cannot signal through their correlations.
+Recording an observable and ignoring the record leaves the expectation of another observable B unchanged in every state exactly when the two commute. Every operation on one of two independent subsystems acts through operators that commute with the observables of the other, so their correlations carry no signal.
 
 ```math
 \sum_k\Pi_kB\,\Pi_k=B\quad\Longleftrightarrow\quad[\Pi_k,B]=0\ \text{ for all }k
@@ -466,7 +469,7 @@ Angular momentum generates rotations. Its components realize the rotation algebr
 - kind: consequence
 - rests on: sp.rot, qd.sym
 
-Up to phases, the rotation group is represented by its double cover SU(2). The irreducible representations have integer or half-integer angular momentum.
+Representations of the rotation group up to phases are representations of its double cover SU(2). The irreducible ones have integer or half-integer angular momentum.
 
 ```math
 \mathbf J^2=\hbar^2 j(j+1)I,\qquad J_z\vert j,m\rangle=\hbar m\vert j,m\rangle,\quad m=-j,\ldots,j
@@ -513,7 +516,7 @@ W(u)=\exp\Big[\frac i\hbar\sum_i\big(u_{p_i}X_i-u_{q_i}P_i\big)\Big],\qquad W(u)
 - kind: consequence
 - rests on: pl.loop, qp.born
 
-For finitely many canonical pairs, the Weyl relations have a single irreducible representation up to unitary equivalence: the square-integrable functions on configuration space. The squared modulus of a state vector is the probability density of the coordinates.
+For finitely many canonical pairs, the Weyl relations have a single irreducible representation up to unitary equivalence: the square-integrable functions on configuration space. The squared modulus of the amplitude ψ, the function that represents a state, is the probability density of the coordinates.
 
 ```math
 \psi(x)=\langle x\vert\psi\rangle,\qquad (X_i\psi)(x)=x_i\psi(x),\qquad \int\vert\psi(x)\vert^2 dx=1
@@ -546,10 +549,10 @@ Momentum eigenfunctions are plane waves. The Fourier transform relates position 
 - kind: consequence
 - rests on: pl.pstates, hc.liouville
 
-For f canonical pairs, the leading semiclassical state count is phase volume divided by the quantum cell volume, before internal degeneracies.
+For n canonical pairs, the leading semiclassical state count is phase volume divided by the quantum cell volume, before internal degeneracies.
 
 ```math
-N(R)\simeq\frac{1}{(2\pi\hbar)^f}\int_R d\Gamma
+N(R)\simeq\frac{1}{(2\pi\hbar)^n}\int_R d\Gamma
 ```
 
 ### Heisenberg uncertainty
@@ -568,7 +571,7 @@ Each canonical pair has a state-independent lower bound on its uncertainty produ
 - kind: consequence
 - rests on: qd.stable, pl.loop
 
-A Hamiltonian bounded below admits no self-adjoint conjugate time operator generating arbitrary unitary translations of its energy spectrum.
+If the energy is bounded below, no self-adjoint time operator is conjugate to it, because such an operator would generate arbitrary shifts of the energy spectrum.
 
 ## Histories and the classical limit
 
@@ -577,7 +580,7 @@ A Hamiltonian bounded below admits no self-adjoint conjugate time operator gener
 - kind: consequence
 - rests on: qd.H, pl.pstates, hp.action, lg.action
 
-The time-sliced propagator sums amplitudes over histories in phase space. Each history contributes a phase equal to its action in units of ħ. For a Hamiltonian quadratic in the momenta, their integral leaves the action on configuration space.
+Dividing the evolution into short steps turns the transition amplitude into a sum over histories in phase space. Each history contributes a phase equal to its action in units of ħ. For a Hamiltonian quadratic in the momenta, the integral over the momenta leaves the action on configuration space.
 
 ```math
 \langle x_b\vert U(t_b-t_a)\vert x_a\rangle=\int\mathcal D x\,\mathcal D p\,e^{\frac i\hbar\int(p\,dx-H\,dt)}=\int_{x_a}^{x_b}\mathcal D x\,e^{iS[x]/\hbar}
@@ -588,7 +591,7 @@ The time-sliced propagator sums amplitudes over histories in phase space. Each h
 - kind: consequence
 - rests on: pl.paths, hj.eq
 
-Where the action is large in units of ħ, the histories of stationary action dominate the path integral and can interfere. The phase of each branch is its classical action, which obeys the Hamilton–Jacobi equation.
+Where the action differs between the histories by many units of ħ, those of stationary action dominate the path integral and can interfere. The phase of each branch is its classical action in units of ħ, and this action obeys the Hamilton–Jacobi equation.
 
 ```math
 \psi\simeq\sum_jR_j\,e^{iS_j/\hbar},\qquad \partial_tS_j+H(x,\nabla S_j)=0
@@ -599,7 +602,7 @@ Where the action is large in units of ħ, the histories of stationary action dom
 - kind: consequence
 - rests on: pl.xp, qd.heis, hc.eqs!
 
-Mean values of the canonical variables obey Hamilton’s equations when the derivatives of the Hamiltonian vary negligibly across the wave packet.
+Expectation values of the canonical variables obey Hamilton’s equations when the derivatives of the Hamiltonian vary negligibly over the spread of the state.
 
 ```math
 \frac{d\langle X_i\rangle}{dt}=\left\langle\frac{\partial H}{\partial P_i}\right\rangle\simeq\frac{\partial H}{\partial p_i}\bigg\vert_{\langle X\rangle,\langle P\rangle},\qquad \frac{d\langle P_i\rangle}{dt}=-\left\langle\frac{\partial H}{\partial X_i}\right\rangle\simeq-\frac{\partial H}{\partial q_i}\bigg\vert_{\langle X\rangle,\langle P\rangle}
@@ -610,7 +613,7 @@ Mean values of the canonical variables obey Hamilton’s equations when the deri
 ### Raising and lowering operators
 - id: ho.ladder
 - kind: consequence
-- rests on: tv.osc, pl.xp
+- rests on: tv.osc, pl.xp, qd.H
 
 The canonical commutator fixes the algebra of the operators that raise and lower the energy of a mode by one quantum.
 
@@ -623,7 +626,7 @@ a=\sqrt{\frac{\omega}{2\hbar}}\left(Q+\frac{iP}{\omega}\right),\qquad [a,a^\dagg
 - kind: consequence
 - rests on: ho.ladder, tv.osc!, pl.count!
 
-Positivity of the number operator terminates the descending ladder. Adjacent levels differ by one quantum of energy and one phase-space cell.
+Positivity of a†a ends the descending ladder at a state of lowest energy, the ground state. Adjacent levels differ by one quantum of energy and one phase-space cell.
 
 ```math
 E_n=\hbar\omega\left(n+\tfrac12\right),\qquad n=0,1,\ldots,\qquad \Delta\mathcal A=\frac{2\pi}{\omega}\Delta E=2\pi\hbar

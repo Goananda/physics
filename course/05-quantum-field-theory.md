@@ -1,24 +1,24 @@
 # Part V. Quantum field theory
 
-Relativity, stability and causality turn quantum mechanics into a theory of local fields. Units are ħ = c = 1 unless displayed.
+Relativity, stability and causality turn quantum mechanics into a theory of local fields, whose couplings change with the scale. Massless vector quanta require gauge symmetry. With chiral fermions and a Higgs field it gives the Standard Model. Units are ħ = c = 1 unless displayed.
 
 ## Relativistic quantum principles
 
 ### Poincaré symmetry of states
 - id: qd.broglie
 - kind: consequence
-- rests on: qd.sym, qd.corr, qd.sol, sr.poincare
+- rests on: qd.sym, qd.corr, qd.sol, sr.p4, pl.Lq
 
-Unitary operators represent the Poincaré group on the Hilbert space, up to a sign. Four-momentum generates the translations, so a state of definite four-momentum changes under them only by a phase.
+On the Hilbert space, unitary operators represent the Poincaré transformations connected to the identity, up to a sign. Four-momentum generates the translations, so a state of definite four-momentum changes under them only by a phase. Displacing a state forward in time undoes its evolution over that time.
 
 ```math
-U(a)\vert p\rangle=e^{-ip_\mu a^\mu/\hbar}\vert p\rangle,\qquad U(\Lambda)^{-1}P^\mu U(\Lambda)=\Lambda^\mu{}_\nu P^\nu
+U(a)\vert p\rangle=e^{-ip_\mu a^\mu/\hbar}\vert p\rangle,\qquad U(a)\big\vert_{a=(ct,\mathbf 0)}=e^{itH/\hbar},\qquad U(\Lambda)^{-1}P^\mu U(\Lambda)=\Lambda^\mu{}_\nu P^\nu
 ```
 
 ### Positive energy
 - id: qf.spectrum
 - kind: consequence
-- rests on: qd.broglie, qd.stable
+- rests on: qd.broglie, qd.stable, sr.causal
 
 Stability in every inertial frame confines the spectrum of the four-momentum to the closed future light cone.
 
@@ -31,7 +31,7 @@ P^0\ge\vert\mathbf P\vert
 - kind: postulate
 - rests on: qf.spectrum
 
-A unique state, the vacuum, is invariant under all Poincaré transformations. It has the lowest energy.
+A unique state, the vacuum, is invariant under all Poincaré transformations. It therefore has the lowest energy.
 
 ```math
 U(\Lambda,a)\vert0\rangle=\vert0\rangle
@@ -40,9 +40,9 @@ U(\Lambda,a)\vert0\rangle=\vert0\rangle
 ### One-particle representations
 - id: qf.kinds
 - kind: consequence
-- rests on: qf.spectrum, pl.Lq
+- rests on: qf.spectrum, pl.Lq!
 
-The states of an elementary particle form an irreducible representation of the Poincaré group with positive energy. Mass and spin classify the massive particles, helicity the massless particles of finite helicity.
+The states of an elementary particle form an irreducible representation of the Poincaré group with positive energy. Mass and spin classify the massive particles. Helicity classifies the massless particles that have finitely many polarizations.
 
 ```math
 P_\mu P^\mu=-m^2,\qquad \mathbf J^2\big\vert_{\mathbf P=0}=s(s+1),\qquad h=\frac{\mathbf J\cdot\mathbf P}{\vert\mathbf P\vert}\quad(m=0)
@@ -53,7 +53,7 @@ P_\mu P^\mu=-m^2,\qquad \mathbf J^2\big\vert_{\mathbf P=0}=s(s+1),\qquad h=\frac
 - kind: consequence
 - rests on: sr.p4, pl.heis
 
-Confining a particle within its reduced Compton wavelength takes an energy at which further particles can be created. A relativistic quantum theory therefore has no fixed number of particles.
+Confining a particle within its reduced Compton wavelength takes an energy at which interactions can create further particles. An interacting relativistic quantum theory therefore has no fixed number of particles.
 
 ```math
 \bar\lambda_C=\frac{\hbar}{mc}
@@ -75,7 +75,7 @@ No operation in one region changes the statistics of observations at spacelike s
 - kind: postulate
 - rests on: cf.field, qd.broglie, qf.causal, qf.why
 
-Operator-valued distributions on spacetime, the quantum fields, generate all local observables. Each transforms under a finite-dimensional representation S of the Lorentz group.
+Operator-valued distributions on spacetime, the quantum fields, generate all local observables. Each transforms under a finite-dimensional representation S of the Lorentz group, up to a sign.
 
 ```math
 U(\Lambda,a)\,\phi(x)\,U(\Lambda,a)^{-1}=S(\Lambda)^{-1}\phi(\Lambda x+a)
@@ -88,7 +88,7 @@ U(\Lambda,a)\,\phi(x)\,U(\Lambda,a)^{-1}=S(\Lambda)^{-1}\phi(\Lambda x+a)
 - kind: consequence
 - rests on: qf.local, cf.symp, pl.xp!
 
-A field has a canonical pair at every point of space, quantized like any other. The symplectic form fixes the equal-time commutators.
+A scalar field has a canonical pair at every point of space, quantized like any other. The symplectic form fixes the equal-time commutators.
 
 ```math
 [\phi(\mathbf x),\pi(\mathbf y)]=i\delta^3(\mathbf x-\mathbf y)I,\qquad [\phi(\mathbf x),\phi(\mathbf y)]=[\pi(\mathbf x),\pi(\mathbf y)]=0
@@ -152,7 +152,7 @@ W(x,y)=\langle 0\vert\phi(x)\phi(y)\vert0\rangle=\int\frac{d^3k}{(2\pi)^32\omega
 The vacuum entangles the field inside a region with the field outside. Correlations across the boundary down to the shortest distance ε dominate the entropy of the region, which grows with the area of the boundary.
 
 ```math
-S(A)\simeq c\,\frac{\mathrm{Area}(\partial A)}{\varepsilon^2}
+S(A)\propto\frac{\mathrm{Area}(\partial A)}{\varepsilon^2}
 ```
 
 ### Causal response
@@ -160,7 +160,7 @@ S(A)\simeq c\,\frac{\mathrm{Area}(\partial A)}{\varepsilon^2}
 - kind: consequence
 - rests on: qf.two, cf.cauchy
 
-The commutator of the free field is a number, the antisymmetric part of its two-point function. Lorentz invariance makes it vanish at spacelike separation.
+The commutator of the free field is a number, the two-point function minus its value with the events exchanged. Divided by i, it is the response of the classical field at x to a change of its data at y, so it vanishes at spacelike separation.
 
 ```math
 [\phi(x),\phi(y)]=\big(W(x,y)-W(y,x)\big)I=0\quad\text{for }(x-y)^2>0
@@ -169,7 +169,7 @@ The commutator of the free field is a number, the antisymmetric part of its two-
 ### Antiparticles
 - id: qf.anti
 - kind: consequence
-- rests on: qf.check, qf.causal!, cf.charge
+- rests on: qf.check, qf.causal!, qf.particles, cf.charge
 
 Microcausality requires both frequency parts of a free charged scalar field, with equal masses. The field annihilates particles and creates antiparticles of opposite charge.
 
@@ -184,7 +184,7 @@ Microcausality requires both frequency parts of a free charged scalar field, wit
 - kind: consequence
 - rests on: qf.local, sr.poincare, sp.algebra
 
-The Lorentz algebra splits into two commuting spin algebras. A left-handed spinor carries spin ½ of one, a right-handed spinor spin ½ of the other. Proper orthochronous Lorentz transformations never mix them.
+With complex coefficients the Lorentz algebra splits into two commuting spin algebras. A left-handed spinor carries spin ½ of one, a right-handed spinor spin ½ of the other. Lorentz transformations connected to the identity never mix them.
 
 ```math
 \mathbf J_\pm=\tfrac12(\mathbf J\pm i\mathbf K),\qquad [J_+^i,J_-^j]=0
@@ -195,21 +195,21 @@ The Lorentz algebra splits into two commuting spin algebras. A left-handed spino
 - kind: consequence
 - rests on: qf.chiral, qf.kinds, qf.anti, cf.scalar
 
-A mass couples a left-handed spinor to a right-handed one. Together they form the Dirac field of spin-½ particles and antiparticles, whose equation factors the wave operator through the Clifford algebra.
+A mass couples a left-handed spinor to a right-handed one. Together they form the Dirac field of spin-½ particles and antiparticles, whose equation factors the field equation of a free scalar through the Clifford algebra.
 
 ```math
-(i\gamma^\mu\partial_\mu-m)\psi=0,\qquad \{\gamma^\mu,\gamma^\nu\}=-2\eta^{\mu\nu}I,\qquad \bar\psi\psi=\bar\psi_L\psi_R+\bar\psi_R\psi_L
+(i\gamma^\mu\partial_\mu-m)\psi=0,\qquad \{\gamma^\mu,\gamma^\nu\}=-2\eta^{\mu\nu}I,\qquad \bar\psi=\psi^\dagger\gamma^0,\qquad \bar\psi\psi=\bar\psi_L\psi_R+\bar\psi_R\psi_L
 ```
 
 ### Spin–statistics theorem
 - id: qf.stat
 - kind: consequence
-- rests on: qf.causal!, qf.dirac, qf.particles
+- rests on: qf.causal!, qf.spectrum!, qf.dirac, qf.particles
 
 Microcausality and positive energy require fields of integer spin to commute and fields of half-integer spin to anticommute at spacelike separation. Their quanta are bosons and fermions, respectively.
 
 ```math
-[\phi(x),\phi(y)]=0,\qquad \{\psi(x),\psi(y)\}=0\quad\text{for }(x-y)^2>0
+[\phi(x),\phi(y)]=0,\qquad \{\psi(x),\bar\psi(y)\}=0\quad\text{for }(x-y)^2>0
 ```
 
 ### Pauli exclusion
@@ -228,7 +228,7 @@ Anticommuting creation operators restrict the occupation of each fermionic mode 
 - kind: consequence
 - rests on: qf.stat, qf.anti, qd.wigner
 
-The antiunitary product of charge conjugation C, parity P and time reversal T is a symmetry of every local relativistic quantum field theory. Particles and antiparticles have equal masses and total decay widths.
+Charge conjugation C exchanges particles and antiparticles, and parity P inverts space. The antiunitary product of C, P and time reversal T is a symmetry of every local relativistic quantum field theory, so particles and antiparticles have equal masses.
 
 ## Interactions and scattering
 
@@ -237,7 +237,7 @@ The antiunitary product of charge conjugation C, parity P and time reversal T is
 - kind: consequence
 - rests on: qf.causal, qf.free, cf.local, cf.charge
 
-Fields interact at a common event. The interaction density is a product of fields that is invariant under Lorentz and internal symmetries, and microcausality makes its time ordering the same in every frame.
+Fields interact at a common event. The interaction density is a sum of products of fields and their derivatives, invariant under Lorentz and internal symmetries. Microcausality makes its time ordering the same in every frame.
 
 ```math
 \mathcal L=\mathcal L_{\rm free}+\mathcal L_{\rm int},\qquad [\mathcal L_{\rm int}(x),\mathcal L_{\rm int}(y)]=0\quad\text{for }(x-y)^2>0
@@ -246,7 +246,7 @@ Fields interact at a common event. The interaction density is a product of field
 ### Field path integral
 - id: in.paths
 - kind: consequence
-- rests on: pl.paths, qf.field, qf.stat, pl.why
+- rests on: pl.paths, qf.field, qf.stat, pl.why, cf.bound
 
 The field path integral weights histories by the phase of the action, with anticommuting variables for fermions and with gauge-equivalent histories counted once. Its stationary configurations satisfy the classical field equations.
 
@@ -270,7 +270,7 @@ t=-i\tau,\qquad -dt^2+d\mathbf x^2=d\tau^2+d\mathbf x^2,\qquad e^{iS}=e^{-S_E}
 - kind: consequence
 - rests on: qf.particles, qf.causal, qd.unitary
 
-If the mass shell of each particle is isolated, the states long before and long after a collision are those of free particles. The S matrix connects the two descriptions. It commutes with the Poincaré group and is unitary when both are complete.
+If particles move freely when they are far apart, the states long before and long after a collision are those of free particles. The S matrix connects the two descriptions. It commutes with the Poincaré group and is unitary when each description covers all states.
 
 ```math
 S_{fi}=\delta_{fi}+i(2\pi)^4\delta^4(p_f-p_i)\mathcal M_{fi},\qquad S^\dagger S=I
@@ -281,7 +281,7 @@ S_{fi}=\delta_{fi}+i(2\pi)^4\delta^4(p_f-p_i)\mathcal M_{fi},\qquad S^\dagger S=
 - kind: consequence
 - rests on: in.paths, in.terms, in.smatrix, qf.two
 
-Perturbation theory combines interaction vertices with time-ordered propagators. Translation invariance conserves four-momentum at each vertex while internal momenta may lie off shell.
+Perturbation theory combines interaction vertices with time-ordered propagators. Translation invariance conserves four-momentum at each vertex, while internal momenta may lie off shell. A momentum that circulates in a closed loop is integrated over all values.
 
 ```math
 \langle0\vert T\phi(x)\phi(y)\vert0\rangle=\int\frac{d^4k}{(2\pi)^4}\,\frac{-i\,e^{ik_\mu(x-y)^\mu}}{k_\mu k^\mu+m^2-i\epsilon}
@@ -290,9 +290,9 @@ Perturbation theory combines interaction vertices with time-ordered propagators.
 ### Cross sections and decay rates
 - id: in.measured
 - kind: consequence
-- rests on: in.feynman, qp.born
+- rests on: in.smatrix, qp.born
 
-Squared transition amplitudes, integrated over final-state phase space with the initial flux or state normalization, determine cross sections and decay rates.
+Squared transition amplitudes, summed over the final states and divided by the incident flux or by the squared norm of the initial state, determine cross sections and decay rates.
 
 ## Scale dependence and renormalization
 
@@ -301,10 +301,10 @@ Squared transition amplitudes, integrated over final-state phase space with the 
 - kind: consequence
 - rests on: in.euclid, in.terms, qf.why
 
-Modes above a scale Λ propagate only over distances of order 1/Λ. Integrating them out leaves a local action for the remaining modes, with every operator that the symmetries allow. An operator of mass dimension d enters with the power 4 − d of Λ, so at low energy the terms of lowest order in derivatives dominate.
+Modes above a scale M propagate only over distances of order 1/M. Integrating them out leaves a local action for the remaining modes, with every operator that the symmetries allow. An operator of mass dimension d enters with the power 4 − d of M, so at low energy the operators of lowest dimension dominate, those with the fewest fields and derivatives.
 
 ```math
-e^{-S_\Lambda[\phi]}=\int\mathcal D\chi\,e^{-S_E[\phi,\chi]},\qquad \mathcal L_\Lambda=\sum_{d,i}c_{di}\,\Lambda^{4-d}\,\mathcal O_{di}
+e^{-S_M[\phi]}=\int\mathcal D\chi\,e^{-S_E[\phi,\chi]},\qquad \mathcal L_M=\sum_{d,i}c_{di}\,M^{4-d}\,\mathcal O_{di}
 ```
 
 ### Renormalization group
@@ -312,7 +312,7 @@ e^{-S_\Lambda[\phi]}=\int\mathcal D\chi\,e^{-S_E[\phi,\chi]},\qquad \mathcal L_\
 - kind: consequence
 - rests on: in.eft
 
-Lowering the scale integrates out further modes. Physical predictions stay the same because the couplings change with the scale.
+Lowering the scale from M to μ integrates out further modes. Physical predictions stay the same because the couplings change with the scale.
 
 ```math
 \mu\frac{dg_i}{d\mu}=\beta_i(\{g_j\})
@@ -335,7 +335,7 @@ Where every β function vanishes the theory is scale invariant and, under broad 
 - kind: consequence
 - rests on: in.fixed, in.feynman
 
-Toward low energies irrelevant couplings die out as powers of E/Λ. Loop integrals over arbitrarily short distances then affect predictions only through the finitely many relevant and marginal couplings, which measurement fixes.
+Toward low energies irrelevant couplings die out as powers of E/M. The contribution of arbitrarily short distances to loop integrals, even where it diverges, then affects predictions only through the finitely many relevant and marginal couplings, which measurement fixes.
 
 ### Sensitivity to heavy scales
 - id: in.tune
@@ -345,7 +345,7 @@ Toward low energies irrelevant couplings die out as powers of E/Λ. Loop integra
 Every heavier scale shifts the relevant couplings by its own size unless a symmetry forbids it. Scalar masses and the vacuum energy are of this kind.
 
 ```math
-\delta m^2\sim\frac{g^2}{16\pi^2}\Lambda^2,\qquad \delta\rho_{\rm vac}\sim\frac{\Lambda^4}{16\pi^2}
+\delta m^2\sim\frac{g^2}{16\pi^2}M^2,\qquad \delta\rho_{\rm vac}\sim\frac{M^4}{16\pi^2}
 ```
 
 ### Unitarity bound
@@ -353,32 +353,13 @@ Every heavier scale shifts the relevant couplings by its own size unless a symme
 - kind: consequence
 - rests on: in.eft, in.smatrix
 
-Unitarity bounds the amplitude of every partial wave. An operator of dimension d above four gives amplitudes that grow with energy, so its effective theory must be completed before they reach the bound.
+Unitarity bounds the scattering amplitude a_{ℓ} at every angular momentum ℓ. An operator of dimension d above four gives amplitudes that grow with energy, so its effective theory must be completed before they reach the bound.
 
 ```math
-a_\ell\sim\left(\frac E\Lambda\right)^{d-4},\qquad \vert a_\ell\vert\le1
+a_\ell\sim\left(\frac EM\right)^{d-4},\qquad \vert a_\ell\vert\le1
 ```
 
-## Gauge fields
-
-### Quanta of gauge fields
-- id: gt.quanta
-- kind: consequence
-- rests on: ec.dof, qf.particles
-
-Each free gauge field is quantized as the oscillators of its two transverse polarizations. Its quanta are massless and have helicity ±1.
-
-### Gauge symmetry from massless vectors
-- id: gt.vector
-- sources: [Photons and gravitons](https://doi.org/10.1103/PhysRev.135.B1049) · [Interacting massless particles](https://arxiv.org/abs/0705.4305)
-- kind: consequence
-- rests on: gt.quanta, qf.kinds, qf.local, in.smatrix, gt.ym
-
-Conversely, massless quanta of helicity ±1 admit no covariant vector field: a Lorentz transformation also shifts their potential by a gradient. Their interactions are Lorentz invariant only if they are gauge invariant, and several that interact with one another form the connection of a compact Lie group.
-
-```math
-U(\Lambda)A_\mu(x)U(\Lambda)^{-1}=\Lambda^\nu{}_\mu A_\nu(\Lambda x)+\partial_\mu\chi_\Lambda(x)
-```
+## Quantized gauge fields
 
 ### Local phase freedom
 - id: ch.phase
@@ -405,7 +386,7 @@ W(C)=\operatorname{Tr}\,\mathcal P\exp\!\left(ig\oint_C A_\mu\,dx^\mu\right)
 ### Gauss’s law and subsystems
 - id: gt.flux
 - kind: consequence
-- rests on: gt.gauss, qd.phys, qf.field, qp.comp
+- rests on: gt.gauss, qd.phys, qf.local, qp.comp
 
 Physical states obey Gauss’s law, which ties the charge of a region to the flux through its boundary. Flux matching across a shared boundary obstructs spatial tensor factorization of the physical Hilbert space.
 
@@ -413,24 +394,43 @@ Physical states obey Gauss’s law, which ties the charge of a region to the flu
 \left(D_iF^{a\,0i}-J^{a\,0}\right)\vert{\rm phys}\rangle=0
 ```
 
+### Quanta of gauge fields
+- id: gt.quanta
+- kind: consequence
+- rests on: ec.dof, qf.particles
+
+Each free gauge field is quantized as the oscillators of its two transverse polarizations. Its quanta are massless and have helicity ±1.
+
+### Gauge symmetry from massless vectors
+- id: gt.vector
+- sources: [Photons and gravitons](https://doi.org/10.1103/PhysRev.135.B1049) · [Interacting massless particles](https://arxiv.org/abs/0705.4305)
+- kind: consequence
+- rests on: gt.quanta, qf.kinds, qf.local, in.smatrix, gt.ym
+
+Conversely, massless quanta of helicity ±1 admit no covariant vector field: a Lorentz transformation also shifts their potential by a gradient. Their interactions are Lorentz invariant only if they are gauge invariant, and several that interact with one another form the connection of a compact Lie group.
+
+```math
+U(\Lambda)A_\mu(x)U(\Lambda)^{-1}=\Lambda^\nu{}_\mu A_\nu(\Lambda x)+\partial_\mu\chi_\Lambda(x)
+```
+
 ### Higgs mechanism
 - id: gt.higgs
 - kind: consequence
-- rests on: gt.ym, cf.ssb, ec.dof
+- rests on: gt.ym, cf.ssb, gt.quanta
 
-A scalar condensate gives masses to gauge bosons along broken directions. Scalar degrees of freedom supply the longitudinal polarizations while gauge redundancy persists.
+A scalar vacuum that is not invariant under the gauge group gives masses to the quanta of the gauge fields along the broken directions. The scalar modes tangent to the orbit of vacua supply their longitudinal polarizations, while the gauge freedom persists. Each generator T_a enters with the coupling g_a of its factor of the group.
 
 ```math
-(m^2)_{ab}=g^2\langle\phi\rangle^\dagger\{T_a,T_b\}\langle\phi\rangle
+(m^2)_{ab}=g_ag_b\,\langle\phi\rangle^\dagger\{T_a,T_b\}\langle\phi\rangle
 ```
 
 ### Chiral anomaly
 - id: gt.anomaly
 - sources: [Derivation](https://arxiv.org/abs/0802.0634)
 - kind: consequence
-- rests on: qf.chiral!, in.paths, gt.local
+- rests on: qf.chiral!, in.paths, eg.src
 
-The path-integral measure of massless fermions cannot be invariant under independent phase rotations of both chiralities. A current that the classical action conserves then acquires a divergence in a gauge field.
+The path-integral measure of massless fermions cannot be invariant under independent phase rotations of both chiralities. A current that the classical field equations conserve then acquires a divergence in a gauge field.
 
 ```math
 \partial_\mu(\bar\psi_R\gamma^\mu\psi_R-\bar\psi_L\gamma^\mu\psi_L)=\frac{q^2}{2\pi^2}\,\mathbf E\cdot\mathbf B
@@ -452,9 +452,9 @@ G_{\rm local}\simeq SU(3)_c\times SU(2)_L\times U(1)_Y
 ### Fermion representations
 - id: sm.matter
 - kind: postulate
-- rests on: sm.group, qf.chiral
+- rests on: sm.group, qf.chiral!, qf.stat
 
-Three generations share the same chiral representations, specified by colour, weak isospin and hypercharge.
+Three generations share the same chiral representations, specified by colour, weak isospin and hypercharge. The quarks Q, u and d carry colour, the leptons L and e do not.
 
 ```math
 Q_L:(3,2)_{1/6},\quad u_R:(3,1)_{2/3},\quad d_R:(3,1)_{-1/3},\quad L_L:(1,2)_{-1/2},\quad e_R:(1,1)_{-1}
@@ -463,9 +463,9 @@ Q_L:(3,2)_{1/6},\quad u_R:(3,1)_{2/3},\quad d_R:(3,1)_{-1/3},\quad L_L:(1,2)_{-1
 ### Chiral weak interactions
 - id: sm.chiral
 - kind: consequence
-- rests on: sm.matter
+- rests on: sm.matter, qf.dirac!
 
-Left- and right-handed fermions belong to different representations. Gauge invariance therefore forbids every fermion mass term.
+Weak isospin couples only to left-handed fermions. Left- and right-handed fermions, conjugate fields included, belong to different representations, so gauge invariance forbids every fermion mass term.
 
 ### Higgs field
 - id: sm.higgs
@@ -483,10 +483,10 @@ V(H)=\lambda(H^\dagger H-v^2/2)^2,\qquad \lambda>0
 - kind: consequence
 - rests on: sm.chiral, sm.higgs, in.renorm
 
-Far below any heavier scale only gauge-invariant operators of dimension four or less remain. For these fields they are the kinetic terms, the Higgs potential, the Yukawa couplings and the angle θ of the strong interaction.
+Far below any heavier scale only gauge-invariant operators of dimension four or less remain. For these fields they are the kinetic terms, the Higgs potential, the Yukawa couplings and a divergence quadratic in the colour field strength, whose coefficient contains an angle θ.
 
 ```math
-\mathcal L_{\rm Yukawa}=-\bar Q_LY_d\,d_RH-\bar Q_LY_u\,u_R\widetilde H-\bar L_LY_e\,e_RH+\text{h.c.},\qquad \widetilde H=i\sigma_2H^*
+\mathcal L_{\rm Yukawa}=-\bar Q_Ly_d\,d_RH-\bar Q_Ly_u\,u_R\widetilde H-\bar L_Ly_e\,e_RH+\text{h.c.},\qquad \widetilde H=i\sigma_2H^*
 ```
 
 ### Gauge anomaly cancellation
@@ -495,7 +495,7 @@ Far below any heavier scale only gauge-invariant operators of dimension four or 
 - kind: consequence
 - rests on: gt.anomaly, gt.vector, sm.lagrangian
 
-An anomaly of a gauge current would destroy the gauge invariance that massless vectors require. Its absence, together with the Yukawa couplings, fixes all hypercharges of a generation up to a common factor.
+Gauge invariance, which massless vectors require, survives only if the anomalies of the gauge currents cancel. They do so within each generation. This cancellation and the Yukawa couplings fix all hypercharges of a generation up to a common factor.
 
 ```math
 3Y_Q+Y_L=0,\qquad Y_H=3Y_Q,\qquad (Y_u,Y_d,Y_e)=(4,-2,-6)\,Y_Q
@@ -506,9 +506,9 @@ An anomaly of a gauge current would destroy the gauge invariance that massless v
 ### Electroweak symmetry breaking
 - id: sm.ewsb
 - kind: consequence
-- rests on: sm.higgs
+- rests on: sm.higgs, eg.A
 
-The Higgs vacuum preserves the electromagnetic generator Q and a massless photon. The weak vector bosons acquire tree-level masses.
+The Higgs vacuum preserves the electromagnetic generator Q, so the quantum of its gauge field, the photon, stays massless. The other quanta of the electroweak fields, the charged W and the neutral Z, acquire masses, which are m_W and m_Z to lowest order in the couplings.
 
 ```math
 Q=T_3+Y,\qquad e=\frac{gg'}{\sqrt{g^2+g'^2}},\qquad m_W=\tfrac12gv,\qquad m_Z=\tfrac12v\sqrt{g^2+g'^2}
@@ -519,7 +519,7 @@ Q=T_3+Y,\qquad e=\frac{gg'}{\sqrt{g^2+g'^2}},\qquad m_W=\tfrac12gv,\qquad m_Z=\t
 - kind: consequence
 - rests on: sm.lagrangian, sm.ewsb
 
-The Yukawa couplings to the Higgs vacuum give masses to quarks and charged leptons. Each mass is proportional to a singular value of the corresponding Yukawa matrix.
+The Yukawa couplings to the Higgs vacuum give masses to quarks and charged leptons, each proportional to a singular value y_f of the corresponding Yukawa matrix. The neutral leptons, the neutrinos, stay massless.
 
 ```math
 m_f=\frac{y_fv}{\sqrt2}
@@ -530,7 +530,7 @@ m_f=\frac{y_fv}{\sqrt2}
 - kind: consequence
 - rests on: sm.masses, in.cpt
 
-The mismatch of left-handed quark mass bases determines charged-current mixing. Three generations admit a physical CP-violating phase.
+The unitary matrices U_uL and U_dL that turn the mass eigenstates into the left-handed quarks u and d differ, so the W couples quarks of different generations. Three generations admit a physical CP-violating phase.
 
 ```math
 V_{\mathrm{CKM}}=U_{uL}^\dagger U_{dL}
@@ -543,7 +543,7 @@ V_{\mathrm{CKM}}=U_{uL}^\dagger U_{dL}
 - kind: consequence
 - rests on: sm.ewsb, sm.chiral, in.feynman, in.eft
 
-At energies far below the W mass, charged-current exchange reduces to a local interaction of four left-handed fermions with tree-level coupling fixed by the Higgs scale.
+At energies far below the W mass, the exchange of a W reduces to a local interaction of four left-handed fermions. To lowest order the Higgs scale v fixes its coupling G_F.
 
 ```math
 \frac{G_F}{\sqrt2}=\frac{g^2}{8m_W^2}=\frac{1}{2v^2}
@@ -563,12 +563,12 @@ The unbroken electromagnetic symmetry couples the photon to the conserved electr
 ### Quantum chromodynamics
 - id: gt.qcd
 - kind: consequence
-- rests on: gt.ym!, in.fixed, sm.matter
+- rests on: gt.ym!, in.running!, sm.matter, sm.masses
 
-Gluon self-interaction makes the strong coupling weak at short distances. With n_f active quark flavours the coupling grows toward low energies and defines the scale at which it becomes strong.
+The self-interaction of the gluons, the quanta of the colour field, makes the strong coupling weak at short distances. With n_f ≤ 6 kinds of quarks lighter than the scale μ, it grows toward low energies and defines the scale at which it becomes strong.
 
 ```math
-\mu\frac{d\alpha_s}{d\mu}=-\frac{11-2n_f/3}{2\pi}\alpha_s^2+O(\alpha_s^3),\qquad \Lambda_{\rm QCD}\simeq\mu\,\exp\!\left[-\frac{2\pi}{(11-2n_f/3)\,\alpha_s(\mu)}\right]
+\alpha_s=\frac{g_s^2}{4\pi},\qquad \mu\frac{d\alpha_s}{d\mu}=-\frac{11-2n_f/3}{2\pi}\alpha_s^2+O(\alpha_s^3),\qquad \Lambda_{\rm QCD}\simeq\mu\,\exp\!\left[-\frac{2\pi}{(11-2n_f/3)\,\alpha_s(\mu)}\right]
 ```
 
 ### Confinement
@@ -577,17 +577,17 @@ Gluon self-interaction makes the strong coupling weak at short distances. With n
 - kind: experiment
 - rests on: gt.qcd
 
-Quarks and gluons appear only in colour-neutral hadrons. The energy of the confined fields gives nucleons most of their mass.
+Quarks and gluons appear only in colour-neutral hadrons. The lightest with three quarks are the nucleons, the proton uud and the neutron udd. The energy of the confined fields gives them most of their mass.
 
 ### Charge neutrality and atomic binding
 - id: ch.atom
 - kind: consequence
 - rests on: pl.heis, tv.H, ec.coulomb, gt.qed, gt.confine, sm.anomaly
 
-Proton and electron charges are opposite because the hypercharges of a generation are fixed relative to one another. Electromagnetic attraction permits neutral bound states.
+The proton and the electron, the lightest charged lepton, have opposite charges because the hypercharges of a generation are fixed relative to one another. Electromagnetic attraction permits neutral bound states, the atoms.
 
 ```math
-q_p+q_e=3Y_Q+Y_L=0,\qquad E_{\rm bind}\sim\alpha^2 m_e
+q_p+q_e=(2q_u+q_d)+q_e=3Y_Q+Y_L=0,\qquad E_{\rm bind}\sim\alpha^2 m_e
 ```
 
 ## The Standard Model as an effective theory
@@ -597,7 +597,7 @@ q_p+q_e=3Y_Q+Y_L=0,\qquad E_{\rm bind}\sim\alpha^2 m_e
 - kind: consequence
 - rests on: sm.lagrangian, gt.anomaly
 
-The Standard Model Lagrangian conserves baryon and lepton number automatically. The electroweak anomaly permits changes in B + L while preserving B − L.
+The Standard Model Lagrangian automatically conserves the baryon number B, in which every quark counts as one third, and the lepton number L, in which every lepton counts as one. Antiparticles count with the opposite sign. The electroweak anomaly permits changes in B + L while preserving B − L.
 
 ### Neutrino masses
 - id: sm.nu
@@ -605,15 +605,15 @@ The Standard Model Lagrangian conserves baryon and lepton number automatically. 
 - kind: experiment
 - rests on: sm.mixing, qd.broglie
 
-Neutrino oscillations establish two independent mass-squared differences. At least two neutrinos have nonzero masses.
+Neutrinos change from one kind to another in flight. These oscillations establish two independent mass-squared differences, so at least two neutrinos have nonzero masses.
 
 ### Limits of the Standard Model
 - id: sm.open
 - kind: consequence
 - rests on: sm.mixing, sm.nu, sm.accidental, in.tune
 
-The multiplets, the number of generations and the couplings are independent inputs. Neutrino masses require an extension of the minimal Standard Model, in the simplest case the only gauge-invariant operator of dimension five. The Higgs mass is sensitive to every heavier scale.
+The representations, the number of generations and the couplings are given, not derived. Neutrino masses require an extension of the minimal Standard Model, in the simplest case the only gauge-invariant operator of dimension five, with a heavy scale M. The Higgs mass is sensitive to every heavier scale.
 
 ```math
-m_\nu\sim\frac{v^2}{\Lambda}
+m_\nu\sim\frac{v^2}{M}
 ```
