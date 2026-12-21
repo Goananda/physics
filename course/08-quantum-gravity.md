@@ -1,13 +1,13 @@
 # Part VIII. Quantum gravity
 
-The low-energy theory of gravity and the quantum properties of horizons constrain a microscopic theory.
+Matter is quantum, and gravity couples to all of it. The low-energy theory of a quantum metric and the quantum properties of horizons constrain a microscopic theory.
 
-## Quantum matter and gravity
+## Quantum matter and a dynamical metric
 
 ### Gravitational phase
 - id: gq.phase
 - kind: experiment
-- rests on: qd.broglie, gg.limit, pl.phase
+- rests on: qd.broglie, gg.limit, pl.why
 
 Gravitational differences in proper time produce measurable phase differences between coherent paths of massive matter.
 
@@ -17,13 +17,24 @@ Gravitational differences in proper time produce measurable phase differences be
 
 ### Semiclassical gravity
 - id: gq.need
-- kind: hypothesis
-- rests on: gq.phase, ge.eq, ge.newton, qm.avg, ge.T, in.renorm
+- kind: consequence
+- rests on: gq.phase, ge.eq, ge.newton, ge.T, qm.avg, in.renorm, qf.curved, if.local
 
-In semiclassical gravity, quantum matter propagates on a classical metric sourced by its renormalized stress-energy expectation value.
+Quantum matter sources the metric on which it propagates. Where the fluctuations of its stress–energy are negligible, the source is the renormalized expectation value.
 
 ```math
 G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}\langle\hat T_{\mu\nu}\rangle_{\mathrm{ren}}
+```
+
+### Vacuum energy and gravity
+- id: gq.vacuum
+- kind: consequence
+- rests on: gq.need, in.tune!, ge.lambda!, he.de
+
+The energy of the vacuum gravitates as a cosmological constant, and every heavier scale shifts it by its own size. The observed value is far smaller than these contributions and remains unexplained.
+
+```math
+\rho_\Lambda c^2\simeq\frac{(2\times10^{-3}\,\mathrm{eV})^4}{(\hbar c)^3}
 ```
 
 ### Planck scale
@@ -37,133 +48,155 @@ The reduced Compton wavelength and Schwarzschild radius become comparable at the
 \ell_P=\sqrt{\frac{\hbar G}{c^3}},\qquad m_P=\sqrt{\frac{\hbar c}{G}}
 ```
 
-## Low-energy gravity and its limits
+## The quantum metric at low energies
+
+### Quantum metric
+- id: gq.metric
+- kind: hypothesis
+- rests on: gq.need, in.paths!, ge.action!, gg.cov
+
+The metric is a quantum field. Its amplitudes sum over the geometries with given boundary data, each weighted by the phase of its action. Geometries related by a diffeomorphism are counted once.
+
+```math
+\mathcal A[h_f,h_i]=\int_{h_i}^{h_f}\mathcal D g\;e^{iS[g]/\hbar}
+```
 
 ### Universal spin-two coupling
 - id: gq.unavoid
 - sources: [Soft-graviton argument](https://doi.org/10.1103/PhysRev.135.B1049)
 - kind: consequence
-- rests on: qf.kinds, in.measured, cf.T, qf.causal
+- rests on: gt.vector, qf.kinds, in.smatrix, cf.T
 
-Lorentz invariance and soft factorization require a massless spin-two quantum to couple universally to the energy and momentum of interacting species.
+Massless quanta of helicity ±2 admit no covariant tensor field: a Lorentz transformation also shifts their field by gradients. Their interactions are Lorentz invariant only if they couple with one strength to the energy and momentum of all matter, their own included.
+
+```math
+h_{\mu\nu}\mapsto h_{\mu\nu}+\partial_\mu\xi_\nu+\partial_\nu\xi_\mu
+```
+
+### General relativity from spin two
+- id: gq.unique
+- sources: [Self-coupling](https://arxiv.org/abs/gr-qc/0411023) · [Uniqueness](https://arxiv.org/abs/hep-th/0007220)
+- kind: consequence
+- rests on: gq.unavoid, ge.action, gg.cov
+
+At the lowest order in derivatives the consistent theory of such a quantum is general relativity. Its universal coupling is the equivalence principle, and its gauge freedom is diffeomorphism invariance.
 
 ### Gravitational effective field theory
 - id: gq.eft
 - sources: [One-loop calculation](https://arxiv.org/abs/hep-th/0211072)
 - kind: consequence
-- rests on: ge.waves, in.eft, gq.planck, qf.particles
+- rests on: gq.metric, in.eft, in.unit, gq.planck, ge.waves, gt.quanta
 
-Quantized metric perturbations carry helicity ±2. Higher-curvature operators encode short-distance effects in the low-energy expansion.
+Far below the Planck energy the quantum metric is an effective field theory. Its quanta, the gravitons, have helicity ±2, and terms of higher order in the curvature encode the effects of short distances. The expansion fails at the Planck energy.
 
 ```math
 \frac{GE^2}{\hbar c^5}=\left(\frac{E}{m_Pc^2}\right)^2\ll 1
 ```
 
+### Primordial tensor spectrum
+- id: if.gw
+- kind: consequence
+- rests on: gq.eft, if.freeze
+
+During inflation each polarization of the metric behaves as a light scalar field, and its vacuum fluctuations freeze at the Hubble radius. Their power measures the expansion rate in Planck units.
+
+```math
+\mathcal P_T(k)\simeq\frac{16}{\pi}\frac{G\hbar H^2}{c^5}\bigg|_{ck=aH}
+```
+
+### Consistency relation of slow-roll inflation
+- id: if.open
+- sources: [Observational bound on r](https://arxiv.org/abs/2110.00483)
+- kind: consequence
+- rests on: if.gw, if.fluct
+
+For one slowly rolling field the ratio r of tensor to scalar power and the tilt n_T of the tensor spectrum are fixed by the same parameter. The relation tests this hypothesis for every potential.
+
+```math
+r=\frac{\mathcal P_T}{\mathcal P_{\mathcal R}}\simeq16\varepsilon\simeq-8n_T
+```
+
 ### Weinberg–Witten theorem
 - id: gq.ww
 - kind: consequence
-- rests on: gq.unavoid, cf.T, gg.equiv
+- rests on: qf.kinds, cf.T
 
-The Weinberg–Witten theorem excludes massless particles of spin above one carrying momentum generated by a conserved Lorentz-covariant stress tensor with well-defined matrix elements.
-
-### Vacuum energy and gravity
-- id: gq.vacuum
-- kind: consequence
-- rests on: qf.vacuum, ge.lambda, he.de, in.renorm
-
-Vacuum energy renormalizes the cosmological constant. The small observed value remains unexplained in the presence of radiative corrections.
+No massless particle of helicity above one carries four-momentum generated by a conserved Lorentz-covariant stress tensor. A graviton is therefore not a bound state of fields that have such a tensor in the same spacetime.
 
 ### Relational localization
 - id: gq.hard
 - kind: consequence
-- rests on: ge.null, qf.causal, gt.flux
+- rests on: ge.null, qd.phys, qf.causal, gt.flux
 
-Diffeomorphism invariance requires physical localization relative to fields or boundaries. Gravitational constraints obstruct independent factorization across a spatial boundary.
+Physical observables are invariant under diffeomorphisms, so they are localized only relative to fields or to a boundary. The gravitational constraints tie every region to its boundary and obstruct the factorization of the state space into regions.
 
-## Horizons and entropy
-
-### Black hole mechanics
-- id: bh.area
-- kind: consequence
-- rests on: ge.horizon, ge.eq
-
-Under null energy and global predictability conditions, classical event horizon area cannot decrease. Surface gravity κ enters the Schwarzschild first law.
-
-```math
-\Delta A\ge 0,\qquad d(Mc^2)=\frac{\kappa c^2}{8\pi G}\,dA,\qquad \kappa=\frac{c^4}{4GM}
-```
-
-### Generalized second law
-- id: bh.puzzle
-- kind: requirement
-- rests on: en.second, bh.area
-
-The generalized entropy of a horizon and its exterior cannot decrease.
-
-```math
-\Delta S_{\rm gen}=\Delta(S_{\rm horizon}+S_{\rm outside})\geq0
-```
+## Horizon temperature
 
 ### Unruh effect
 - id: bh.unruh
 - sources: [Detector calculation](https://arxiv.org/abs/1207.5525)
 - kind: consequence
-- rests on: qf.two, qc.rho, te.quantum, sr.causal, sr.proper
+- rests on: in.euclid, qf.two, qc.rho, te.path, sr.group, sr.proper, gg.past
 
-The Minkowski vacuum restricted to a Rindler wedge is thermal with respect to boost evolution. Proper acceleration a sets the temperature.
+A uniformly accelerated observer has a horizon and sees only a wedge of Minkowski spacetime. In imaginary time a boost is a rotation with period 2π, so the vacuum restricted to the wedge is thermal with respect to its boost generator K. The proper acceleration a sets the temperature.
 
 ```math
-T_U=\frac{\hbar a}{2\pi c}
+\rho_{\rm wedge}=Z^{-1}e^{-2\pi K/\hbar},\qquad T_U=\frac{\hbar a}{2\pi c}
+```
+
+### Horizon temperature
+- id: bh.temp
+- kind: consequence
+- rests on: bh.unruh, if.local, ge.kappa
+
+Close to the horizon of a Killing flow every geometry is that of a wedge. A stationary state that is a local vacuum there is thermal with respect to the flow, at a temperature set by the surface gravity.
+
+```math
+T=\frac{\hbar\kappa_{\rm H}}{2\pi c}
 ```
 
 ### Hawking radiation
 - id: bh.hawking
 - sources: [Wave-packet calculation, §6.2](https://arxiv.org/abs/gr-qc/0308048)
 - kind: consequence
-- rests on: if.mix!, ge.horizon, bh.area, qg.planck
+- rests on: bh.temp, if.mix!, ge.schw, qg.dist
 
-For a collapsing Schwarzschild black hole in the incoming vacuum, exponential redshift and Bogoliubov normalization yield a thermal spectrum modified by transmission.
+In gravitational collapse, modes that start in the local vacuum near the horizon are redshifted exponentially. They arrive far away as thermal radiation at the horizon temperature, modified by transmission through the geometry outside.
 
 ```math
-T_H=\frac{\hbar\kappa}{2\pi c},\qquad \langle n_{\omega\ell}\rangle_{\rm boson}=\frac{\mathcal T_{\omega\ell}}{e^{\hbar\omega/T_H}-1}
+T_H=\frac{\hbar c^3}{8\pi GM},\qquad \langle n_{\omega\ell}\rangle_{\rm boson}=\frac{\mathcal T_{\omega\ell}}{e^{\hbar\omega/T_H}-1}
 ```
 
 ### Horizon entanglement
 - id: bh.pair
 - kind: consequence
-- rests on: bh.hawking, qc.test!, qc.rho, te.quantum
+- rests on: bh.hawking, qc.test!, qc.rho
 
-In the semiclassical pair approximation, tracing over interior partners reduces a pure entangled state to a thermal exterior state before transmission.
+Each outgoing mode is entangled with a partner behind the horizon. Tracing over the partners turns the pure state of the pairs into the thermal state outside, before transmission.
+
+```math
+\vert\Psi\rangle\propto\bigotimes_\omega\sum_ne^{-n\hbar\omega/2T_H}\,\vert n\rangle_{\rm in}\vert n\rangle_{\rm out}
+```
+
+## Horizon entropy
 
 ### Bekenstein–Hawking entropy
 - id: bh.S
 - kind: consequence
-- rests on: bh.hawking, bh.area, te.work, gq.planck
+- rests on: bh.temp, ge.first!, te.work, gq.planck
 
-The Schwarzschild first law at the Hawking temperature fixes the leading area dependence of horizon entropy.
-
-```math
-dS_{\rm BH}=\frac{d(Mc^2)}{T_H},\qquad S_{\rm BH}=\frac{A}{4\ell_P^2}
-```
-
-### Negative heat capacity
-- id: bh.heat
-- sources: [Canonical ensemble in a cavity](https://arxiv.org/abs/2101.11010)
-- kind: consequence
-- rests on: te.Z, bh.hawking, sr.p4
-
-An asymptotically flat Schwarzschild black hole has negative heat capacity, precluding stable equilibrium with an infinite heat bath.
+At the horizon temperature the first law of black hole mechanics becomes the first law of thermodynamics. It gives the horizon an entropy proportional to its area.
 
 ```math
-C=\frac{d(Mc^2)}{dT_H}=-\frac{Mc^2}{T_H}
+T\,dS_{\rm BH}=\frac{\kappa_{\rm H}c^2}{8\pi G}\,dA\quad\Longrightarrow\quad S_{\rm BH}=\frac{A}{4\ell_P^2}
 ```
 
 ### Euclidean gravitational action
 - id: bh.sum
 - kind: consequence
-- rests on: bh.S, te.Z, te.quantum, in.paths, ge.action, ge.schw
+- rests on: gq.metric, bh.S, te.path!, te.Z, ge.action, ge.schw
 
-Regularity fixes the imaginary time period of the Euclidean Schwarzschild geometry. The gravitational saddle reproduces the area entropy.
+In imaginary time the Schwarzschild geometry is regular only if its period is that of the horizon temperature. As a saddle point of the sum over geometries it reproduces the entropy of the horizon.
 
 ```math
 (1-\beta\partial_\beta)\ln Z_{\rm saddle}=\frac{A}{4\ell_P^2},\qquad\beta=1/T_H
@@ -172,23 +205,50 @@ Regularity fixes the imaginary time period of the Euclidean Schwarzschild geomet
 ### Entanglement and area
 - id: bh.why
 - kind: consequence
-- rests on: bh.S, bh.unruh, qc.S, in.renorm
+- rests on: bh.S, qf.ent, in.renorm
 
-Short-distance vacuum entanglement across a smooth boundary produces an area divergence that renormalizes the gravitational coupling.
+Vacuum entanglement across the horizon contributes an entropy that is also proportional to the area but depends on the shortest distance. This dependence is absorbed into the renormalized gravitational coupling.
 
-### Holographic entropy bounds
+### Generalized entropy
+- id: bh.gen
+- kind: definition
+- rests on: bh.S, bh.why, qc.S
+
+The generalized entropy of a surface adds the entropy of the fields on one side to a quarter of its area in Planck units. The sum does not depend on the shortest distance.
+
+```math
+S_{\rm gen}(X)=\frac{A(X)\,c^3}{4\hbar G}+S_{\rm fields}(\Sigma_X)
+```
+
+### Generalized second law
+- id: bh.puzzle
+- kind: requirement
+- rests on: bh.gen, bh.area, en.second
+
+The generalized entropy of a causal horizon does not decrease.
+
+```math
+\Delta S_{\rm gen}\ge0
+```
+
+### Covariant entropy bound
 - id: bh.bound
+- sources: [Covariant entropy conjecture](https://arxiv.org/abs/hep-th/9905177)
 - kind: hypothesis
-- rests on: bh.S, bh.puzzle
+- rests on: bh.gen, bh.puzzle, gg.focus!
 
-The generalized second law motivates area bounds on entropy under appropriate causal and geometric conditions.
+Light rays that leave a surface of area A orthogonally sweep out a light sheet L for as long as they do not diverge. The entropy on it is at most a quarter of the area in Planck units.
+
+```math
+S(L)\le\frac{A}{4\ell_P^2}
+```
 
 ### De Sitter horizon
 - id: bh.every
 - kind: consequence
-- rests on: bh.S, ex.age, ge.lambda, bh.unruh
+- rests on: bh.S, bh.temp, ex.age, ge.max
 
-In de Sitter space the expansion rate H fixes the horizon radius c/H, temperature and entropy for a geodesic observer.
+In de Sitter spacetime every freely falling observer is surrounded by a horizon at the distance c/H. The expansion rate H fixes its temperature and entropy.
 
 ```math
 T_{\rm dS}=\frac{\hbar H}{2\pi},\qquad S_{\rm dS}=\frac{4\pi(c/H)^2}{4\ell_P^2}
@@ -197,9 +257,9 @@ T_{\rm dS}=\frac{\hbar H}{2\pi},\qquad S_{\rm dS}=\frac{4\pi(c/H)^2}{4\ell_P^2}
 ### Local horizon equilibrium
 - id: bh.clausius
 - kind: hypothesis
-- rests on: te.work, bh.unruh, gg.curv
+- rests on: te.work, bh.unruh, if.local, qc.first, gg.past
 
-Every local causal horizon in instantaneous equilibrium obeys the Clausius relation at the Unruh temperature with universal entropy per unit area η.
+At every event, local causal horizons carry an entropy per unit area η that is the same for all of them. In equilibrium they obey the Clausius relation at the Unruh temperature.
 
 ```math
 \delta Q=T_U\,\eta\,\delta A
@@ -209,9 +269,9 @@ Every local causal horizon in instantaneous equilibrium obeys the Clausius relat
 - id: bh.state
 - sources: [Jacobson’s argument](https://arxiv.org/abs/gr-qc/9504004)
 - kind: consequence
-- rests on: bh.clausius, ge.cons, gg.bianchi, gg.limit
+- rests on: bh.clausius, gg.focus, ge.cons, gg.bianchi, gg.newton
 
-Null focusing, local horizon equilibrium and stress conservation imply Einstein’s equation up to a cosmological constant. The Newtonian limit fixes η.
+Focusing relates the change of the area to curvature. The Clausius relation for all local horizons and the conservation of stress–energy then imply Einstein’s equations up to a cosmological constant. The Newtonian limit fixes η.
 
 ```math
 G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{2\pi}{\hbar c\,\eta}\,T_{\mu\nu},\qquad\eta=\frac{c^3}{4\hbar G}
@@ -219,12 +279,24 @@ G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{2\pi}{\hbar c\,\eta}\,T_{\mu\nu},\qquad\eta=
 
 ## Evaporation and information
 
+### Negative heat capacity
+- id: bh.heat
+- sources: [Canonical ensemble in a cavity](https://arxiv.org/abs/2101.11010)
+- kind: consequence
+- rests on: te.Z, bh.hawking
+
+An asymptotically flat Schwarzschild black hole becomes hotter as it loses energy. Its negative heat capacity precludes stable equilibrium with an infinite heat bath.
+
+```math
+C=\frac{d(Mc^2)}{dT_H}=-\frac{Mc^2}{T_H}
+```
+
 ### Black hole evaporation
 - id: bh.evap
 - kind: consequence
-- rests on: bh.hawking, qg.rel, bh.heat
+- rests on: bh.hawking, gq.need, qg.rel, bh.heat
 
-For an isolated Schwarzschild black hole radiating a fixed set of massless species, the semiclassical mass loss accelerates.
+An isolated black hole loses the energy that it radiates. For a fixed set of massless species the loss accelerates as the mass falls.
 
 ```math
 -\dot M\propto M^{-2},\qquad t_{\rm evap}\propto M_{\rm initial}^3
@@ -235,14 +307,26 @@ For an isolated Schwarzschild black hole radiating a fixed set of massless speci
 - kind: consequence
 - rests on: bh.evap, bh.pair, qd.unitary!, qc.mixed, en.exact
 
-Independent Hawking pairs leave mixed radiation after complete evaporation with no remnant. Unitarity requires pure final radiation from a pure initial state.
+If the Hawking pairs are independent, complete evaporation without a remnant leaves mixed radiation. Unitarity requires pure final radiation from a pure initial state.
+
+### Horizon microstates
+- id: bh.micro
+- sources: [Review](https://arxiv.org/abs/2006.06872)
+- kind: hypothesis
+- rests on: bh.S!, bh.every, en.S, qd.unitary
+
+To observers who do not cross it, a horizon is a quantum system that evolves unitarily and has as many independent states as its entropy counts.
+
+```math
+\dim\mathcal H_{\rm hor}=e^{S_{\rm hor}}
+```
 
 ### Page curve
 - id: ip.page
 - kind: consequence
-- rests on: ip.paradox, bh.S, qc.S!
+- rests on: ip.paradox, bh.micro, bh.evap, en.typical!, qc.S!
 
-For a typical pure joint state, radiation entropy rises then falls as the smaller subsystem changes from radiation to black hole.
+If the black hole and its radiation are together in a typical pure state, the entropy of the radiation rises while the radiation is the smaller subsystem and falls once the black hole is.
 
 ```math
 S_{\rm rad}=S_{\rm hole}\simeq\min\{\ln d_{\rm rad},S_{\rm BH}\},\qquad d_{\rm hole}\simeq e^{S_{\rm BH}}
@@ -251,16 +335,90 @@ S_{\rm rad}=S_{\rm hole}\simeq\min\{\ln d_{\rm rad},S_{\rm BH}\},\qquad d_{\rm h
 ### Firewall argument
 - id: ip.firewall
 - kind: consequence
-- rests on: ip.page, qc.mono, gg.equiv, cf.local
+- rests on: ip.page, bh.pair, qc.mono, if.local!, qf.causal
 
-Decreasing radiation entropy requires correlations with earlier emissions. Monogamy then excludes pure pairing of late modes with independent interior partners.
+Decreasing radiation entropy requires correlations of late emissions with earlier ones. Monogamy then excludes the pure pairing with independent interior partners that a local vacuum at the horizon requires.
 
 ### Black hole complementarity
 - id: ip.compl
 - kind: hypothesis
 - rests on: ip.firewall, qc.noclone
 
-Complementarity identifies interior and exterior descriptions as overlapping representations of quantum information, consistent with the prohibition on independent copies.
+Interior and exterior are not independent subsystems but overlapping descriptions of the same quantum information. No observer then finds two copies of it.
+
+## Microscopic theories of gravity
+
+### Constraints on quantum gravity
+- id: cc.must
+- kind: requirement
+- rests on: gq.eft, gq.unique, gq.ww, gq.hard, bh.S, ge.sing, ex.bang, ip.paradox
+
+Microscopic gravity must reproduce general relativity at low energy and the entropy of horizons, define relational observables, replace the singularities of the classical theory and resolve the information paradox.
+
+### Asymptotic safety
+- id: cc.safe
+- sources: [Fixed points and predictivity](https://arxiv.org/abs/1301.4422)
+- kind: hypothesis
+- rests on: gq.eft, in.fixed!
+
+Gravity has an interacting ultraviolet fixed point with finitely many relevant directions, which makes it predictive at arbitrarily high energies.
+
+### Loop quantum gravity
+- id: cc.loops
+- sources: [Quantum geometry](https://arxiv.org/abs/gr-qc/9411005)
+- kind: hypothesis
+- rests on: ge.null, gg.frame, qd.phys, ch.ab, pl.Lq
+
+The holonomies of the gravitational connection and the fluxes conjugate to them are the elementary quantum variables. Their states are networks of spins, on which area has a discrete kinematical spectrum.
+
+```math
+A=8\pi\gamma\,\ell_P^2\sum_i\sqrt{j_i(j_i+1)}
+```
+
+### Supersymmetry
+- id: cc.susy
+- sources: [Supersymmetry algebra](https://arxiv.org/abs/hep-ph/9709356)
+- kind: hypothesis
+- rests on: sr.poincare!, qf.vacuum, qf.chiral, qf.stat
+
+A symmetry with spinor generators relates bosons and fermions. Its anticommutators generate translations, so in flat spacetime a vacuum that preserves it has zero energy.
+
+```math
+H=\frac14\sum_\alpha\{Q_\alpha,Q_\alpha^\dagger\}\ge0
+```
+
+### Supergravity
+- id: cc.sugra
+- sources: [Loop analysis](https://arxiv.org/abs/1804.09311)
+- kind: consequence
+- rests on: cc.susy, gt.local, gg.cov, gg.frame
+
+Local supersymmetry contains local translations and therefore gravity. The graviton and the gravitino, a quantum of spin 3/2, form a common multiplet.
+
+### Kaluza–Klein reduction
+- id: cc.kk
+- kind: hypothesis
+- rests on: ge.killing, gg.cov, gt.ym, pl.P
+
+Space has further compact dimensions. Their isometries appear as gauge symmetries, and momentum along them as quantized charge.
+
+### String theory
+- id: cc.string
+- kind: hypothesis
+- rests on: sr.action, ho.levels, gq.unique, cc.sugra
+
+Elementary quanta are vibrations of relativistic strings, whose action is the area that they sweep in spacetime. The closed string has a massless spin-two state, so its low-energy theory contains general relativity, or supergravity when the string is supersymmetric.
+
+```math
+S=-\frac{T_{\rm s}}{c}\int dA
+```
+
+### Vacuum landscape
+- id: cc.land
+- kind: speculation
+- rests on: cc.string, cc.kk, gq.vacuum
+
+Different compact dimensions and fluxes yield many vacua, each with its own low-energy couplings and cosmological constant.
 
 ## Holographic duality
 
@@ -268,14 +426,18 @@ Complementarity identifies interior and exterior descriptions as overlapping rep
 - id: hl.duality
 - sources: [Original proposal](https://arxiv.org/abs/hep-th/9711200)
 - kind: hypothesis
-- rests on: gt.ym, ge.lambda
+- rests on: cc.string, gq.metric, gt.ym!, in.fixed!, ge.max, ge.null, bh.bound
 
-AdS/CFT identifies certain gravitational theories in asymptotically anti-de Sitter spacetime with conformal quantum field theories on their boundaries.
+String theory in an asymptotically anti-de Sitter spacetime is equivalent to a conformal gauge theory on its boundary. Equal boundary data give equal partition functions, and the energy of the interior, a boundary charge, is the energy of the gauge theory.
+
+```math
+Z_{\rm grav}\bigl[\phi\vert_\partial=J\bigr]=Z_{\rm CFT}[J]
+```
 
 ### Radial scale in AdS
 - id: hl.scale
 - kind: consequence
-- rests on: hl.duality, in.running
+- rests on: hl.duality, in.running!
 
 Bulk dilations in the Poincaré patch of AdS identify increasing radial depth z with decreasing boundary energy scale.
 
@@ -287,33 +449,41 @@ E\sim\frac{\hbar c}{z}
 - id: hl.hot
 - sources: [Evaporation into a bath](https://arxiv.org/abs/1905.08255)
 - kind: consequence
-- rests on: hl.duality, bh.S, ip.page
+- rests on: hl.duality, bh.S, te.quantum
 
 Large stationary AdS black holes correspond to thermal boundary states. Coupling the boundary theory to a radiation bath allows evaporation.
+
+### Quantum extremal surfaces
+- id: hl.qes
+- sources: [Engelhardt and Wall](https://arxiv.org/abs/1408.3203) · [Derivation](https://arxiv.org/abs/1705.08453)
+- kind: consequence
+- rests on: hl.duality, bh.sum, bh.gen!
+
+The entropy of a boundary region B is the least generalized entropy among the homologous bulk surfaces X that make it stationary.
+
+```math
+S(B)=\min_{X\sim B}\operatorname*{ext}_X S_{\rm gen}(X)
+```
 
 ### Ryu–Takayanagi formula
 - id: hl.rt
 - sources: [Ryu and Takayanagi](https://arxiv.org/abs/hep-th/0603001)
 - kind: consequence
-- rests on: hl.duality, qc.S, bh.why
+- rests on: hl.qes
 
-In static holographic states with a classical Einstein bulk, boundary entropy equals the least area of a homologous surface in gravitational units.
+In static holographic states with a classical Einstein bulk the area term dominates. The boundary entropy equals the least area of a homologous surface in gravitational units.
 
 ```math
 S(B)\simeq\min_{\gamma\sim B}\frac{\mathrm{Area}(\gamma)c^3}{4\hbar G_{\mathrm{bulk}}}
 ```
 
-### Quantum extremal surfaces
-- id: hl.qes
-- sources: [Engelhardt and Wall](https://arxiv.org/abs/1408.3203)
-- kind: hypothesis
-- rests on: bh.S, bh.why, qc.S
+### Gravitational dynamics from entanglement
+- id: hl.law
+- sources: [Entanglement and gravitational equations](https://arxiv.org/abs/1312.7856)
+- kind: consequence
+- rests on: hl.rt, qc.first!, bh.unruh, ge.eq
 
-Quantum extremal surfaces make the generalized entropy stationary. The prescription selects the least value among admissible extrema.
-
-```math
-S_{\mathrm{gen}}(X)=\frac{\mathrm{Area}(X)c^3}{4\hbar G_{\mathrm{bulk}}}+S_{\mathrm{fields}}(\Sigma_X)
-```
+For small changes of the vacuum, the first law of entanglement for every ball on the boundary is equivalent to the linearized Einstein equations in the bulk.
 
 ### Island formula
 - id: hl.islands
@@ -321,93 +491,32 @@ S_{\mathrm{gen}}(X)=\frac{\mathrm{Area}(X)c^3}{4\hbar G_{\mathrm{bulk}}}+S_{\mat
 - kind: consequence
 - rests on: hl.qes, bh.sum, ip.page, hl.hot
 
-In semiclassical replica calculations, a transition to a saddle containing an interior island can reproduce the Page curve.
+The entropy of radiation R that has left the gravitating region obeys the same rule, with an island I inside that region among the admissible domains. After the Page time an island in the interior of the black hole lowers it along the Page curve.
 
 ```math
-S(R)=\min_{\rm saddles}\operatorname*{ext}_{\partial I}\left[\frac{\mathrm{Area}(\partial I)}{4\ell_P^2}+S_{\mathrm{fields}}(R\cup I)\right]
+S(R)=\min_I\operatorname*{ext}_{\partial I}\left[\frac{\mathrm{Area}(\partial I)\,c^3}{4\hbar G}+S_{\mathrm{fields}}(R\cup I)\right]
 ```
 
 ### Holographic reconstruction
 - id: hl.code
 - sources: [Bulk reconstruction](https://arxiv.org/abs/1411.7041)
 - kind: consequence
-- rests on: hl.rt, hl.islands, ip.compl, hl.hot
+- rests on: hl.qes, hl.islands, ip.compl
 
-On a holographic code subspace, radiation can encode interior operators without duplicating quantum information in independent factors.
-
-### Geometry from quantum correlations
-- id: ip.suggest
-- kind: hypothesis
-- rests on: hl.code, hl.rt, bh.bound
-
-The pattern of quantum correlations may determine spatial geometry through entropy and the reconstruction of bulk observables.
-
-## Microscopic theories of gravity
-
-### Constraints on quantum gravity
-- id: cc.must
-- kind: requirement
-- rests on: gq.eft, gq.unavoid, gq.hard, bh.S, ip.paradox
-
-Microscopic gravity must reproduce universal low-energy coupling and horizon thermodynamics, define relational observables and resolve the information paradox.
+On a holographic code subspace, a boundary region represents the operators of the bulk region bounded by its quantum extremal surface. Late radiation thus encodes the interior without duplicating quantum information in independent factors.
 
 ### Global symmetries in quantum gravity
 - id: cc.nosym
 - sources: [Holographic argument](https://arxiv.org/abs/1810.05338)
 - kind: hypothesis
-- rests on: sm.accidental, hl.duality, gt.flux
+- rests on: ge.nohair!, bh.micro, bh.evap, cf.charge, gt.gauss
+- also from: hl.duality
 
-Holographic arguments suggest quantum gravity forbids exact global symmetries. Gauge charges remain accessible through boundary fluxes.
+Quantum gravity has no exact global symmetries. A black hole neither shows a global charge outside nor has enough states to store it, while a gauge charge remains accessible through the flux at the boundary.
 
-### Asymptotic safety
-- id: cc.safe
-- sources: [Fixed points and predictivity](https://arxiv.org/abs/1301.4422)
+### Geometry from boundary entanglement
+- id: ip.suggest
 - kind: hypothesis
-- rests on: cc.must, in.running
+- rests on: hl.rt, hl.scale, hl.code, hl.law
 
-An interacting ultraviolet fixed point with finitely many relevant directions could make the gravitational theory predictive at arbitrarily high energies.
-
-### Loop quantum gravity
-- id: cc.loops
-- sources: [Quantum geometry](https://arxiv.org/abs/gr-qc/9411005)
-- kind: hypothesis
-- rests on: cc.must, ge.null, pl.Lq, ch.ab
-
-Quantizing gravitational holonomies and fluxes yields spin networks and a discrete kinematical area spectrum.
-
-### Supersymmetry
-- id: cc.susy
-- sources: [Supersymmetry algebra](https://arxiv.org/abs/hep-ph/9709356)
-- kind: hypothesis
-- rests on: sm.open, qf.stat, gq.vacuum, sp.algebra
-
-Supersymmetry relates bosons and fermions through spinor generators whose anticommutators generate translations. Unbroken global supersymmetry in flat spacetime implies zero vacuum energy.
-
-### Supergravity
-- id: cc.sugra
-- sources: [Loop analysis](https://arxiv.org/abs/1804.09311)
-- kind: consequence
-- rests on: cc.susy
-
-Local supersymmetry requires local spacetime symmetry and places the graviton and spin-three-halves gravitino in a common multiplet.
-
-### Kaluza–Klein reduction
-- id: cc.kk
-- kind: hypothesis
-- rests on: gg.cov, eg.gauge, pl.P
-
-Isometries of compact extra dimensions can induce gauge symmetries. Momentum in compact directions can appear as quantized charge.
-
-### String theory
-- id: cc.string
-- kind: hypothesis
-- rests on: cc.must, cc.sugra, gq.unavoid
-
-The closed-string spectrum contains a massless spin-two state. Its low-energy interactions reproduce gravity, with a supergravity limit in supersymmetric theories.
-
-### Vacuum landscape
-- id: cc.land
-- kind: speculation
-- rests on: cc.string, cc.kk, gq.vacuum
-
-Different compactifications and fluxes may yield many vacua with distinct low-energy couplings and cosmological constants.
+The entanglement of the boundary degrees of freedom determines the geometry of the bulk. Entropies fix areas, scale fixes depth, and reconstruction fixes local observables.

@@ -1,73 +1,111 @@
 # Part II. Quantum mechanics
 
-Unitary evolution correlates subsystems. The Born rule assigns weights to their records.
+A state assigns weights to the alternatives in a Hilbert space. Reversible evolution is unitary, and it correlates subsystems. The generators of symmetries obey the classical algebra in units of ħ.
 
-## States and observables
+## Alternatives and weights
 
-### Pure states
-- id: qp.state
+### Quantum alternatives
+- id: qp.alt
 - kind: postulate
 - rests on: sl.state
 
-A unit vector in a complex Hilbert space represents a pure quantum state.
-
-### Superposition
-- id: qp.basis
-- kind: definition
-- rests on: qp.state
-
-Every pure state admits a coherent expansion in any complete orthonormal basis.
+The alternatives open to a quantum system are the closed subspaces of a complex Hilbert space, each given by its projector. Mutually exclusive alternatives are orthogonal.
 
 ```math
-\vert\psi\rangle=\sum_i \langle i\vert\psi\rangle\,\vert i\rangle,\qquad \sum_i\vert\langle i\vert\psi\rangle\vert^2=1
+\Pi=\Pi^\dagger=\Pi^2,\qquad \Pi_j\Pi_k=0\quad(j\ne k)
 ```
 
 ### Observables
 - id: qp.obs
-- kind: postulate
-- rests on: qp.state
+- kind: definition
+- rests on: qp.alt, sl.obs
 
-Self-adjoint linear operators represent observables. Their spectra give the possible values.
-
-```math
-A=A^\dagger
-```
+An observable assigns real values to the members of a complete set of mutually exclusive alternatives.
 
 ### Spectral theorem
 - id: qm.spectral
 - kind: consequence
 - rests on: qp.obs
 
-Each observable has a projection-valued spectral measure. For a discrete spectrum its orthogonal eigenspaces resolve the identity.
+Observables are the self-adjoint operators. The spectrum of an operator is the set of possible values, and its spectral measure gives the alternative for every range of values.
 
 ```math
 A=\int_{\mathbb R}\lambda\,dP_A(\lambda),\qquad A_{\rm discrete}=\sum_\lambda\lambda\,\Pi_\lambda,\qquad \sum_\lambda\Pi_\lambda=I
 ```
 
-## Born weights and uncertainty
+### Additive weights
+- id: qp.weight
+- kind: postulate
+- rests on: qp.alt
+
+A state assigns to each alternative a weight, the probability of finding it. The weight depends on the projector alone, adds over mutually exclusive alternatives and is one for the whole space.
+
+```math
+w\Big(\sum_k\Pi_k\Big)=\sum_k w(\Pi_k),\qquad w(I)=1
+```
+
+### Density operators
+- id: qc.mixed
+- sources: [Gleason’s theorem](https://mathweb.ucsd.edu/~nwallach/gleasonq.pdf)
+- kind: consequence
+- rests on: qp.weight
+
+By Gleason’s theorem, in three or more dimensions every such assignment of weights is given by a unique density operator, positive and of unit trace.
+
+```math
+w(\Pi)=\operatorname{Tr}(\rho\,\Pi),\qquad \rho\ge0,\qquad \operatorname{Tr}\rho=1
+```
+
+### Pure states
+- id: qp.state
+- kind: consequence
+- rests on: qc.mixed
+
+A state that is not a mixture of others is pure. It is given by a unit vector, the state vector, unique up to a phase.
+
+```math
+\rho=\sum_jp_j\,\vert\psi_j\rangle\langle\psi_j\vert,\qquad \rho_{\rm pure}=\vert\psi\rangle\langle\psi\vert
+```
 
 ### The Born rule
 - id: qp.born
-- kind: postulate
-- rests on: qm.spectral
+- kind: consequence
+- rests on: qp.state
 
-The weight of an alternative is the squared norm of the state projected onto its subspace. Orthogonal alternatives have additive weights.
+In a pure state the weight of an alternative is the squared norm of the state vector projected onto its subspace.
 
 ```math
 w(\Pi)=\langle\psi\vert\Pi\vert\psi\rangle=\Vert\Pi\vert\psi\rangle\Vert^2
 ```
 
-### Quantum rays
+## Superposition and uncertainty
+
+### Superposition
+- id: qp.basis
+- kind: consequence
+- rests on: qp.state
+
+Every normalized linear combination of state vectors is a state vector. Every state vector is such a combination of the members of any complete orthonormal basis.
+
+```math
+\vert\psi\rangle=\sum_i \langle i\vert\psi\rangle\,\vert i\rangle,\qquad \sum_i\vert\langle i\vert\psi\rangle\vert^2=1
+```
+
+### Phase and interference
 - id: qm.phase
 - kind: consequence
-- rests on: qp.born
+- rests on: qp.born, qp.basis
 
-Vectors differing by an overall phase define the same pure state. Relative phases affect interference.
+State vectors that differ by an overall phase define the same state. Relative phases in a superposition change its weights, so its terms interfere.
+
+```math
+\psi=\psi_1+\psi_2:\qquad w(\Pi)=\langle\psi_1\vert\Pi\vert\psi_1\rangle+\langle\psi_2\vert\Pi\vert\psi_2\rangle+2\operatorname{Re}\langle\psi_1\vert\Pi\vert\psi_2\rangle
+```
 
 ### Perfect distinguishability
 - id: qm.orth
 - kind: consequence
-- rests on: qm.spectral, qp.born
+- rests on: qp.born
 
 Two pure states are perfectly distinguishable in a single measurement exactly when they are orthogonal.
 
@@ -76,10 +114,10 @@ Two pure states are perfectly distinguishable in a single measurement exactly wh
 - kind: consequence
 - rests on: qp.born, qm.spectral
 
-An observable’s expectation is its spectral average with Born weights.
+An observable’s expectation is its spectral average with the weights of the state.
 
 ```math
-\langle A\rangle=\langle\psi\vert A\vert\psi\rangle
+\langle A\rangle=\operatorname{Tr}(\rho A),\qquad \langle A\rangle_{\rm pure}=\langle\psi\vert A\vert\psi\rangle
 ```
 
 ### Compatible observables
@@ -92,7 +130,7 @@ Two sharp observables admit a joint spectral measure exactly when their spectral
 ### Robertson uncertainty relation
 - id: qm.uncert
 - kind: consequence
-- rests on: qm.avg, qp.obs
+- rests on: qm.avg
 
 On the common domain of AB and BA, the commutator bounds the product of standard deviations from below.
 
@@ -100,36 +138,82 @@ On the common domain of AB and BA, the commutator bounds the product of standard
 \Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}, \qquad \Delta A\,\Delta B \;\ge\; \tfrac12\,\big|\langle[A, B]\rangle\big|
 ```
 
-## Unitary dynamics
+## Symmetries and generators
 
-### Autonomous evolution
-- id: qp.evol
-- kind: postulate
-- rests on: qp.state, sl.law, sl.info
+### Quantum symmetries
+- id: qd.wigner
+- kind: consequence
+- rests on: qp.born
 
-A closed autonomous system evolves by a strongly continuous one-parameter group of norm-preserving linear maps.
+A symmetry maps states one to one and mixtures to mixtures, and so preserves the Born weight of every pure state in every other. It is given by a unitary or an antiunitary operator, unique up to a phase. A symmetry connected to the identity is unitary.
 
 ```math
-U(0)=I,\qquad U(t+s)=U(t)U(s),\qquad \Vert U(t)\psi\Vert=\Vert\psi\Vert
+\rho'=U\rho\,U^\dagger,\qquad \vert\langle\varphi'\vert\psi'\rangle\vert=\vert\langle\varphi\vert\psi\rangle\vert
 ```
 
-### Unitarity
-- id: qd.unitary
+### Quantum generators
+- id: qd.stone
 - kind: consequence
-- rests on: qp.evol
+- rests on: qd.wigner, qm.spectral
 
-Linear norm preservation implies inner-product preservation. Reversibility makes the resulting isometry unitary.
+Every observable generates a continuous one-parameter group of unitary operators. Conversely, every continuous one-parameter group of symmetries has a self-adjoint generator, unique up to an additive constant.
 
 ```math
-U(t)^\dagger=U(t)^{-1}=U(-t)
+U(s)=e^{-isK},\qquad K=K^\dagger
+```
+
+### Continuous symmetries
+- id: qd.sym
+- kind: consequence
+- rests on: qd.stone
+
+The unitary operators of a continuous group of symmetries multiply like the group up to phases. Their generators close under the commutator up to constants.
+
+```math
+U(g)U(h)=e^{i\theta(g,h)}U(gh)
+```
+
+### Classical correspondence
+- id: qd.corr
+- kind: requirement
+- rests on: qd.sym, hc.poisson
+
+Written as G/ħ, the generators of a group of symmetries obey the algebra of their classical counterparts, central charges included. The commutator divided by iħ takes the place of the Poisson bracket. The constant ħ has units of action and is the same for all systems.
+
+```math
+\{G_a,G_b\}=\sum_c f_{ab}{}^{c}\,G_c+z_{ab}\quad\Longrightarrow\quad\frac{[\widehat G_a,\widehat G_b]}{i\hbar}=\sum_c f_{ab}{}^{c}\,\widehat G_c+z_{ab}I
+```
+
+### Quantum constraints
+- id: qd.phys
+- kind: requirement
+- rests on: qd.corr, lg.phys
+
+A classical constraint that generates gauge directions becomes an operator that annihilates every physical state. Physical observables commute with it on those states.
+
+```math
+\widehat C\,\vert\Psi\rangle=0,\qquad [\widehat O,\widehat C]\,\vert\Psi\rangle=0
+```
+
+## Unitary dynamics
+
+### Unitary evolution
+- id: qd.unitary
+- kind: consequence
+- rests on: qd.wigner, sl.info!, gi.homog
+
+Reversible evolution of a closed system maps states one to one and mixtures to mixtures. Continuity in time makes it unitary, and homogeneity of time makes it a one-parameter group.
+
+```math
+\rho(t)=U(t)\rho(0)U(t)^\dagger,\qquad U(t+s)=U(t)U(s),\qquad U(t)^\dagger=U(t)^{-1}=U(-t)
 ```
 
 ### Hamiltonian
 - id: qd.H
 - kind: consequence
-- rests on: qd.unitary, qp.obs
+- rests on: qd.unitary, qd.corr
 
-A strongly continuous one-parameter unitary group has a unique self-adjoint generator. For time translations the generator is H/ħ.
+The Hamiltonian is the generator of time translations.
 
 ```math
 U(t)=e^{-itH/\hbar}
@@ -140,10 +224,21 @@ U(t)=e^{-itH/\hbar}
 - kind: consequence
 - rests on: qd.H
 
-On the domain of the Hamiltonian, unitary time evolution satisfies the Schrödinger equation.
+On the domain of the Hamiltonian, unitary evolution satisfies the Schrödinger equation. External conditions that change with time make the Hamiltonian depend on time.
 
 ```math
-i\hbar\,\frac{d}{dt}\vert\psi(t)\rangle=H\vert\psi(t)\rangle
+i\hbar\,\frac{d}{dt}\vert\psi(t)\rangle=H(t)\vert\psi(t)\rangle
+```
+
+### Heisenberg equation
+- id: qd.heis
+- kind: consequence
+- rests on: qd.schr, qm.avg
+
+Unitary conjugation transfers evolution to observables while preserving all expectation values. An observable without explicit time dependence is conserved exactly when it commutes with the Hamiltonian, that is, when the group it generates preserves the Hamiltonian.
+
+```math
+L_H(t)=U^\dagger L(t) U,\qquad \frac{dL_H}{dt}=\frac{i}{\hbar}[H,L_H]+U^\dagger\frac{\partial L}{\partial t}U
 ```
 
 ### Stability
@@ -151,7 +246,7 @@ i\hbar\,\frac{d}{dt}\vert\psi(t)\rangle=H\vert\psi(t)\rangle
 - kind: requirement
 - rests on: qd.H, qm.spectral
 
-Stability requires an energy spectrum bounded below. A ground state exists if the lower bound is an eigenvalue.
+The energy spectrum of a closed system is bounded below. A state of lowest energy, if there is one, is a ground state.
 
 ### Energy and phase
 - id: qd.sol
@@ -164,87 +259,49 @@ An energy eigenstate acquires only a phase. Energy differences determine the rel
 H\vert E\rangle=E\vert E\rangle,\qquad U(t)\vert E\rangle=e^{-iEt/\hbar}\vert E\rangle
 ```
 
-### Heisenberg equation
-- id: qd.heis
-- kind: consequence
-- rests on: qd.schr, qm.avg
-
-Unitary conjugation transfers evolution to observables while preserving all expectation values.
-
-```math
-L_H(t)=U^\dagger L(t) U,\qquad \frac{dL_H}{dt}=\frac{i}{\hbar}[H,L_H]+U^\dagger\frac{\partial L}{\partial t}U
-```
-
-## Generators and correspondence
-
-### Continuous symmetries
-- id: qd.sym
-- kind: requirement
-- rests on: qd.H, qd.heis, hc.noether, qm.phase
-
-Continuous symmetries connected to the identity act projectively by unitaries. A time-independent generator is conserved when its group preserves the Hamiltonian.
-
-```math
-U(s)=e^{-isG/\hbar},\qquad U(s)^\dagger H U(s)=H\ \Longrightarrow\ G_H(t)=G
-```
-
-### Classical correspondence
-- id: qd.corr
-- kind: requirement
-- rests on: qd.heis, hc.props, hp.motion
-
-The commutator divided by iħ and the Poisson bracket obey the same Lie and product identities. Their dynamics must agree semiclassically.
-
-```math
-\frac{[\widehat F,\widehat G]}{i\hbar}\ \longleftrightarrow\ \{F,G\}
-```
-
 ## Subsystems and entanglement
+
+### Subsystems
+- id: qc.sub
+- kind: definition
+- rests on: qm.compat
+
+A subsystem is given by the algebra of its observables. Subsystems are independent when every observable of one is compatible with every observable of the other. They compose a system when together they generate all its observables.
 
 ### Composition
 - id: qp.comp
-- kind: postulate
-- rests on: qp.state
-
-The Hilbert space of independently specified subsystems is the tensor product of their Hilbert spaces.
-
-```math
-\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B
-```
-
-### Local observables
-- id: qc.sub
 - kind: consequence
-- rests on: qp.comp, qm.compat, qp.born
+- rests on: qc.sub
 
-Observables acting on different tensor factors commute and admit joint probabilities.
+If each of two independent subsystems has all the observables of a Hilbert space of its own, the system they compose has the tensor product as its Hilbert space.
 
 ```math
-[L_A\otimes I_B,I_A\otimes M_B]=0
+\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B,\qquad L_A\mapsto L_A\otimes I_B,\qquad M_B\mapsto I_A\otimes M_B
 ```
 
 ### Entanglement
 - id: qc.ent
 - kind: definition
-- rests on: qp.comp
+- rests on: qp.comp, qp.state
 
 A pure state is entangled across a partition precisely when it cannot be written as a product of subsystem states.
 
-### Density operators
-- id: qc.mixed
-- kind: definition
-- rests on: qm.avg, qd.unitary
+### Bell correlations
+- id: qc.bell
+- sources: [Loophole-free test](https://arxiv.org/abs/1511.03189)
+- kind: experiment
+- rests on: qc.ent, qc.sub
 
-A density operator is positive with unit trace. Pure states have rank one. Unitary evolution preserves the spectrum.
+Correlations of entangled systems violate the bound obeyed by all outcomes ±1 that are fixed in advance and do not depend on distant settings.
 
 ```math
-\rho=\sum_j p_j\vert\psi_j\rangle\langle\psi_j\vert,\qquad \rho(t)=U(t)\rho(0)U(t)^\dagger
+\mathcal B=A_1B_1+A_1B_2+A_2B_1-A_2B_2,\qquad \vert\langle\mathcal B\rangle\vert_{\rm local}\le2,\qquad \vert\langle\mathcal B\rangle\vert_{\rm quantum}\le2\sqrt2
 ```
 
 ### Reduced state
 - id: qc.rho
 - kind: consequence
-- rests on: qc.sub, qm.avg, qc.mixed
+- rests on: qp.comp, qm.avg
 
 Tracing the joint density operator over the complement gives the unique state reproducing all local expectations.
 
@@ -252,21 +309,10 @@ Tracing the joint density operator over the complement gives the unique state re
 \rho_A=\operatorname{Tr}_B\rho_{AB},\qquad \langle L_A\rangle=\operatorname{Tr}_A(\rho_A L_A)
 ```
 
-### Connected correlations
-- id: qc.corr
-- kind: definition
-- rests on: qc.ent, qm.avg, qc.sub, qc.mixed
-
-A bipartite state factorizes exactly when all connected correlations between bounded local observables vanish.
-
-```math
-C(L_A,M_B)=\langle L_A M_B\rangle-\langle L_A\rangle\langle M_B\rangle
-```
-
 ### Schmidt decomposition
 - id: qc.test
 - kind: consequence
-- rests on: qc.rho, qc.ent, qm.spectral
+- rests on: qc.rho, qm.spectral
 
 A pure bipartite state has paired orthonormal Schmidt vectors. Its reduced states share the same nonzero spectrum.
 
@@ -274,34 +320,23 @@ A pure bipartite state has paired orthonormal Schmidt vectors. Its reduced state
 \vert\Psi\rangle=\sum_i\sqrt{p_i}\,\vert a_i\rangle\otimes\vert b_i\rangle,\qquad p_i>0,\quad\sum_i p_i=1
 ```
 
-### Von Neumann entropy
-- id: qc.S
+### Connected correlations
+- id: qc.corr
 - kind: definition
-- rests on: qc.mixed, qc.test
+- rests on: qc.rho
 
-For a pure bipartite state, either subsystem’s von Neumann entropy equals the entanglement entropy across the partition.
+The connected correlation of two local observables is the part of their joint expectation that the reduced states do not fix. All of them vanish exactly when the joint state is the product of its reduced states.
 
 ```math
-S(\rho)=-\operatorname{Tr}(\rho\ln\rho),\qquad S(A)=S(B)=-\sum_i p_i\ln p_i
-```
-
-### Mutual information
-- id: qc.mutual
-- kind: definition
-- rests on: qc.S, qc.corr
-
-Quantum mutual information measures total correlations. It vanishes exactly for product states.
-
-```math
-I(A\mathbin{:}B)=S(A)+S(B)-S(AB)
+C(L_A,M_B)=\langle L_A M_B\rangle-\langle L_A\rangle\langle M_B\rangle
 ```
 
 ### Monogamy for a pure pair
 - id: qc.mono
 - kind: consequence
-- rests on: qc.test, qc.mixed
+- rests on: qc.corr
 
-A subsystem in a pure state factorizes from every extension. Neither member of a pure pair can share entanglement with its complement.
+A subsystem in a pure state is uncorrelated with everything else. If two subsystems are in a pure joint state, neither of them is correlated with anything outside the pair.
 
 ### No cloning
 - id: qc.noclone
@@ -310,38 +345,69 @@ A subsystem in a pure state factorizes from every extension. Neither member of a
 
 Unitarity permits exact copying of a set of distinct pure states only if they are mutually orthogonal.
 
-### No signalling
-- id: qc.nosig
+## Entropy and information
+
+### Von Neumann entropy
+- id: qc.S
+- kind: definition
+- rests on: qc.test, qc.ent
+
+The von Neumann entropy measures how mixed a state is and vanishes exactly for pure states. The two parts of a pure bipartite state have equal entropy, their entanglement entropy.
+
+```math
+S(\rho)=-\operatorname{Tr}(\rho\ln\rho),\qquad S(A)=S(B)=-\sum_i p_i\ln p_i
+```
+
+### Relative entropy
+- id: qc.relent
+- kind: definition
+- rests on: qc.S, qc.rho
+
+Relative entropy measures how well a state ρ can be told apart from a state σ. It is nonnegative, vanishes only for equal states and cannot grow when a subsystem is discarded.
+
+```math
+S(\rho\Vert\sigma)=\operatorname{Tr}\rho(\ln\rho-\ln\sigma)\ge0,\qquad S(\rho_A\Vert\sigma_A)\le S(\rho_{AB}\Vert\sigma_{AB})
+```
+
+### Mutual information
+- id: qc.mutual
+- kind: definition
+- rests on: qc.relent, qc.corr
+
+Mutual information is the relative entropy between a joint state and the product of its reduced states. It measures all their correlations and vanishes only without them.
+
+```math
+I(A\mathbin{:}B)=S(\rho_{AB}\Vert\rho_A\otimes\rho_B)=S(A)+S(B)-S(AB)
+```
+
+### First law of entanglement
+- id: qc.first
 - kind: consequence
-- rests on: qc.rho, qd.unitary, qp.comp, qp.born
+- rests on: qc.relent
 
-A trace-preserving quantum operation on one subsystem leaves the reduced state of its complement unchanged.
+To first order, a change of the state changes its entropy as much as the expectation value of its modular Hamiltonian K.
 
-## Relative states and decoherence
+```math
+K=-\ln\rho,\qquad \delta S=\delta\langle K\rangle
+```
 
-### Everett’s relative-state formulation
-- id: ev.everett
-- sources: [Relative states](https://plato.stanford.edu/entries/qm-everett/)
-- kind: postulate
-- rests on: qp.comp, qd.unitary
-
-The state of a closed system completely describes its subsystems, observers and records. The whole evolves unitarily without physical collapse.
+## Records and decoherence
 
 ### Unitary measurement
 - id: qc.meas
 - kind: consequence
-- rests on: ev.everett, qc.ent, qm.spectral, qm.orth
+- rests on: qd.unitary, qp.comp, qm.spectral, qm.orth, qp.basis
 
-An ideal unitary measurement correlates distinct eigenvalues with orthogonal records while preserving states within each eigenspace.
+An interaction records an observable when it leaves the eigenstates unchanged and takes a second system to a perfectly distinguishable state, the record, for each eigenvalue. By linearity a superposition becomes a state that correlates eigenvalues with orthogonal records.
 
 ```math
-|\psi\rangle|r\rangle\longmapsto|\Psi\rangle=\sum_k(\Pi_k|\psi\rangle)|A_k\rangle,\qquad \langle A_j|A_k\rangle=\delta_{jk}
+|\psi\rangle|r_0\rangle\longmapsto|\Psi\rangle=\sum_k(\Pi_k|\psi\rangle)|r_k\rangle,\qquad \langle r_j|r_k\rangle=\delta_{jk}
 ```
 
 ### Relative states
 - id: qc.relative
 - kind: definition
-- rests on: qp.comp, qp.born, qc.sub
+- rests on: qp.comp, qp.born
 
 For a record of nonzero Born weight, the normalized partial inner product with its record vector defines the relative state.
 
@@ -352,7 +418,7 @@ For a record of nonzero Born weight, the normalized partial inner product with i
 ### Conditional state
 - id: qp.meas
 - kind: consequence
-- rests on: qc.meas, qc.relative, qc.mixed
+- rests on: qc.meas, qc.relative
 
 The state conditioned on an ideal measurement record of nonzero weight obeys the Lüders rule.
 
@@ -371,25 +437,36 @@ Environmental records suppress local interference in the basis selected by the i
 \vert\Psi\rangle=\sum_j c_j\vert j\rangle\vert E_j\rangle,\qquad \rho_{jk}=c_j c_k^*\langle E_k\vert E_j\rangle
 ```
 
+### No signalling
+- id: qc.nosig
+- kind: consequence
+- rests on: qp.meas, qc.sub
+
+Recording an observable and ignoring the record leaves the expectation of another observable B unchanged in every state exactly when the two commute. Independent subsystems therefore cannot signal through their correlations.
+
+```math
+\sum_k\Pi_kB\,\Pi_k=B\quad\Longleftrightarrow\quad[\Pi_k,B]=0\ \text{ for all }k
+```
+
 ## Rotations and spin
 
 ### Rotation generators
 - id: sp.rot
 - kind: consequence
-- rests on: qd.sym, hc.angular
+- rests on: qd.corr, hc.angular
 
 Angular momentum generates rotations. Its components realize the rotation algebra, with total squared angular momentum as a Casimir operator.
 
 ```math
-[J_i,J_j]=i\hbar\epsilon_{ijk}J_k,\qquad [\mathbf J^2,J_i]=0
+[J_i,J_j]=i\hbar\sum_k\varepsilon_{ijk}J_k,\qquad [\mathbf J^2,J_i]=0
 ```
 
 ### Angular momentum spectrum
 - id: pl.Lq
 - kind: consequence
-- rests on: sp.rot
+- rests on: sp.rot, qd.sym
 
-Irreducible unitary representations of SU(2), the double cover of the rotation group, have integer or half-integer angular momentum.
+Up to phases, the rotation group is represented by its double cover SU(2). The irreducible representations have integer or half-integer angular momentum.
 
 ```math
 \mathbf J^2=\hbar^2 j(j+1)I,\qquad J_z\vert j,m\rangle=\hbar m\vert j,m\rangle,\quad m=-j,\ldots,j
@@ -403,46 +480,17 @@ Irreducible unitary representations of SU(2), the double cover of the rotation g
 The fundamental representation of SU(2) carries spin ½. The Pauli matrices encode its generators and their products.
 
 ```math
-S_i=\frac{\hbar}{2}\sigma_i,\qquad \sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k
+S_i=\frac{\hbar}{2}\sigma_i,\qquad \sigma_i\sigma_j=\delta_{ij}I+i\sum_k\varepsilon_{ijk}\sigma_k
 ```
 
-## Translations and canonical commutators
-
-### Position representation
-- id: pl.wave
-- kind: postulate
-- rests on: qp.basis, qp.born, qp.obs
-
-A spinless particle in Euclidean space has a square-integrable position amplitude whose squared modulus gives the probability density.
-
-```math
-\psi(x)=\langle x\vert\psi\rangle,\qquad (X\psi)(x)=x\psi(x),\qquad \int\vert\psi(x)\vert^2 dx=1
-```
-
-### Configuration space
-- id: pl.many
-- kind: postulate
-- rests on: pl.wave, qm.compat, qp.comp
-
-The joint spectrum of the commuting particle positions is the configuration space of the many-particle wave function.
-
-### Momentum
-- id: pl.P
-- kind: consequence
-- rests on: pl.wave, qd.sym
-
-Momentum generates spatial translations. In the position representation it acts by differentiation.
-
-```math
-\left(e^{-iaP/\hbar}\psi\right)(x)=\psi(x-a),\qquad P=-i\hbar\frac{d}{dx}
-```
+## Canonical pairs
 
 ### Canonical commutation relations
 - id: pl.xp
 - kind: consequence
-- rests on: pl.P, pl.many
+- rests on: qd.corr, hc.props
 
-Translation covariance fixes the canonical commutation relations on a common invariant domain.
+A coordinate X and its conjugate momentum P generate shifts of each other. Their classical bracket is a central charge, which the correspondence carries over to the commutator on a common invariant domain.
 
 ```math
 [X_i,P_j]=i\hbar\delta_{ij} I,\qquad [X_i,X_j]=[P_i,P_j]=0
@@ -452,12 +500,34 @@ Translation covariance fixes the canonical commutation relations on a common inv
 - id: pl.loop
 - sources: [Phase-space displacements](https://arxiv.org/abs/2111.08894)
 - kind: consequence
-- rests on: pl.xp, hc.area!, hc.commute, qm.phase
+- rests on: pl.xp, hc.area!, qm.phase
 
-Exchanging the order of two phase-space translations produces a phase set by their oriented symplectic area.
+Displacements of phase space act by unitary operators. Exchanging two of them produces a phase, the symplectic area they span in units of ħ.
 
 ```math
-T(a)=e^{-iaP/\hbar},\quad B(b)=e^{ibX/\hbar},\qquad B(b)T(a)=e^{iab/\hbar}T(a)B(b)
+W(u)=\exp\Big[\frac i\hbar\sum_i\big(u_{p_i}X_i-u_{q_i}P_i\big)\Big],\qquad W(u)W(v)=e^{-i\omega(u,v)/\hbar}\,W(v)W(u)
+```
+
+### Position representation
+- id: pl.wave
+- kind: consequence
+- rests on: pl.loop, qp.born
+
+For finitely many canonical pairs, the Weyl relations have a single irreducible representation up to unitary equivalence: the square-integrable functions on configuration space. The squared modulus of a state vector is the probability density of the coordinates.
+
+```math
+\psi(x)=\langle x\vert\psi\rangle,\qquad (X_i\psi)(x)=x_i\psi(x),\qquad \int\vert\psi(x)\vert^2 dx=1
+```
+
+### Momentum
+- id: pl.P
+- kind: consequence
+- rests on: pl.wave
+
+In the position representation momentum translates the amplitude and acts by differentiation.
+
+```math
+\left(e^{-iaP/\hbar}\psi\right)(x)=\psi(x-a),\qquad P=-i\hbar\frac{d}{dx}
 ```
 
 ### Momentum representation
@@ -496,91 +566,62 @@ Each canonical pair has a state-independent lower bound on its uncertainty produ
 ### Spectral limit on clocks
 - id: pl.time
 - kind: consequence
-- rests on: qd.stable, qd.sym, pl.loop
+- rests on: qd.stable, pl.loop
 
 A Hamiltonian bounded below admits no self-adjoint conjugate time operator generating arbitrary unitary translations of its energy spectrum.
 
-## Dynamics and the classical limit
-
-### Nonrelativistic Hamiltonian
-- id: pl.V
-- kind: consequence
-- rests on: pl.P, pl.wave, gi.free, qd.corr, tv.H
-
-Galilean symmetry fixes the free kinetic term up to an additive constant. A local scalar potential acts by multiplication.
-
-```math
-H=\frac{\mathbf P^2}{2m}+V(\mathbf X)
-```
-
-### Ehrenfest theorem and classical motion
-- id: pl.ehren
-- kind: consequence
-- rests on: pl.V, qd.heis, pl.xp
-
-Mean motion obeys the classical force law when the force varies negligibly across the wave packet.
-
-```math
-m\frac{d^2\langle\mathbf X\rangle}{dt^2}=-\langle\nabla V(\mathbf X)\rangle\simeq-\nabla V(\langle\mathbf X\rangle)
-```
-
-### Semiclassical phase
-- id: pl.phase
-- kind: consequence
-- rests on: pl.V, hj.eq, qd.schr
-
-For a smooth semiclassical branch with slowly varying amplitude, the leading phase satisfies the Hamilton–Jacobi equation.
-
-```math
-\psi=R e^{iS/\hbar},\qquad \partial_t S+H(x,\nabla S)=0
-```
+## Histories and the classical limit
 
 ### Path integral
 - id: pl.paths
 - kind: consequence
-- rests on: qd.H, pl.wave, pl.pstates, pl.V, lg.action
+- rests on: qd.H, pl.pstates, hp.action, lg.action
 
-The time-sliced propagator sums amplitudes over histories. Each history contributes a phase equal to its action in units of ħ.
+The time-sliced propagator sums amplitudes over histories in phase space. Each history contributes a phase equal to its action in units of ħ. For a Hamiltonian quadratic in the momenta, their integral leaves the action on configuration space.
 
 ```math
-\langle x_b\vert U(t_b-t_a)\vert x_a\rangle=\int_{x_a}^{x_b}\mathcal D x\,e^{iS[x]/\hbar}
+\langle x_b\vert U(t_b-t_a)\vert x_a\rangle=\int\mathcal D x\,\mathcal D p\,e^{\frac i\hbar\int(p\,dx-H\,dt)}=\int_{x_a}^{x_b}\mathcal D x\,e^{iS[x]/\hbar}
 ```
 
 ### Stationary phase
 - id: pl.why
 - kind: consequence
-- rests on: pl.paths, hp.action
+- rests on: pl.paths, hj.eq
 
-In the semiclassical regime, stationary action selects the leading contributions to the path integral. Distinct stationary paths can interfere.
+Where the action is large in units of ħ, the histories of stationary action dominate the path integral and can interfere. The phase of each branch is its classical action, which obeys the Hamilton–Jacobi equation.
+
+```math
+\psi\simeq\sum_jR_j\,e^{iS_j/\hbar},\qquad \partial_tS_j+H(x,\nabla S_j)=0
+```
+
+### Ehrenfest theorem and classical motion
+- id: pl.ehren
+- kind: consequence
+- rests on: pl.xp, qd.heis, hc.eqs!
+
+Mean values of the canonical variables obey Hamilton’s equations when the derivatives of the Hamiltonian vary negligibly across the wave packet.
+
+```math
+\frac{d\langle X_i\rangle}{dt}=\left\langle\frac{\partial H}{\partial P_i}\right\rangle\simeq\frac{\partial H}{\partial p_i}\bigg\vert_{\langle X\rangle,\langle P\rangle},\qquad \frac{d\langle P_i\rangle}{dt}=-\left\langle\frac{\partial H}{\partial X_i}\right\rangle\simeq-\frac{\partial H}{\partial q_i}\bigg\vert_{\langle X\rangle,\langle P\rangle}
+```
 
 ## Quantized normal modes
 
-### Quantum normal modes
-- id: ho.H
-- kind: consequence
-- rests on: pl.V, tv.osc
-
-A stable quadratic normal mode has the Hamiltonian of a harmonic oscillator.
-
-```math
-H = \frac{P^2}{2m} + \frac{m\omega^2 X^2}{2}
-```
-
-### Creation and annihilation
+### Raising and lowering operators
 - id: ho.ladder
-- kind: definition
-- rests on: ho.H, pl.xp
+- kind: consequence
+- rests on: tv.osc, pl.xp
 
-The canonical commutator fixes the algebra of the operators that raise and lower the occupation number.
+The canonical commutator fixes the algebra of the operators that raise and lower the energy of a mode by one quantum.
 
 ```math
-a=\sqrt{\frac{m\omega}{2\hbar}}\left(X+\frac{iP}{m\omega}\right),\qquad [a,a^\dagger]=I,\qquad H=\hbar\omega\left(a^\dagger a+\tfrac12\right)
+a=\sqrt{\frac{\omega}{2\hbar}}\left(Q+\frac{iP}{\omega}\right),\qquad [a,a^\dagger]=I,\qquad H=\frac{P^2+\omega^2Q^2}{2}=\hbar\omega\left(a^\dagger a+\tfrac12\right)
 ```
 
-### Occupation spectrum
+### Oscillator spectrum
 - id: ho.levels
 - kind: consequence
-- rests on: ho.ladder, qd.H, tv.osc!, pl.count!
+- rests on: ho.ladder, tv.osc!, pl.count!
 
 Positivity of the number operator terminates the descending ladder. Adjacent levels differ by one quantum of energy and one phase-space cell.
 
@@ -588,13 +629,13 @@ Positivity of the number operator terminates the descending ladder. Adjacent lev
 E_n=\hbar\omega\left(n+\tfrac12\right),\qquad n=0,1,\ldots,\qquad \Delta\mathcal A=\frac{2\pi}{\omega}\Delta E=2\pi\hbar
 ```
 
-### Vacuum fluctuations
+### Ground-state fluctuations
 - id: ho.ground
 - kind: consequence
 - rests on: ho.levels, pl.heis
 
-The mode vacuum has zero occupation and nonzero fluctuations in both canonical variables.
+The ground state of a mode fluctuates in both canonical variables and saturates the uncertainty relation.
 
 ```math
-a\vert0\rangle=0,\qquad \langle X^2\rangle_0=\frac{\hbar}{2m\omega},\qquad \Delta X\,\Delta P=\frac{\hbar}{2}
+a\vert0\rangle=0,\qquad \langle Q^2\rangle_0=\frac{\hbar}{2\omega},\qquad \Delta Q\,\Delta P=\frac{\hbar}{2}
 ```
