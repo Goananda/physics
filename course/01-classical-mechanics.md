@@ -1,6 +1,6 @@
 # Part I. Classical mechanics
 
-Symplectic structure constrains the form of motion. Symmetry constrains the Hamiltonian.
+Symplectic structure fixes the form of motion, which also follows from stationary action. Every continuous symmetry yields a conserved quantity. Constraints separate physical change from change of description.
 
 ## States, laws and observables
 
@@ -22,7 +22,7 @@ A deterministic law assigns a unique trajectory to each initial state.
 - kind: definition
 - rests on: sl.state, sl.law
 
-A classical observable is a real function on state space. It is conserved if it is constant along every trajectory.
+A classical observable is a real function on state space, possibly dependent on time. It is conserved if it is constant along every trajectory.
 
 ### Reversible evolution
 - id: sl.info
@@ -36,19 +36,34 @@ Evolution of a closed system between any two instants is a bijection of state sp
 ### Phase space
 - id: hp.phase
 - kind: postulate
-- rests on: sl.state, sl.obs
+- rests on: sl.state
 
-An unconstrained system has a local canonical coordinate and conjugate momentum for each degree of freedom. Their product has units of action.
+The states of an unconstrained system form a smooth space with a closed, nondegenerate two-form ω, the symplectic form. Its values have units of action.
+
+```math
+d\omega=0,\qquad \omega(u,\cdot)=0\ \Longrightarrow\ u=0
+```
+
+### Canonical pairs
+- id: hc.pairs
+- kind: consequence
+- rests on: hp.phase
+
+Around every state there are coordinates q_i and conjugate momenta p_i in which the symplectic form is canonical. Each pair is one degree of freedom.
+
+```math
+\omega=\sum_i dq_i\wedge dp_i
+```
 
 ### Symplectic area
 - id: hc.area
 - kind: definition
-- rests on: hp.phase
+- rests on: hc.pairs
 
-The symplectic area of a loop is the sum of its signed projection areas on the canonical planes, counted with winding multiplicity.
+The symplectic area of a loop is the integral of the symplectic form over a surface that it bounds. It is the sum of the signed areas of the projections on the canonical planes.
 
 ```math
-\omega=\sum_i dq_i\wedge dp_i,\qquad A(\partial\Sigma)=\int_\Sigma\omega=-\oint_{\partial\Sigma}\sum_i p_i\,dq_i
+A(\partial\Sigma)=\int_\Sigma\omega=-\oint_{\partial\Sigma}\sum_i p_i\,dq_i
 ```
 
 ### Canonical transformations
@@ -59,15 +74,15 @@ The symplectic area of a loop is the sum of its signed projection areas on the c
 A diffeomorphism is canonical if it preserves the symplectic form, equivalently the signed area of every sufficiently small loop.
 
 ```math
-F^*\omega=\omega
+\Phi^*\omega=\omega
 ```
 
 ### Canonical generators
 - id: hc.gen
 - kind: consequence
-- rests on: hc.canon
+- rests on: hc.canon, sl.obs
 
-Every smooth canonical flow has a local Hamiltonian generator, unique up to an additive constant at each parameter value.
+Every smooth function on phase space generates a canonical flow. Conversely, every smooth canonical flow has locally such a generator, unique up to an additive constant at each parameter value.
 
 ```math
 \omega(X_G,\cdot)=dG,\qquad X_G=(\partial_p G,-\partial_q G)
@@ -87,7 +102,7 @@ The Poisson bracket of F with G is the rate of change of F along the flow genera
 ### Poisson algebra
 - id: hc.props
 - kind: consequence
-- rests on: hp.bracket, hc.canon
+- rests on: hp.bracket
 
 The Poisson bracket is bilinear and antisymmetric, obeys the Jacobi identity and product rule, and is invariant under canonical transformations.
 
@@ -100,10 +115,21 @@ The Poisson bracket is bilinear and antisymmetric, obeys the Jacobi identity and
 - kind: consequence
 - rests on: hc.props
 
-The Jacobi identity relates the commutator of two Hamiltonian vector fields to the bracket of their generators. Constant brackets give commuting flows.
+The Jacobi identity relates the commutator of the vector fields of two generators to the bracket of the generators. Constant brackets give commuting flows.
 
 ```math
 [X_F,X_G]=X_{\{G,F\}}
+```
+
+### Algebra of generators
+- id: hc.poisson
+- kind: consequence
+- rests on: hc.commute
+
+The generators of a group of canonical transformations obey its Lie algebra under the Poisson bracket, up to constants. The constants that no redefinition of the generators removes are the central charges.
+
+```math
+\{G_a,G_b\}=\sum_c f_{ab}{}^{c}\,G_c+z_{ab}
 ```
 
 ## Hamiltonian evolution
@@ -112,12 +138,12 @@ The Jacobi identity relates the commutator of two Hamiltonian vector fields to t
 - id: hc.invariant
 - sources: [Projected areas and the integral invariant](https://www-thphys.physics.ox.ac.uk/people/JohnMagorrian/cm/cm-2x1.pdf#page=13)
 - kind: postulate
-- rests on: hc.area, sl.law, sl.info
+- rests on: hc.area, sl.info
 
-Every loop of initial states retains its symplectic area under smooth, reversible evolution between equal-time slices.
+Every loop of initial states that bounds a surface retains its symplectic area under smooth, reversible evolution between equal-time slices.
 
 ```math
-I(C_t)=\oint_{C_t}\sum_i p_i\,dq_i=I(C_0)
+A(C_t)=A(C_0),\qquad \Phi_t^*\omega=\omega
 ```
 
 ### Hamilton’s equations
@@ -125,7 +151,7 @@ I(C_t)=\oint_{C_t}\sum_i p_i\,dq_i=I(C_0)
 - kind: consequence
 - rests on: hc.invariant, hc.gen
 
-Conservation of symplectic area makes time evolution canonical. Its local generator H is the Hamiltonian.
+Conservation of symplectic area makes time evolution canonical. Its local generator H is the Hamiltonian, and its value is the energy.
 
 ```math
 \omega(X_H,\cdot)=d_{q,p}H,\qquad \dot q_i=\frac{\partial H}{\partial p_i},\quad \dot p_i=-\frac{\partial H}{\partial q_i}
@@ -134,7 +160,7 @@ Conservation of symplectic area makes time evolution canonical. Its local genera
 ### Evolution of observables
 - id: hp.motion
 - kind: consequence
-- rests on: hc.eqs, hp.bracket, sl.obs
+- rests on: hc.eqs, hp.bracket
 
 The Hamiltonian generates the dynamical change of every observable. A time-independent Hamiltonian is itself conserved.
 
@@ -145,12 +171,23 @@ The Hamiltonian generates the dynamical change of every observable. A time-indep
 ### Liouville’s theorem
 - id: hc.liouville
 - kind: consequence
-- rests on: hc.invariant, hc.canon
+- rests on: hc.invariant
 
-A symplectic flow preserves phase volume. With more than one canonical pair, volume conservation alone does not imply symplecticity.
+For n canonical pairs, a flow that preserves the symplectic form preserves phase volume.
 
 ```math
 \Phi_t^*\omega=\omega\quad\Longrightarrow\quad\Phi_t^*d\Gamma=d\Gamma,\qquad d\Gamma=\frac{\omega^{\wedge n}}{n!}
+```
+
+### Canonical normal modes
+- id: tv.osc
+- kind: consequence
+- rests on: hc.eqs, hc.canon, hc.area!
+
+Near a nondegenerate minimum of a time-independent Hamiltonian, canonical variables exist in which its quadratic part is a sum of independent oscillators. The symplectic area enclosed by the orbit of each is proportional to its energy.
+
+```math
+H^{(2)}=\sum_k E_k,\qquad E_k=\frac{P_k^2+\omega_k^2 Q_k^2}{2},\qquad \mathcal A_k=\frac{2\pi E_k}{\omega_k}
 ```
 
 ## Symmetry and conservation
@@ -158,27 +195,56 @@ A symplectic flow preserves phase volume. With more than one canonical pair, vol
 ### Dynamical symmetries
 - id: hc.sym
 - kind: definition
-- rests on: hc.eqs, hc.props
+- rests on: hc.eqs
 
-A canonical symmetry maps solutions of the equations of motion to solutions of the same equations.
+A canonical symmetry is a canonical transformation, possibly dependent on time, that maps solutions of the equations of motion to solutions of the same equations.
 
 ### Noether’s theorem
 - id: hc.noether
 - kind: consequence
 - rests on: hc.sym, hp.motion, hc.commute
 
-A continuous canonical symmetry connected to the identity admits a local generator that is conserved after adjustment by a function of time.
+The generator of a continuous canonical symmetry is conserved after addition of a function of time. Conversely, every conserved observable generates such a symmetry.
 
 ```math
 \partial_t G+\{G,H\}=0
 ```
 
-### Algebra of conserved quantities
-- id: hc.poisson
+### Time reversal
+- id: tv.rev
 - kind: consequence
-- rests on: hc.noether, hc.commute
+- rests on: hc.eqs
 
-Conserved quantities form a Lie algebra under the Poisson bracket.
+For a time-independent Hamiltonian even in the momenta, reversing time and all momenta maps solutions to solutions. The map reverses the sign of the symplectic form.
+
+### Homogeneity and isotropy
+- id: gi.homog
+- kind: requirement
+- rests on: hc.sym
+
+There are inertial frames, in which space is three-dimensional and Euclidean and the laws of a closed system are invariant under translations in time and space and under spatial rotations.
+
+### Energy, momentum and angular momentum
+- id: gi.shift
+- kind: consequence
+- rests on: gi.homog, hc.noether
+
+The energy, momentum and angular momentum of a closed system are the conserved generators of translations in time, translations in space and rotations. For point particles the momentum and the angular momentum are sums over the particles.
+
+```math
+E=H,\qquad \mathbf P=\sum_a\mathbf p_a,\qquad\mathbf J=\sum_a\mathbf x_a\times\mathbf p_a
+```
+
+### Angular momentum algebra
+- id: hc.angular
+- kind: consequence
+- rests on: gi.shift, hc.poisson
+
+The components of angular momentum reproduce the Lie algebra of rotations under the Poisson bracket, without central charges.
+
+```math
+\{J_i,J_j\}=\sum_k\varepsilon_{ijk}J_k
+```
 
 ## Action and boundary terms
 
@@ -218,7 +284,7 @@ Stationarity under variations vanishing at the endpoints gives the Euler–Lagra
 ### Canonical momentum and energy
 - id: lg.pf
 - kind: consequence
-- rests on: lg.el
+- rests on: lg.action
 
 The velocity derivatives of the Lagrangian give the canonical momenta. The inverse Legendre transform recovers the Hamiltonian.
 
@@ -234,7 +300,7 @@ p_i=\frac{\partial L}{\partial\dot q_i},\qquad H=\sum_i p_i\dot q_i-L
 Adding a total time derivative changes only the endpoint contribution to the action and induces a canonical transformation.
 
 ```math
-L'=L+\frac{d\Lambda(q,t)}{dt},\qquad p'_i=p_i+\partial_{q_i}\Lambda,\quad H'=H-\partial_t\Lambda
+L'=L+\frac{d\chi(q,t)}{dt},\qquad p'_i=p_i+\partial_{q_i}\chi,\quad H'=H-\partial_t\chi
 ```
 
 ### Noether charges
@@ -242,34 +308,23 @@ L'=L+\frac{d\Lambda(q,t)}{dt},\qquad p'_i=p_i+\partial_{q_i}\Lambda,\quad H'=H-\
 - kind: consequence
 - rests on: hc.noether, lg.total, lg.el
 
-An infinitesimal variation of the coordinates that changes the Lagrangian by a total derivative yields a conserved charge.
+An infinitesimal variation of the coordinates that changes the Lagrangian by a total derivative yields a conserved charge, which generates the variation.
 
 ```math
-\delta L=\frac{d\Lambda}{dt}\quad\Longrightarrow\quad\frac{d}{dt}\left(\sum_i p_i\delta q_i-\Lambda\right)=0
+\delta L=\frac{d\chi}{dt}\quad\Longrightarrow\quad\frac{d}{dt}\left(\sum_i p_i\delta q_i-\chi\right)=0
 ```
 
 ## Hamilton–Jacobi theory
 
-### Endpoint variation
+### Classical action
 - id: hj.der
 - kind: consequence
 - rests on: hp.action
 
-With the initial event fixed, the endpoint derivatives of each smooth branch of the classical action give momentum and negative energy.
+The classical action is the action of a trajectory as a function of its final position and time, for fixed initial ones. On each smooth branch its derivatives are the momentum and the negative energy.
 
 ```math
 dS=\sum_i p_i\,dq_i-H\,dt,\qquad \partial_{q_i}S=p_i,\qquad \partial_t S=-H
-```
-
-### Poincaré–Cartan invariant
-- id: hj.loop
-- kind: consequence
-- rests on: hj.der, hc.invariant, lg.total
-
-The integral of the action form is identical on any two closed cuts of the same tube of Hamiltonian trajectories.
-
-```math
-\oint_{C_2}\left(\sum_i p_i\,dq_i-H\,dt\right)=\oint_{C_1}\left(\sum_i p_i\,dq_i-H\,dt\right)
 ```
 
 ### Hamilton–Jacobi equation
@@ -288,130 +343,32 @@ Each differentiable branch of the classical action satisfies the Hamilton–Jaco
 ### Time and the Hamiltonian constraint
 - id: lg.time
 - kind: consequence
-- rests on: hj.der, hj.loop
+- rests on: hj.der
 
-Treating time as a coordinate converts Hamiltonian evolution into a constraint. Its multiplier N fixes the rate of parametrization.
+Time and its conjugate momentum form a further canonical pair. Hamiltonian evolution then becomes a constraint, whose multiplier N fixes the rate of parametrization.
 
 ```math
 C \equiv p_t + H(q, p, t) = 0, \qquad S = \int\Big[\sum_i p_i\,\frac{dq_i}{d\lambda} + p_t\,\frac{dt}{d\lambda} - N\,C\Big]\,d\lambda
 ```
 
-### Reparametrization and constraints
-- id: lg.repar
-- kind: consequence
-- rests on: lg.time, lg.pf
-
-Reparametrization invariance makes a first-order Lagrangian homogeneous of degree one in velocities, with a singular Legendre map and vanishing canonical Hamiltonian.
-
 ### Gauge directions
 - id: lg.null
 - kind: consequence
-- rests on: lg.time, lg.repar, hc.gen
+- rests on: lg.time, hc.gen, hp.bracket, sl.law
 
-The constraint generates a null direction of the symplectic form restricted to the constraint surface. This freedom represents reparametrization.
+Constraints whose Poisson brackets with one another and with the Hamiltonian vanish on the constraint surface generate null directions of the symplectic form restricted to it. Their multipliers are arbitrary functions of time, so determinism requires that motion along these gauge directions change only the description.
 
 ```math
-C=0,\quad dC(v)=0\quad\Longrightarrow\quad\omega_{\rm ext}(X_C,v)=0
+C_a=0,\quad dC_a(v)=0\quad\Longrightarrow\quad\omega(X_{C_a},v)=0
 ```
 
-## Galilean symmetry and mass
-
-### Homogeneity and isotropy
-- id: gi.homog
-- kind: requirement
-- rests on: hc.sym
-
-The laws of an isolated system are invariant under translations in time and space and under spatial rotations.
-
-### Spacetime generators
-- id: gi.shift
+### Physical observables
+- id: lg.phys
 - kind: consequence
-- rests on: gi.homog, hc.noether
+- rests on: lg.null
 
-For structureless particles, invariance under time translations, spatial translations and rotations implies conservation of energy, total momentum and orbital angular momentum, respectively.
+Physical observables are constant along the gauge directions. Each of m independent constraints of this kind removes one of the n canonical pairs from the physical phase space.
 
 ```math
-E=H,\qquad \mathbf P=\sum_a\mathbf p_a,\qquad\mathbf L=\sum_a\mathbf x_a\times\mathbf p_a
-```
-
-### Angular momentum algebra
-- id: hc.angular
-- kind: consequence
-- rests on: gi.shift, hc.poisson
-
-The Poisson brackets of angular momentum components reproduce the Lie algebra of rotations.
-
-```math
-\{L_i,L_j\}=\sum_k\varepsilon_{ijk}L_k
-```
-
-### Principle of relativity
-- id: gi.rel
-- kind: requirement
-- rests on: gi.homog, hc.sym
-
-The laws of physics have the same form in all inertial frames.
-
-### Galilean boosts
-- id: gi.kin
-- kind: postulate
-- rests on: gi.rel, gi.shift
-
-Galilean boosts preserve absolute time, act canonically and commute with spatial translations.
-
-```math
-\delta t=0,\qquad \delta x_j=t\,\varepsilon_j
-```
-
-### Mass and the Galilean algebra
-- id: gi.boost
-- kind: consequence
-- rests on: gi.kin, hc.commute, hc.angular, hc.noether
-
-Mass is the central charge in the Poisson bracket of Galilean boosts and translations for a structureless particle.
-
-```math
-\mathbf K=t\mathbf p-m\mathbf x,\qquad \{K_i,p_j\}=-m\delta_{ij},\quad \{K_i,H\}=-p_i
-```
-
-### Free Galilean particle
-- id: gi.free
-- kind: consequence
-- rests on: gi.boost, gi.shift, hp.motion
-
-Conservation of momentum and the boost generator fixes the free Hamiltonian up to a constant. Stability requires positive mass.
-
-```math
-H=\frac{\mathbf p^2}{2m}+\mathrm{const},\qquad \dot{\mathbf x}=\frac{\mathbf p}{m}
-```
-
-## Interactions and normal modes
-
-### Potential energy and force
-- id: tv.H
-- kind: consequence
-- rests on: gi.free, hc.eqs
-
-A potential depending only on positions contributes a force equal to its negative gradient.
-
-```math
-H=\sum_a\frac{\mathbf p_a^2}{2m_a}+V,\qquad m_a\ddot{\mathbf x}_a=-\nabla_a V
-```
-
-### Time reversal
-- id: tv.rev
-- kind: consequence
-- rests on: hc.eqs
-
-For an autonomous Hamiltonian even in momentum, reversing time and all momenta maps solutions to solutions.
-
-### Canonical normal modes
-- id: tv.osc
-- kind: consequence
-- rests on: tv.H, hc.props, hc.area!
-
-Near a nondegenerate potential minimum, the quadratic Hamiltonian separates into canonical modes with phase area proportional to energy.
-
-```math
-H^{(2)}=\sum_k E_k,\qquad E_k=\frac{P_k^2+\omega_k^2 Q_k^2}{2},\qquad \mathcal A_k=\frac{2\pi E_k}{\omega_k}
+\{O,C_a\}\big|_{C=0}=0,\qquad \dim\Gamma_{\rm phys}=2(n-m)
 ```
